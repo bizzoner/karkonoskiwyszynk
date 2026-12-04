@@ -665,14 +665,14 @@
         },
         {
           "nazwa": "Grzane piwo",
-          "porcja": "5,2% · 500 ml",
-          "cena": "27 zł",
+          "porcja": "5,2% · 400 ml",
+          "cena": "24 zł",
           "ceny": [
             {
-              "zl": 27
+              "zl": 24
             }
           ],
-          "opis": "Z sokiem imbirowym, malinowym lub miodem i przyprawami korzennymi. Wersja bezalkoholowa — 30 zł.",
+          "opis": "Z sokiem imbirowym, malinowym lub miodem i przyprawami korzennymi. Wersja bezalkoholowa — 28 zł.",
           "podkategoria": "Grzane trunki"
         }
       ]
@@ -907,6 +907,30 @@
           ],
           "opis": "Delikatne, z wyczuwalnymi aromatami bananów i jabłek.",
           "podkategoria": "Wina domu"
+        },
+        {
+          "nazwa": "Likier Karkonosz",
+          "porcja": "40 ml",
+          "cena": "14 zł",
+          "ceny": [
+            {
+              "zl": 14
+            }
+          ],
+          "opis": "Regionalne likiery: cytryna z miodem · wiśnia · kwiat czarnego bzu · malina · limonka.",
+          "podkategoria": "Likiery Karkonosz"
+        },
+        {
+          "nazwa": "Likier Karkonosz, butelka",
+          "porcja": "500 ml",
+          "cena": "125 zł",
+          "ceny": [
+            {
+              "zl": 125
+            }
+          ],
+          "opis": "Na spotkanie z bliskimi lub jako pamiątka z gór.",
+          "podkategoria": "Likiery Karkonosz"
         }
       ]
     }
