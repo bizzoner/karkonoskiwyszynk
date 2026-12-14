@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karteczka do torby cateringu - prośba o opinię w Google</title>
+<!--
+  Druk: 4 karteczki A6 na arkuszu A4, linie cięcia przerywane.
+  PDF: docs/druk/karteczka-opinia.pdf (Chrome → Drukuj → Zapisz jako PDF, marginesy: brak,
+  albo headless: --print-to-pdf). Kod QR prowadzi do okna opinii w Google
+  (ten sam link co w mailu z prośbą o opinię, netlify/lib/maile.mjs).
+  Plik w docs/ - nie jest publiczny.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --forest: #1F4A2E; --gold: #9B7A1A; --gold-dark: #7A5F12; --gold-light: #C49A22;
+    --brown: #2E1F0E; --text: #1C1409;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Cormorant Garamond", Georgia, serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .arkusz { width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+  .karta { position: relative; padding: 11mm 11mm 9mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  /* linie cięcia */
+  .karta:nth-child(1), .karta:nth-child(2) { border-bottom: 0.2mm dashed #bbb; }
+  .karta:nth-child(odd) { border-right: 0.2mm dashed #bbb; }
+  /* ornamenty narożne */
+  .karta::before, .karta::after { content: ""; position: absolute; width: 9mm; height: 9mm; border: 0.25mm solid var(--gold-light); }
+  .karta::before { top: 5mm; left: 5mm; border-right: none; border-bottom: none; }
+  .karta::after { bottom: 5mm; right: 5mm; border-left: none; border-top: none; }
+  .logo { width: 34mm; height: auto; display: block; }
+  .eyebrow { margin-top: 5mm; font-size: 8.5pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dark); }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 17pt; line-height: 1.15; color: var(--forest); margin: 2.5mm 0 0; }
+  .divider { display: flex; align-items: center; gap: 2.5mm; width: 40mm; margin: 3.5mm 0; color: var(--gold); font-size: 6pt; }
+  .divider::before, .divider::after { content: ""; flex: 1; border-top: 0.25mm solid var(--gold-light); }
+  p { margin: 0; font-size: 10.5pt; line-height: 1.32; font-weight: 500; }
+  .qr { width: 33mm; height: 33mm; margin-top: 5mm; display: block; }
+  .podpis-qr { margin-top: 1.5mm; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--forest); }
+  .stopka { margin-top: auto; font-size: 8.5pt; letter-spacing: .06em; color: var(--brown); line-height: 1.4; }
+  .stopka i { font-style: italic; letter-spacing: 0; font-size: 10pt; }
+</style>
+</head>
+<body>
+<div class="arkusz" id="arkusz"></div>
+<template id="wzor">
+  <div class="karta">
+    <img class="logo" src="../../assets/img/logokrzywe.svg" alt="Karkonoski Wyszynk">
+    <div class="eyebrow">Wesołych Świąt</div>
+    <h1>Jak smakowała<br>Wigilia?</h1>
+    <div class="divider">◆</div>
+    <p>Dziękujemy, że mogliśmy przygotować dla Państwa świąteczne potrawy. Będzie nam bardzo miło, jeśli podzielą się Państwo opinią w&nbsp;Google - każda pomaga nam gotować jeszcze lepiej, a&nbsp;innym łatwiej nas&nbsp;znaleźć.</p>
+    <img class="qr" src="qr-opinia-google.svg" alt="Kod QR: opinia w Google">
+    <div class="podpis-qr">Zeskanuj aparatem telefonu</div>
+    <div class="stopka"><i>Do zobaczenia przy stole</i><br>Karkonoski Wyszynk · Szklarska Poręba<br>karkonoskiwyszynk.pl</div>
+  </div>
+</template>
+<script>
+  var a = document.getElementById('arkusz'), t = document.getElementById('wzor');
+  for (var i = 0; i < 4; i++) a.appendChild(t.content.cloneNode(true));
+</script>
+</body>
+</html>
