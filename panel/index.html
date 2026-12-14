@@ -39,6 +39,7 @@
   .btn { border: 1px solid var(--gold-light); background: var(--gold-light); color: var(--brown); border-radius: var(--radius); padding: 0.6rem 1rem; min-height: 44px;
     font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; cursor: pointer; }
   .btn:hover { background: var(--gold-lighter); }
+  a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .btn--ciemny { background: var(--forest); border-color: var(--forest); color: var(--ivory); }
   .btn--ciemny:hover { background: var(--forest-light); }
   .btn--jasny { background: #fff; border-color: var(--forest); color: var(--forest); }
@@ -350,6 +351,7 @@
       <span class="podsumowanie" id="c-podsumowanie"></span>
       <button class="btn btn--jasny" id="c-tryb" aria-pressed="false">Tryb wydawania</button>
       <button class="btn btn--jasny" id="c-odswiez">Odśwież</button>
+      <a class="btn btn--jasny" href="/panel/druk/karteczka-opinia.pdf" target="_blank" rel="noopener">Karteczki z QR do opinii (PDF)</a>
       <button class="btn btn--jasny" id="c-zestawienie">Drukuj zestawienie dla kuchni</button>
       <button class="btn btn--ciemny" id="c-drukuj-wszystkie">Drukuj widoczne zamówienia</button>
     </div>

@@ -92,6 +92,9 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
   **Zestawienie dla kuchni** - suma każdej pozycji w kolejności menu, w porcjach/sztukach
   i przeliczona na **kg i litry**, z sumą końcową (gołąbki/krokiety orientacyjnie
   wg `wagaSzt` z menu.json).
+- **Karteczki z QR do opinii w Google** (do toreb przy wydawaniu, 4 × A6 na A4): przycisk
+  w Panel → Catering, pliki w `panel/druk/` (źródło HTML, PDF, kod QR). Po zmianie tekstu
+  wygeneruj PDF ponownie z HTML (Chrome, druk bez marginesów).
 - Alergeny: informacja na życzenie przed zamówieniem (telefon, restauracja) i wykaz przy odbiorze.
 - Regulamin i informacja RODO: `/regulamin/` (dane spółki RELAX-TOUR Sp. z o.o.
   z Wykazu podatników VAT MF, sprawdzone 18.11.2026).
