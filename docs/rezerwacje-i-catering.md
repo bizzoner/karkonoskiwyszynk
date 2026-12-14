@@ -72,6 +72,17 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
   - **etap**: Przyjęte → Gotowe do odbioru → Wydane, albo **Anulowane** (powód
     obowiązkowy, opcjonalnie mail do klienta z powodem; anulowane można przywrócić),
   - **płatność**: Nieopłacone / Opłacone,
+  - **zadatek** (przycisk „Zadatek / waga…”): kwota i forma (gotówka, przelew, BLIK, karta),
+    pole `zadatek: { kwota, forma, kiedy }`; filtr płatności „Z zadatkiem”,
+  - **kwota po zważeniu** (`sumaKoncowa`) zastępuje sumę „ok.” przy daniach na wagę;
+    **do zapłaty przy odbiorze** = kwota po zważeniu (albo suma) minus zadatek, a przy
+    „Opłacone” 0. Liczy to tylko panel; `suma` z zamówienia zostaje bez zmian (raport poranny,
+    statystyki). Puste pole w formularzu usuwa wpis,
+  - **ten sam klient**: zamówienia z tym samym telefonem (9 ostatnich cyfr) lub e-mailem
+    są oznaczone na karcie i na wydruku („ma też nr …”),
+  - **Tryb wydawania** (24.12, telefon/tablet): duże karty z kwotą do zapłaty, wpisanie
+    kwoty po zważeniu, „Gotowe do odbioru” i „Wydane i opłacone” jednym kliknięciem,
+    przy kliencie z kilkoma zamówieniami łączna kwota do zapłaty,
   - każda zmiana trafia do **historii** zamówienia (data + co się zmieniło),
   - filtry etapu i płatności z licznikami, wyszukiwanie (numer, nazwisko, e-mail,
     fragment telefonu), sortowanie (numer, etap, płatność, nazwisko, kwota).

@@ -70,7 +70,7 @@ export default async function handler(request) {
     if (trasa === 'catering-status' && metoda === 'POST') {
       const b = await cialoJson(request);
       if (!b) return json({ blad: 'zle-dane' }, 400);
-      const w = await zmienZamowienie(b.id, { etap: b.etap, platnosc: b.platnosc, powod: b.powod, powiadom: !!b.powiadom });
+      const w = await zmienZamowienie(b.id, { etap: b.etap, platnosc: b.platnosc, powod: b.powod, powiadom: !!b.powiadom, zadatek: b.zadatek, sumaKoncowa: b.sumaKoncowa });
       return w.blad ? json(w, w.blad === 'nie-ma' ? 404 : 422) : json(w);
     }
 

@@ -181,6 +181,32 @@
   .status--anulowane { background: var(--error); color: #fff; }
   .status--nieoplacone { background: #fff; color: var(--error); border: 1px solid var(--error); }
   .status--oplacone { background: #fff; color: var(--forest); border: 1px solid var(--forest); }
+  .status--zadatek { background: #fff; color: var(--gold-dark); border: 1px solid var(--gold-dark); }
+  .zam__rozliczenie { margin: .3rem 0; font-size: .98rem; }
+  .zam__rozliczenie b { color: var(--forest); }
+  .zam__powiazane { margin-top: .3rem; font-weight: 700; color: var(--gold-dark); font-size: .95rem; }
+  .rozliczanie { border: 1px solid var(--gold); padding: .8rem 1rem; margin-top: .6rem; display: grid; gap: .6rem; background: var(--ivory-alt); }
+  .rozliczanie__wiersz { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: flex-end; }
+  .rozliczanie label { display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; font-weight: 700; color: var(--forest); }
+  .rozliczanie input, .rozliczanie select, .wyd__waga input { padding: .4rem; border: 1px solid var(--ivory-dark); border-bottom: 2px solid var(--gold); border-radius: var(--radius); background: #fff; min-height: 40px; width: 9rem; font: inherit; }
+  .rozliczanie__nota { font-size: .85rem; color: var(--brown); margin: 0; }
+  /* Tryb wydawania 24.12: duże karty, jedna akcja na zamówienie */
+  .wyd { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.2rem; align-items: center; }
+  .wyd__numer { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; color: var(--forest); margin-right: .6rem; }
+  .wyd__klient { font-size: 1.15rem; font-weight: 700; }
+  .wyd__kwota { text-align: right; }
+  .wyd__kwota small { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brown); }
+  .wyd__kwota strong { font-family: var(--f-display); font-size: 1.7rem; color: var(--gold-dark); }
+  .wyd__akcje { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; align-items: flex-end; border-top: 1px dashed var(--ivory-dark); padding-top: .6rem; }
+  .wyd__akcje .btn { min-height: 48px; }
+  .wyd__waga { display: flex; gap: .4rem; align-items: flex-end; margin-right: auto; }
+  .wyd__waga label { display: flex; flex-direction: column; font-size: .8rem; font-weight: 700; color: var(--forest); }
+  @media (max-width: 640px) {
+    .wyd { grid-template-columns: 1fr; }
+    .wyd__kwota { text-align: left; }
+    .wyd__akcje .btn { flex: 1 1 100%; }
+    .wyd__waga { margin-right: 0; width: 100%; }
+  }
   .zam__historia { font-size: .88rem; color: var(--brown); margin-top: .4rem; }
   .zam__historia summary { cursor: pointer; font-weight: 600; color: var(--forest); }
   .zam__historia ol { margin: .3rem 0 0; padding-left: 1.2rem; }
@@ -322,6 +348,7 @@
   <section id="widok-catering" hidden>
     <div class="catering-gora">
       <span class="podsumowanie" id="c-podsumowanie"></span>
+      <button class="btn btn--jasny" id="c-tryb" aria-pressed="false">Tryb wydawania</button>
       <button class="btn btn--jasny" id="c-odswiez">Odśwież</button>
       <button class="btn btn--jasny" id="c-zestawienie">Drukuj zestawienie dla kuchni</button>
       <button class="btn btn--ciemny" id="c-drukuj-wszystkie">Drukuj widoczne zamówienia</button>
@@ -937,7 +964,45 @@
   var ETAPY = { przyjete: 'Przyjęte', gotowe: 'Gotowe do odbioru', wydane: 'Wydane', anulowane: 'Anulowane' };
   var KOLEJNOSC_ETAPOW = ['przyjete', 'gotowe', 'wydane', 'anulowane'];
   var PLATNOSCI = { nieoplacone: 'Nieopłacone', oplacone: 'Opłacone' };
-  var cf = { etap: 'aktywne', platnosc: 'wszystkie', szukaj: '', sort: 'numer' };
+  var FORMY_ZADATKU = { gotowka: 'gotówka', przelew: 'przelew', blik: 'BLIK', karta: 'karta' };
+  var cf = { etap: 'aktywne', platnosc: 'wszystkie', szukaj: '', sort: 'numer', wydawanie: false };
+
+  // Rozliczenie: kwota po zważeniu zastępuje sumę „ok.”, zadatek pomniejsza kwotę do zapłaty.
+  function kwotaZamowienia(z) { return z.sumaKoncowa != null ? z.sumaKoncowa : z.suma; }
+  function przyblizona(z) { return !!z.saWagowe && z.sumaKoncowa == null; }
+  function zadatekKwota(z) { return z.zadatek ? z.zadatek.kwota : 0; }
+  function doZaplaty(z) { return z.platnosc === 'oplacone' ? 0 : Math.round((kwotaZamowienia(z) - zadatekKwota(z)) * 100) / 100; }
+  function tekstDoZaplaty(z) {
+    var d = doZaplaty(z);
+    if (z.platnosc === 'oplacone') return 'opłacone';
+    if (d < 0) return 'do zwrotu ' + zl(-d);
+    return (przyblizona(z) ? 'ok. ' : '') + zl(d);
+  }
+  // Inne (nieanulowane) zamówienia tego samego klienta: ten sam telefon (9 ostatnich cyfr) lub e-mail.
+  function kluczeKlienta(z) {
+    var k = [], t = String(z.telefon || '').replace(/\D/g, '').slice(-9);
+    if (t.length === 9) k.push('t' + t);
+    if (z.email) k.push('e' + String(z.email).trim().toLowerCase());
+    return k;
+  }
+  function inneZamowienia(z) {
+    if (z.etap === 'anulowane') return [];
+    var moje = kluczeKlienta(z);
+    return stan.catering.filter(function (x) {
+      return x.id !== z.id && x.etap !== 'anulowane' && kluczeKlienta(x).some(function (k) { return moje.indexOf(k) !== -1; });
+    }).sort(function (a, b) { return nrSort(a) - nrSort(b); });
+  }
+  function opisPowiazanych(z, zKwota) {
+    var inne = inneZamowienia(z);
+    if (!inne.length) return '';
+    var t = 'Ten sam klient ma też: ' + inne.map(function (x) { return 'nr ' + x.numer + (zKwota ? ' (' + tekstDoZaplaty(x) + ')' : ''); }).join(', ') + '.';
+    if (zKwota) {
+      var wszystkie = [z].concat(inne);
+      var razem = wszystkie.reduce(function (s, x) { return s + Math.max(0, doZaplaty(x)); }, 0);
+      t += ' Razem do zapłaty: ' + (wszystkie.some(function (x) { return przyblizona(x) && x.platnosc !== 'oplacone'; }) ? 'ok. ' : '') + zl(razem) + '.';
+    }
+    return t;
+  }
 
   function zamowien(n) { return n + ' ' + (n === 1 ? 'zamówienie' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'zamówienia' : 'zamówień')); }
   function nrSort(z) { var p = String(z.numer || '0/0').split('/'); return Number(p[1]) * 100000 + Number(p[0]); }
@@ -977,6 +1042,7 @@
     while (fp.children.length > 1) fp.removeChild(fp.lastChild);
     fp.appendChild(przyciskFiltra('platnosc', 'wszystkie', 'Wszystkie'));
     Object.keys(PLATNOSCI).forEach(function (p) { fp.appendChild(przyciskFiltra('platnosc', p, PLATNOSCI[p], ile(function (z) { return z.platnosc === p && z.etap !== 'anulowane'; }))); });
+    fp.appendChild(przyciskFiltra('platnosc', 'zadatek', 'Z zadatkiem', ile(function (z) { return !!z.zadatek && z.platnosc !== 'oplacone' && z.etap !== 'anulowane'; })));
   }
   $('c-szukaj').addEventListener('input', function (e) { cf.szukaj = e.target.value.trim().toLowerCase(); rysujCatering(); });
   $('c-sort').addEventListener('change', function (e) { cf.sort = e.target.value; rysujCatering(); });
@@ -986,7 +1052,8 @@
     var lista = stan.catering.filter(function (z) {
       if (cf.etap === 'aktywne' && !(z.etap === 'przyjete' || z.etap === 'gotowe')) return false;
       if (cf.etap !== 'aktywne' && cf.etap !== 'wszystkie' && z.etap !== cf.etap) return false;
-      if (cf.platnosc !== 'wszystkie' && z.platnosc !== cf.platnosc) return false;
+      if (cf.platnosc === 'zadatek') { if (!z.zadatek || z.platnosc === 'oplacone') return false; }
+      else if (cf.platnosc !== 'wszystkie' && z.platnosc !== cf.platnosc) return false;
       if (q) {
         var tekst = (z.numer + ' ' + z.imie + ' ' + z.nazwisko + ' ' + z.email).toLowerCase();
         var tel = z.telefon.replace(/\D/g, '');
@@ -999,7 +1066,7 @@
       etap: function (a, b) { return KOLEJNOSC_ETAPOW.indexOf(a.etap) - KOLEJNOSC_ETAPOW.indexOf(b.etap) || nrSort(a) - nrSort(b); },
       platnosc: function (a, b) { return (a.platnosc === 'oplacone') - (b.platnosc === 'oplacone') || nrSort(a) - nrSort(b); },
       nazwisko: function (a, b) { return (a.nazwisko + a.imie).localeCompare(b.nazwisko + b.imie, 'pl'); },
-      kwota: function (a, b) { return b.suma - a.suma; }
+      kwota: function (a, b) { return kwotaZamowienia(b) - kwotaZamowienia(a); }
     }[cf.sort];
     return lista.sort(porownaj);
   }
@@ -1007,9 +1074,14 @@
   function rysujCatering() {
     rysujFiltry();
     var aktywne = stan.catering.filter(function (z) { return z.etap !== 'anulowane'; });
-    var suma = aktywne.reduce(function (s, z) { return s + z.suma; }, 0);
-    var zaplacone = aktywne.filter(function (z) { return z.platnosc === 'oplacone'; }).reduce(function (s, z) { return s + z.suma; }, 0);
-    $('c-podsumowanie').textContent = aktywne.length ? zamowien(aktywne.length) + ' (bez anulowanych) · razem ok. ' + zl(suma) + ' · opłacone ' + zl(zaplacone) : '';
+    var suma = aktywne.reduce(function (s, z) { return s + kwotaZamowienia(z); }, 0);
+    var zaplacone = aktywne.filter(function (z) { return z.platnosc === 'oplacone'; }).reduce(function (s, z) { return s + kwotaZamowienia(z); }, 0);
+    var zadatki = aktywne.filter(function (z) { return z.platnosc !== 'oplacone'; }).reduce(function (s, z) { return s + zadatekKwota(z); }, 0);
+    var doPobrania = aktywne.reduce(function (s, z) { return s + Math.max(0, doZaplaty(z)); }, 0);
+    $('c-podsumowanie').textContent = aktywne.length ? zamowien(aktywne.length) + ' (bez anulowanych) · razem ok. ' + zl(suma) + ' · opłacone ' + zl(zaplacone) +
+      (zadatki ? ' · zadatki ' + zl(zadatki) : '') + ' · do pobrania przy odbiorze ok. ' + zl(doPobrania) : '';
+    $('c-tryb').setAttribute('aria-pressed', cf.wydawanie ? 'true' : 'false');
+    $('c-tryb').textContent = cf.wydawanie ? 'Zakończ tryb wydawania' : 'Tryb wydawania';
 
     var lista = widoczneZamowienia();
     var doDruku = lista.filter(function (z) { return z.etap !== 'anulowane'; });
@@ -1020,8 +1092,14 @@
     var box = $('lista-catering');
     box.textContent = '';
     if (!lista.length) { box.appendChild(el('p', { class: 'pusto', text: stan.catering.length ? 'Brak zamówień dla wybranych filtrów.' : 'Brak zamówień.' })); return; }
-    lista.forEach(function (z) { box.appendChild(kartaZamowienia(z)); });
+    lista.forEach(function (z) { box.appendChild(cf.wydawanie ? kartaWydania(z) : kartaZamowienia(z)); });
   }
+  $('c-tryb').addEventListener('click', function () {
+    cf.wydawanie = !cf.wydawanie;
+    if (cf.wydawanie) { cf.etap = 'aktywne'; cf.sort = 'nazwisko'; $('c-sort').value = 'nazwisko'; }
+    rysujCatering();
+    if (cf.wydawanie) $('c-szukaj').focus();
+  });
 
   function zmienStatus(z, zmiana, przycisk) {
     if (przycisk) przycisk.disabled = true;
@@ -1033,7 +1111,7 @@
         komunikat('Nr ' + z.numer + ': ' + (ost ? ost.co : 'zapisano'), ost && /NIE wyszedł/.test(ost.co));
         rysujCatering();
       })
-      .catch(function (e) { if (e.message !== 'sesja') { if (przycisk) przycisk.disabled = false; komunikat(e.message === 'brak-powodu' ? 'Podaj powód anulowania.' : 'Nie udało się zapisać zmiany.', true); } });
+      .catch(function (e) { if (e.message !== 'sesja') { if (przycisk) przycisk.disabled = false; komunikat({ 'brak-powodu': 'Podaj powód anulowania.', 'zly-zadatek': 'Podaj kwotę zadatku (więcej niż 0 zł) i formę wpłaty.', 'zla-kwota': 'Kwota po zważeniu musi być większa od 0 zł.' }[e.message] || 'Nie udało się zapisać zmiany.', true); } });
   }
 
   function kartaZamowienia(z) {
@@ -1051,12 +1129,15 @@
         el('span', { class: 'zam__numer', text: 'Nr ' + z.numer }),
         el('span', { class: 'status status--' + z.etap, text: ETAPY[z.etap] }),
         anulowane ? null : el('span', { class: 'status status--' + z.platnosc, text: PLATNOSCI[z.platnosc] }),
-        el('span', { class: 'zam__suma', text: (z.saWagowe ? 'ok. ' : '') + zl(z.suma) })
+        anulowane || !z.zadatek || z.platnosc === 'oplacone' ? null : el('span', { class: 'status status--zadatek', text: 'Zadatek' }),
+        el('span', { class: 'zam__suma', text: (przyblizona(z) ? 'ok. ' : '') + zl(kwotaZamowienia(z)) })
       ]),
       el('div', {}, [el('strong', { text: z.imie + ' ' + z.nazwisko }), ' · ',
         el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon }), ' · ', el('a', { href: 'mailto:' + z.email, text: z.email })]),
       el('ul', {}, z.pozycje.map(function (p) { return el('li', { text: p.nazwa + ' - ' + p.ilosc }); })),
       z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: „' + z.uwagi + '”' }) : null,
+      anulowane ? null : linijkaRozliczenia(z),
+      opisPowiazanych(z) ? el('div', { class: 'zam__powiazane', text: opisPowiazanych(z) }) : null,
       z.mailDoRestauracjiWyslany === false || z.mailDoKlientaWyslany === false ? el('div', { class: 'ostrzezenie', text: 'UWAGA: ' + [
         z.mailDoRestauracjiWyslany === false ? 'powiadomienie mailowe do restauracji nie wyszło' : '',
         z.mailDoKlientaWyslany === false ? 'klient nie dostał potwierdzenia mailem - zadzwoń' : ''
@@ -1066,6 +1147,7 @@
         el('button', { class: 'btn btn--jasny', text: 'Przywróć zamówienie', onclick: function (ev) { zmienStatus(z, { etap: 'przyjete' }, ev.target); } })
       ] : [
         segEtap, segPlat,
+        el('button', { class: 'btn btn--jasny', text: 'Zadatek / waga…', onclick: function () { formularzRozliczenia(karta, z); } }),
         el('button', { class: 'btn btn--jasny', text: 'Drukuj', onclick: function () { drukuj([z]); } }),
         el('button', { class: 'btn btn--jasny', text: 'Anuluj…', onclick: function () { formularzAnulowania(karta, z); } })
       ]),
@@ -1075,6 +1157,79 @@
       ])
     ]);
     return karta;
+  }
+
+  function linijkaRozliczenia(z) {
+    var czesci = [];
+    if (z.sumaKoncowa != null) czesci.push('Po zważeniu ' + zl(z.sumaKoncowa) + ' (zamówione ' + (z.saWagowe ? 'ok. ' : '') + zl(z.suma) + ')');
+    if (z.zadatek) czesci.push('Zadatek ' + zl(z.zadatek.kwota) + ' (' + FORMY_ZADATKU[z.zadatek.forma] + ', ' + kiedyUtworzono(z.zadatek.kiedy) + ')');
+    if (!czesci.length && z.platnosc !== 'oplacone') return null;
+    return el('div', { class: 'zam__rozliczenie' }, [czesci.join(' · ') + (czesci.length ? ' · ' : ''), 'Do zapłaty przy odbiorze: ', el('b', { text: tekstDoZaplaty(z) })]);
+  }
+
+  // Zadatek i kwota po zważeniu: jeden formularz, puste pole = usuń wpis.
+  function formularzRozliczenia(karta, z) {
+    if (karta.querySelector('.rozliczanie')) return;
+    var poleZadatek = el('input', { type: 'text', inputmode: 'decimal', placeholder: 'np. 200', value: z.zadatek ? String(z.zadatek.kwota).replace('.', ',') : '' });
+    var forma = el('select', {}, Object.keys(FORMY_ZADATKU).map(function (f) {
+      return el('option', { value: f, text: FORMY_ZADATKU[f], selected: z.zadatek ? z.zadatek.forma === f : f === 'przelew' });
+    }));
+    var poleWaga = el('input', { type: 'text', inputmode: 'decimal', placeholder: z.saWagowe ? 'np. ' + Math.round(z.suma) : '', value: z.sumaKoncowa != null ? String(z.sumaKoncowa).replace('.', ',') : '' });
+    var box = el('div', { class: 'rozliczanie' }, [
+      el('div', { class: 'eyebrow', text: 'Rozliczenie zamówienia nr ' + z.numer }),
+      el('div', { class: 'rozliczanie__wiersz' }, [
+        el('label', {}, ['Zadatek (zł)', poleZadatek]),
+        el('label', {}, ['Forma wpłaty', forma]),
+        el('label', {}, ['Kwota po zważeniu (zł)', poleWaga])
+      ]),
+      el('p', { class: 'rozliczanie__nota', text: 'Zamówione: ' + (z.saWagowe ? 'ok. ' : '') + zl(z.suma) + '. Kwotę po zważeniu wpisz, gdy znasz wagę ryb i ciast - zastąpi sumę „ok.”. Puste pole usuwa wpis. Każda zmiana trafia do historii.' }),
+      el('div', { class: 'odrzucanie__akcje' }, [
+        el('button', { class: 'btn btn--ciemny', text: 'Zapisz', onclick: function (ev) {
+          var zmiana = {}, zad = poleZadatek.value.trim(), waga = poleWaga.value.trim();
+          if (zad) zmiana.zadatek = { kwota: zad, forma: forma.value }; else if (z.zadatek) zmiana.zadatek = null;
+          if (waga) zmiana.sumaKoncowa = waga; else if (z.sumaKoncowa != null) zmiana.sumaKoncowa = null;
+          if (!Object.keys(zmiana).length) { box.remove(); return; }
+          zmienStatus(z, zmiana, ev.target);
+        } }),
+        el('button', { class: 'btn btn--jasny', text: 'Zamknij', onclick: function () { box.remove(); } })
+      ])
+    ]);
+    karta.insertBefore(box, karta.querySelector('.zam__historia'));
+    poleZadatek.focus();
+  }
+
+  // Tryb wydawania: numer, klient, kwota do zapłaty, jedna główna akcja.
+  function kartaWydania(z) {
+    var anulowane = z.etap === 'anulowane';
+    var akcje = [];
+    if (!anulowane && z.etap !== 'wydane' && przyblizona(z)) {
+      var pole = el('input', { type: 'text', inputmode: 'decimal', placeholder: 'np. ' + Math.round(z.suma), 'aria-label': 'Kwota po zważeniu, zamówienie ' + z.numer });
+      akcje.push(el('div', { class: 'wyd__waga' }, [
+        el('label', {}, ['Kwota po zważeniu (zł)', pole]),
+        el('button', { class: 'btn btn--jasny', text: 'Zapisz kwotę', onclick: function (ev) {
+          if (!pole.value.trim()) { pole.focus(); return; }
+          zmienStatus(z, { sumaKoncowa: pole.value.trim() }, ev.target);
+        } })
+      ]));
+    }
+    if (!anulowane && z.etap === 'przyjete') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Gotowe do odbioru', onclick: function (ev) { zmienStatus(z, { etap: 'gotowe' }, ev.target); } }));
+    if (!anulowane && z.etap !== 'wydane') akcje.push(el('button', { class: 'btn btn--ciemny',
+      text: z.platnosc === 'oplacone' ? 'Wydane' : 'Wydane i opłacone (' + tekstDoZaplaty(z) + ')',
+      onclick: function (ev) { zmienStatus(z, { etap: 'wydane', platnosc: 'oplacone' }, ev.target); } }));
+    if (z.etap === 'wydane') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Cofnij wydanie', onclick: function (ev) { zmienStatus(z, { etap: 'gotowe' }, ev.target); } }));
+    if (!anulowane && z.platnosc === 'oplacone') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Oznacz jako nieopłacone', onclick: function (ev) { zmienStatus(z, { platnosc: 'nieoplacone' }, ev.target); } }));
+    return el('div', { class: 'karta zam wyd zam--' + z.etap }, [
+      el('div', {}, [
+        el('div', {}, [el('span', { class: 'wyd__numer', text: 'Nr ' + z.numer }), el('span', { class: 'status status--' + z.etap, text: ETAPY[z.etap] })]),
+        el('div', { class: 'wyd__klient' }, [z.imie + ' ' + z.nazwisko + ' · ', el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon })]),
+        el('div', { text: z.pozycje.length + (z.pozycje.length === 1 ? ' pozycja' : (z.pozycje.length % 10 >= 2 && z.pozycje.length % 10 <= 4 && (z.pozycje.length % 100 < 10 || z.pozycje.length % 100 >= 20) ? ' pozycje' : ' pozycji')) +
+          (z.zadatek ? ' · zadatek ' + zl(z.zadatek.kwota) + ' (' + FORMY_ZADATKU[z.zadatek.forma] + ')' : '') }),
+        z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: „' + z.uwagi + '”' }) : null,
+        opisPowiazanych(z, true) ? el('div', { class: 'zam__powiazane', text: opisPowiazanych(z, true) }) : null
+      ]),
+      el('div', { class: 'wyd__kwota' }, [el('small', { text: 'Do zapłaty' }), el('strong', { text: anulowane ? '-' : tekstDoZaplaty(z) })]),
+      akcje.length ? el('div', { class: 'wyd__akcje' }, akcje) : null
+    ]);
   }
 
   function formularzAnulowania(karta, z) {
@@ -1119,12 +1274,25 @@
         el('thead', {}, [el('tr', {}, [el('th', { text: 'Spak.' }), el('th', { text: 'Pozycja' }), el('th', { class: 'num', text: 'Ilość' }), el('th', { class: 'num', text: 'Wartość' })])]),
         el('tbody', {}, z.pozycje.map(function (p) {
           return el('tr', {}, [el('td', {}, [el('span', { class: 'kratka' })]), el('td', { text: p.nazwa }), el('td', { class: 'num', text: p.ilosc }), el('td', { class: 'num', text: (p.waga ? 'ok. ' : '') + zl(p.wartosc) })]);
-        }).concat([el('tr', { class: 'kartka__razem' }, [el('td'), el('td', { text: 'Razem' }), el('td'), el('td', { class: 'num', text: (z.saWagowe ? 'ok. ' : '') + zl(z.suma) })])]))
+        }).concat([el('tr', { class: 'kartka__razem' }, [el('td'), el('td', { text: 'Razem' }), el('td'), el('td', { class: 'num', text: (z.saWagowe ? 'ok. ' : '') + zl(z.suma) })])],
+          wierszeRozliczenia(z)))
       ]),
-      el('p', { class: 'kartka__nota', text: (z.saWagowe ? 'Pozycje „ok.” rozliczane wg rzeczywistej wagi przy odbiorze. ' : '') + 'Płatność przy odbiorze.' }),
+      el('p', { class: 'kartka__nota', text: (przyblizona(z) ? 'Pozycje „ok.” rozliczane wg rzeczywistej wagi przy odbiorze. ' : '') + (z.platnosc === 'oplacone' ? 'Opłacone.' : 'Płatność przy odbiorze.') +
+        (opisPowiazanych(z) ? ' ' + opisPowiazanych(z) : '') }),
       el('div', { class: 'kartka__uwagi' }, [el('b', { text: 'Uwagi: ' }), z.uwagi || '']),
       el('div', { class: 'kartka__stopka' }, [el('div', { text: 'Spakował(a)' }), el('div', { text: 'Wydano / zapłacono' })])
     ]);
+  }
+
+  function wierszeRozliczenia(z) {
+    if (!z.zadatek && z.sumaKoncowa == null && z.platnosc !== 'oplacone') return [];
+    var w = [];
+    if (z.sumaKoncowa != null) w.push(['Kwota po zważeniu', zl(z.sumaKoncowa)]);
+    if (z.zadatek) w.push(['Zadatek (' + FORMY_ZADATKU[z.zadatek.forma] + ')', '- ' + zl(z.zadatek.kwota)]);
+    w.push(['Do zapłaty przy odbiorze', tekstDoZaplaty(z)]);
+    return w.map(function (r, i) {
+      return el('tr', { class: i === w.length - 1 ? 'kartka__razem' : '' }, [el('td'), el('td', { text: r[0] }), el('td'), el('td', { class: 'num', text: r[1] })]);
+    });
   }
 
   // Zestawienie dla kuchni: suma każdej pozycji ze wszystkich widocznych
