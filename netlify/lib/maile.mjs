@@ -248,12 +248,12 @@ export function mailZamowienieCateringPrzyjete(z) {
       zajawka: `Odbiór: ${z.odbior}. Razem ${z.saWagowe ? 'ok. ' : ''}${zl(z.suma)}.`,
       eyebrow: 'Catering świąteczny 2026',
       tytul: `Dziękujemy, ${z.imie}!`,
-      tresc: akapit('Przyjęliśmy Twoje zamówienie. Jeśli będziemy mieć pytania, zadzwonimy. Płatność przy odbiorze.') +
+      tresc: akapit('Otrzymaliśmy Twoje zamówienie. <strong>Prosimy poczekać na potwierdzenie od naszej obsługi</strong> - odezwiemy się telefonicznie lub mailowo. Płatność przy odbiorze.') +
         tabelaDanych([['Numer zamówienia', `<strong>${esc(z.numer)}</strong>`], ['Odbiór', `<strong>${esc(z.odbior)}</strong>`], ['Gdzie', esc(ADRES)]]) +
         separator() + tabelaZamowienia(z) + separator() +
         akapit(`Chcesz coś zmienić? Odpowiedz na tę wiadomość lub zadzwoń: <a href="tel:${TELEFON.replace(/\s/g, '')}" style="color:${K.forest};font-weight:bold;">${TELEFON}</a>. Zmiany i rezygnację przyjmujemy do 20 grudnia. Potrawy przygotowujemy na konkretny dzień, dlatego od zamówienia nie przysługuje prawo odstąpienia (art. 38 ust. 1 pkt 4 ustawy o prawach konsumenta).`, 'font-size:15px;')
     }),
-    text: tekstowa([`Dziękujemy, ${z.imie}!`, `Przyjęliśmy Twoje zamówienie nr ${z.numer}. Płatność przy odbiorze.`, `Odbiór: ${z.odbior}, ${ADRES}`, '', ...z.pozycje.map((p) => `- ${p.nazwa}: ${p.ilosc} = ${zl(p.wartosc)}`), '', `Razem: ${z.saWagowe ? 'ok. ' : ''}${zl(z.suma)}`, '', `Zmiany: ${TELEFON}`])
+    text: tekstowa([`Dziękujemy, ${z.imie}!`, `Otrzymaliśmy Twoje zamówienie nr ${z.numer}. Prosimy poczekać na potwierdzenie od naszej obsługi - odezwiemy się telefonicznie lub mailowo. Płatność przy odbiorze.`, `Odbiór: ${z.odbior}, ${ADRES}`, '', ...z.pozycje.map((p) => `- ${p.nazwa}: ${p.ilosc} = ${zl(p.wartosc)}`), '', `Razem: ${z.saWagowe ? 'ok. ' : ''}${zl(z.suma)}`, '', `Zmiany: ${TELEFON}`])
   };
 }
 

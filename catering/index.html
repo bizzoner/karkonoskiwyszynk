@@ -214,6 +214,16 @@
     border: 1px solid var(--gold); background: #FBF6EA; padding: 0.8rem 1rem; margin: -1rem 0 2.2rem; font-size: 1rem;
   }
   .alergeny a { color: var(--forest); font-weight: 700; }
+  .ostatnie {
+    font-family: var(--f-display); font-weight: 700; color: var(--error);
+    font-size: clamp(1.15rem, 4vw, 1.4rem); line-height: 1.3;
+    border-top: 1px solid var(--error); border-bottom: 1px solid var(--error);
+    padding: 0.6rem 0; margin: 0 0 1.2rem;
+  }
+  .ostatnie small {
+    display: block; font-family: var(--f-body); font-weight: 600;
+    font-size: 1.05rem; margin-top: 0.2rem;
+  }
   .zamkniete {
     display: none; text-align: center; border: 1px solid var(--gold); padding: 1.6rem 1.2rem;
     background: #FBF6EA; margin-bottom: 2rem;
@@ -243,6 +253,7 @@
 <main class="wrap">
   <span class="eyebrow">Boże Narodzenie 2026</span>
   <h1>Catering świąteczny</h1>
+  <p class="ostatnie" id="ostatnie">Możemy przyjąć już tylko kilka ostatnich zamówień<small>Po złożeniu zamówienia prosimy poczekać na potwierdzenie od naszej obsługi.</small></p>
   <p class="wstep">Wigilijne i świąteczne potrawy z naszej kuchni - gotowane i lepione na miejscu, w Wyszynku. Wybierz, ile czego potrzebujesz, a suma policzy się sama.</p>
 
   <div class="terminy">
@@ -286,7 +297,7 @@
       <div class="pole" id="pole-email">
         <label for="email">E-mail</label>
         <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="160" required>
-        <span class="blad">Podaj poprawny adres e-mail - wyślemy na niego potwierdzenie.</span>
+        <span class="blad">Podaj poprawny adres e-mail - wyślemy na niego podsumowanie zamówienia.</span>
       </div>
     </div>
     <div class="pole" style="margin-top:1rem">
@@ -299,13 +310,14 @@
 
     <button type="submit" class="btn" id="wyslij">Zamawiam</button>
     <div class="komunikat" id="komunikat" role="alert" hidden></div>
-    <p class="nota-prawna">Potwierdzenie z numerem zamówienia wyślemy mailem. Płatność przy odbiorze 24 grudnia w godz. 12:00-15:00. Potrawy przygotowujemy na konkretny dzień i szybko się psują, dlatego od zamówienia nie przysługuje prawo odstąpienia (art. 38 ust. 1 pkt 4 ustawy o prawach konsumenta) - zmiany i rezygnację przyjmujemy telefonicznie do 20 grudnia. Dane (imię, nazwisko, telefon, e-mail) wykorzystamy wyłącznie do realizacji zamówienia i usuniemy 30 dni po odbiorze. Składając zamówienie, akceptujesz <a href="/regulamin/">regulamin</a>; zasady przetwarzania danych: <a href="/regulamin/#dane">informacja o danych osobowych</a>.</p>
+    <p class="nota-prawna">Podsumowanie z numerem zamówienia wyślemy mailem, a nasza obsługa osobno potwierdzi przyjęcie zamówienia. Płatność przy odbiorze 24 grudnia w godz. 12:00-15:00. Potrawy przygotowujemy na konkretny dzień i szybko się psują, dlatego od zamówienia nie przysługuje prawo odstąpienia (art. 38 ust. 1 pkt 4 ustawy o prawach konsumenta) - zmiany i rezygnację przyjmujemy telefonicznie do 20 grudnia. Dane (imię, nazwisko, telefon, e-mail) wykorzystamy wyłącznie do realizacji zamówienia i usuniemy 30 dni po odbiorze. Składając zamówienie, akceptujesz <a href="/regulamin/">regulamin</a>; zasady przetwarzania danych: <a href="/regulamin/#dane">informacja o danych osobowych</a>.</p>
   </form>
 
   <section class="potwierdzenie" id="potwierdzenie" tabindex="-1" aria-live="polite">
     <h2>Dziękujemy za zamówienie!</h2>
     <p id="potwierdzenie-tekst"></p>
-    <p>Potwierdzenie wysłaliśmy mailem. Odbiór: <strong>24 grudnia, 12:00-15:00</strong>, ul. Jedności Narodowej 18.</p>
+    <p>Podsumowanie wysłaliśmy mailem. <strong>Prosimy poczekać na potwierdzenie od naszej obsługi</strong> - odezwiemy się telefonicznie lub mailowo.</p>
+    <p>Odbiór: <strong>24 grudnia, 12:00-15:00</strong>, ul. Jedności Narodowej 18.</p>
     <p><a href="/">← Wróć na stronę główną</a></p>
   </section>
 </main>
@@ -469,6 +481,7 @@
   }
   function zamknij() {
     $('zamkniete').classList.add('jest-widoczne');
+    $('ostatnie').hidden = true;
     kontener.style.display = 'none';
     $('formularz').style.display = 'none';
   }
@@ -527,7 +540,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (o) {
         if (o.status === 200 && o.j.ok) {
-          $('potwierdzenie-tekst').textContent = dane.imie + ', przyjęliśmy zamówienie nr ' + o.j.numer + ' na kwotę ' + (o.j.saWagowe ? 'ok. ' : '') + zl(o.j.suma) + '. Podaj ten numer przy odbiorze.';
+          $('potwierdzenie-tekst').textContent = dane.imie + ', otrzymaliśmy zamówienie nr ' + o.j.numer + ' na kwotę ' + (o.j.saWagowe ? 'ok. ' : '') + zl(o.j.suma) + '. Podaj ten numer przy odbiorze.';
           kontener.style.display = 'none';
           $('formularz').style.display = 'none';
           document.querySelector('.terminy').style.display = 'none';
