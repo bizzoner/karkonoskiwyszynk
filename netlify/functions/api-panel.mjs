@@ -1,7 +1,8 @@
 // /api/panel/* - API panelu pracowników (logowanie wspólnym hasłem).
 import { zalogowany, poprawneHaslo, utworzSesje, usunSesje, przekroczonyLimit, wczytajGrafik, sprawdzGrafik, wczytajSzablony, sprawdzSzablony, stanSystemu, magazyn, cialoJson, json } from '../lib/wyszynk.mjs';
 import { wszystkieRezerwacje, zdecyduj, ustawDzienPelny } from '../lib/rezerwacje.mjs';
-import { wszystkieZamowienia, zmienZamowienie } from '../lib/catering.mjs';
+import { menu, przedzialy } from '../lib/menu-catering.mjs';
+import { wszystkieZamowienia, zmienZamowienie, odbiory } from '../lib/catering.mjs';
 import { daneStatystyk } from '../lib/statystyki.mjs';
 import { wszystkieImprezy, zmienStatusImprezy } from '../lib/imprezy.mjs';
 
@@ -66,12 +67,12 @@ export default async function handler(request) {
 
     if (trasa === 'statystyki' && metoda === 'GET') return json(await daneStatystyk());
 
-    if (trasa === 'catering' && metoda === 'GET') return json({ zamowienia: await wszystkieZamowienia() });
+    if (trasa === 'catering' && metoda === 'GET') return json({ zamowienia: odbiory(await wszystkieZamowienia()), menu, przedzialy: przedzialy() });
     if (trasa === 'catering-status' && metoda === 'POST') {
-      const b = await cialoJson(request);
+      const b = await cialoJson(request, 40000);
       if (!b) return json({ blad: 'zle-dane' }, 400);
-      const w = await zmienZamowienie(b.id, { etap: b.etap, platnosc: b.platnosc, powod: b.powod, powiadom: !!b.powiadom, zadatek: b.zadatek, sumaKoncowa: b.sumaKoncowa });
-      return w.blad ? json(w, w.blad === 'nie-ma' ? 404 : 422) : json(w);
+      const w = await zmienZamowienie(b);
+      return w.blad ? json(w, w.blad === 'konflikt' ? 409 : 422) : json(w);
     }
 
     return json({ blad: 'nie-ma' }, 404);

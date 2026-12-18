@@ -43,6 +43,11 @@ export async function magazyn() {
     magazynCache = {
       get: (k) => store.get(k, { type: 'json' }),
       set: (k, v) => store.setJSON(k, v),
+      wersja: (k) => store.getWithMetadata(k, { type: 'json' }),
+      async zapiszWersje(k, v, etag) {
+        const wynik = await store.setJSON(k, v, etag ? { onlyIfMatch: etag } : { onlyIfNew: true });
+        return wynik.modified;
+      },
       del: (k) => store.delete(k),
       list: async (prefix) => (await store.list({ prefix })).blobs.map((b) => b.key),
       // Licznik bez duplikatów: zapis warunkowy (etag) + ponowienie przy kolizji.
@@ -77,6 +82,17 @@ function magazynPlikowy(katalog) {
       const tmp = plik(k) + '.' + randomBytes(4).toString('hex') + '.tmp';
       await writeFile(tmp, JSON.stringify(v, null, 2));
       await rename(tmp, plik(k));
+    },
+    async wersja(k) {
+      const data = await this.get(k);
+      return data ? { data, etag: createHash('sha256').update(JSON.stringify(data)).digest('hex') } : null;
+    },
+    zapiszWersje(k, v, etag) {
+      return poKolei(async () => {
+        if ((await this.wersja(k))?.etag !== etag) return false;
+        await this.set(k, v);
+        return true;
+      });
     },
     async del(k) { await rm(plik(k), { force: true }); },
     zwieksz(k, start) {

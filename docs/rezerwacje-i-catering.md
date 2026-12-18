@@ -61,37 +61,61 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
 
 - Menu, ceny, termin zamówień (`koniecZamowien`) i opis odbioru: `catering/menu.json`.
   Ten sam plik czyta strona i serwer - **ceny i sumy liczy serwer**.
-- Numeracja roczna `46/2026`, `47/2026`... (start 46 w 2026, od 2027 od 1) -
-  `PIERWSZY_NUMER` w `netlify/functions/api-catering.mjs`. Licznik używa zapisu
-  warunkowego Blobs (etag), więc dwa równoczesne zamówienia nie dostaną tego samego numeru.
-- Po 20 grudnia strona i serwer przestają przyjmować zamówienia. Na stronie głównej
-  znikają: popup (`popup-catering`), pasek ogłoszenia nad nawigacją (`.ogloszenie`)
-  i pozycja „Catering” w menu - oba ostatnie przez atrybut `data-do="2026-12-20"`
-  (skrypt „Elementy sezonowe” w `index.html`; ten sam atrybut działa na każdym elemencie).
-- Panel → Catering - obsługa zamówień (`netlify/lib/catering.mjs`):
-  - **etap**: Przyjęte → Gotowe do odbioru → Wydane, albo **Anulowane** (powód
-    obowiązkowy, opcjonalnie mail do klienta z powodem; anulowane można przywrócić),
-  - **płatność**: Nieopłacone / Opłacone,
-  - **zadatek** (przycisk „Zadatek / waga…”): kwota i forma (gotówka, przelew, BLIK, karta),
-    pole `zadatek: { kwota, forma, kiedy }`; filtr płatności „Z zadatkiem”,
-  - **kwota po zważeniu** (`sumaKoncowa`) zastępuje sumę „ok.” przy daniach na wagę;
-    **do zapłaty przy odbiorze** = kwota po zważeniu (albo suma) minus zadatek, a przy
-    „Opłacone” 0. Liczy to tylko panel; `suma` z zamówienia zostaje bez zmian (raport poranny,
-    statystyki). Puste pole w formularzu usuwa wpis,
-  - **ten sam klient**: zamówienia z tym samym telefonem (9 ostatnich cyfr) lub e-mailem
-    są oznaczone na karcie i na wydruku („ma też nr …”),
-  - **Tryb wydawania** (24.12, telefon/tablet): duże karty z kwotą do zapłaty, wpisanie
-    kwoty po zważeniu, „Gotowe do odbioru” i „Wydane i opłacone” jednym kliknięciem,
-    przy kliencie z kilkoma zamówieniami łączna kwota do zapłaty,
-  - każda zmiana trafia do **historii** zamówienia (data + co się zmieniło),
-  - filtry etapu i płatności z licznikami, wyszukiwanie (numer, nazwisko, e-mail,
-    fragment telefonu), sortowanie (numer, etap, płatność, nazwisko, kwota).
-- Druk obejmuje **widoczne** (przefiltrowane) zamówienia bez anulowanych:
-  **Drukuj** (jedno zamówienie na kartce A4, z etapem, płatnością i kratkami do
-  odhaczania przy pakowaniu), **Drukuj widoczne zamówienia** (każde na osobnej kartce),
-  **Zestawienie dla kuchni** - suma każdej pozycji w kolejności menu, w porcjach/sztukach
-  i przeliczona na **kg i litry**, z sumą końcową (gołąbki/krokiety orientacyjnie
-  wg `wagaSzt` z menu.json).
+- Numeracja roczna `46/2026`, `47/2026`… od 2027 od 1. Numer nadaje `nadajNumer`
+  w `netlify/lib/menu-catering.mjs` przez warunkowy zapis licznika. Formularz publiczny
+  i panel używają tej samej wyceny i tego samego licznika.
+- Po 20 grudnia formularz online przestaje przyjmować zamówienia. Pasek i linki sezonowe
+  strony głównej korzystają z atrybutu `data-do`. Obsługa zachowuje dostęp do korekt.
+
+### Panel → Catering · instrukcja obsługi
+
+- **Wspólne dane** pokazuje aktywne osobne zamówienia o tym samym telefonie
+  (9 ostatnich cyfr) lub e-mailu. Licznik dotyczy kart. Ustal z klientem, czy chciał
+  domówić potrawy, czy przypadkiem wysłał dwa razy ten sam formularz.
+- **Połącz zamówienia** pozwala zaznaczyć wybrane numery. Sprawdź listę, wspólny
+  termin i saldo. Jeśli chcesz wysłać mail, zaznacz podsumowanie i sprawdź adres.
+  Przy różnych adresach trzeba potwierdzić właściwy z klientem. Grupa ma jeden
+  wydruk i jeden odbiór. Każdy numer nadal można wyszukać. Aby anulować jeden numer
+  albo zmienić skład grupy, wybierz **Etap, e-mail i rozłączanie → Rozłącz**.
+- **Edytuj zamówienie** otwiera menu. W grupie rozwiń **Edytuj zamówienia,
+  zadatki i wagi** i wybierz konkretny numer. Wpisz fragment nazwy, użyj + lub −.
+  **Inne +** dodaje danie spoza menu. Podaj nazwę, gramy na sztukę, liczbę sztuk
+  i cenę za sztukę. Sprawdź zmianę kwoty i adres. Domyślnie przy edycji
+  z adresem panel wysyła aktualne podsumowanie całego odbioru.
+- Korekta wraca do przygotowania i ponownego potwierdzenia. Rozliczone zamówienie
+  wymaga potwierdzenia zachowania wpłaty. Przy korekcie po zważeniu trzeba potwierdzić
+  usunięcie poprzedniej wyceny. Po zmianie składu sprawdź ponownie liczbę paczek.
+- **Nowe z telefonu** tworzy zamówienie z kolejnym numerem. E-mail jest opcjonalny.
+  **Odbiór i notatka** ustawia godzinę, liczbę paczek i potwierdzenie telefoniczne.
+  Notatka wewnętrzna trafia na kartę pakowania i do trybu wydawania. Nie trafia do klienta.
+- **Etap, płatność, zadatek, waga i e-mail** zawiera rozliczenie, wysyłkę podsumowania,
+  historię i anulowanie z powodem. Przy błędzie maila sprawdź historię i ponów
+  wysyłkę przez **Wyślij podsumowanie**. Nie przepisuj zamówienia drugi raz.
+- **Wydruki** obejmują widoczne karty bez anulowanych. Przed drukiem całości kliknij
+  **Aktywne**, żeby wyczyścić wyszukiwanie i dodatkowe filtry. Można drukować po jednej
+  godzinie. Kuchnia otrzymuje sumy potraw, pakujący kartę każdego odbioru i etykiety,
+  wydający listę według godziny i nazwiska. Potwierdzenia podpisu są opcjonalne.
+  Gdy nie ustalono liczby paczek, wydruk zawiera jedną etykietę z miejscem na numer.
+  Potwierdź udany wydruk kart. Filtr **Do wydruku** pokazuje też karty bez wcześniejszego
+  potwierdzenia. Wymień poprzednie kopie po korektach.
+- **Tryb wydawania** pokazuje kwotę po odjęciu wpłat. Wpisz końcowe wartości całych
+  zamówień wymagających ważenia. Po sprawdzeniu paczek i rozliczeniu kliknij
+  **Wydane i opłacone**. Przy wspólnym odbiorze akcja obejmuje wszystkie numery.
+
+### Zapis i odtwarzanie
+
+Oryginały online w `catering/<id>` pozostają bez zmian po działaniach panelu.
+W `obsluga-cateringu/<rok>` znajdują się aktualne wersje zmienionych numerów i zamówienia
+telefoniczne. Jedna warunkowa operacja zapisuje wszystkie numery odbioru. Przy odczycie
+`wszystkieZamowienia()` nakłada te wersje na oryginały dla panelu, raportu, statystyk
+i archiwizacji. Przy kopii danych uwzględnij oba prefiksy oraz licznik. Wycofanie
+samego kodu do wersji sprzed tej zmiany ukryje korekty i zamówienia telefoniczne.
+Przed powrotem do starszego kodu trzeba przenieść aktualne wersje, zachowując obie kopie.
+Sprzątanie archiwizuje końcowe dane statystyczne i usuwa obie warstwy po okresie retencji.
+
+Testy na danych tymczasowych uruchamia `node --test scripts/catering.test.mjs`.
+Serwer lokalny można uruchomić z osobnym `WYSZYNK_DEV_DIR` i pustym `RESEND_API_KEY`.
+
 - **Karteczki z QR do opinii w Google** (do toreb przy wydawaniu, 4 × A6 na A4): przycisk
   w Panel → Catering, pliki w `panel/druk/` (źródło HTML, PDF, kod QR). Po zmianie tekstu
   wygeneruj PDF ponownie z HTML (Chrome, druk bez marginesów).

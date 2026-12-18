@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT || 8955);
-const DEV = path.join(ROOT, '.netlify', 'dev');
+const DEV = process.env.WYSZYNK_DEV_DIR || path.join(ROOT, '.netlify', 'dev');
 
 // .env (opcjonalnie) - proste KEY=VALUE
 try {

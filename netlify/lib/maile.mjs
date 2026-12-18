@@ -394,3 +394,28 @@ export function mailRaportPoranny(d) {
     html, text
   };
 }
+
+export function mailAktualizacjaCateringu(z, akcja) {
+  const tytul = ({
+    polacz: 'Wspólny odbiór zamówień', telefon: 'Przyjęliśmy zamówienie telefoniczne',
+    edycja: 'Zamówienie zostało zaktualizowane', odbior: 'Ustalenia dotyczące odbioru'
+  })[akcja] || 'Aktualne podsumowanie zamówienia';
+  const wiersze = [
+    [z.sklad ? 'Numery zamówień' : 'Numer zamówienia', z.numer],
+    ['Odbiór', z.termin], ['Gdzie', ADRES],
+    ['Wartość zamówienia', (z.szacunek ? 'ok. ' : '') + zl(z.wartosc)],
+    ['Wpłaty z zadatkami', zl(z.wplacono)],
+    [z.pozostalo < 0 ? 'Do zwrotu' : 'Do zapłaty przy odbiorze', (z.szacunek && z.platnosc !== 'oplacone' ? 'ok. ' : '') + zl(Math.abs(z.pozostalo))]
+  ];
+  const wstep = z.sklad ? 'Połączyliśmy wskazane zamówienia do jednego odbioru. Poniżej znajdziesz aktualną listę wszystkich potraw.' :
+    'Poniżej znajdziesz aktualną listę potraw i rozliczenie zamówienia.';
+  const kontakt = 'W razie pytań odpowiedz na tę wiadomość lub zadzwoń pod numer ' + TELEFON + '.';
+  return {
+    temat: tytul + ' · nr ' + z.numer + ' · Karkonoski Wyszynk',
+    html: szablon({ zajawka: 'Odbiór: ' + z.termin, eyebrow: 'Catering świąteczny', tytul,
+      tresc: akapit(wstep) + tabelaZamowienia(z) + separator() +
+        tabelaDanych(wiersze.map(([k, v]) => [k, esc(v)])) + akapit(kontakt, 'margin-top:16px;') }),
+    text: tekstowa([tytul, wstep, ...z.pozycje.map((p) => p.nazwa + ' · ' + p.ilosc + ' · ' + (p.waga ? 'ok. ' : '') + zl(p.wartosc)),
+      ...wiersze.map(([k, v]) => k + ': ' + v), kontakt])
+  };
+}

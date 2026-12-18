@@ -1,6 +1,7 @@
 // Statystyki dla panelu. Dane osobowe (imię, nazwisko, telefon, e-mail, uwagi)
 // nigdy tu nie trafiają: aktywne wpisy są obcinane do pól statystycznych,
 // a po terminie RODO zostaje tylko zanonimizowana kopia w archiwum/.
+import { wszystkieZamowienia } from './catering.mjs';
 import { magazyn } from './wyszynk.mjs';
 
 export const anonimRezerwacja = (r) => ({
@@ -25,7 +26,7 @@ export async function daneStatystyk() {
   const m = await magazyn();
   const [rez, rezArch, cat, catArch, imp, impArch] = await Promise.all([
     wszystkie(m, 'rezerwacja/'), wszystkie(m, 'archiwum/rezerwacja/'),
-    wszystkie(m, 'catering/'), wszystkie(m, 'archiwum/catering/'),
+    wszystkieZamowienia(), wszystkie(m, 'archiwum/catering/'),
     wszystkie(m, 'impreza/'), wszystkie(m, 'archiwum/impreza/')
   ]);
   return {

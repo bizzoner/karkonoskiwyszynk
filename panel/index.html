@@ -200,7 +200,7 @@
   .wyd__kwota strong { font-family: var(--f-display); font-size: 1.7rem; color: var(--gold-dark); }
   .wyd__akcje { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; align-items: flex-end; border-top: 1px dashed var(--ivory-dark); padding-top: .6rem; }
   .wyd__akcje .btn { min-height: 48px; }
-  .wyd__waga { display: flex; gap: .4rem; align-items: flex-end; margin-right: auto; }
+  .wyd__waga { display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-end; margin-right: auto; }
   .wyd__waga label { display: flex; flex-direction: column; font-size: .8rem; font-weight: 700; color: var(--forest); }
   @media (max-width: 640px) {
     .wyd { grid-template-columns: 1fr; }
@@ -211,6 +211,87 @@
   .zam__historia { font-size: .88rem; color: var(--brown); margin-top: .4rem; }
   .zam__historia summary { cursor: pointer; font-weight: 600; color: var(--forest); }
   .zam__historia ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .zam, .edycja, .kartka { overflow-wrap: anywhere; }
+  .zam__oryginaly summary { cursor: pointer; color: var(--forest); font-weight: 700; padding: .6rem 0; }
+  .zam__czesc { border-top: 1px solid var(--gold); padding: .7rem 0; }
+  .zam__sterowanie { gap: .45rem; }
+  .zam__sterowanie .btn { padding: .45rem .7rem; }
+  .edycja { width: min(94vw, 780px); max-width: 100%; max-height: 94dvh; background: var(--papier); color: var(--text); border: 1px solid var(--gold); padding: 0; }
+  .edycja::backdrop { background: rgba(25,41,27,.64); }
+  .edycja form { display: flex; flex-direction: column; max-height: 92dvh; }
+  .edycja header, .edycja footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: .75rem 1rem; background: var(--ivory); }
+  .edycja header { border-bottom: 1px solid var(--gold); }
+  .edycja footer { border-top: 1px solid var(--gold); }
+  .edycja h2 { font-size: 1.25rem; margin: 0; }
+  .edycja h3 { margin: 1.2rem 0 .4rem; font-size: 1.08rem; }
+  .edycja__suma { font-weight: 700; color: var(--forest); font-size: 1rem; flex: 1 1 15rem; }
+  .edycja__tresc { padding: .8rem 1rem 1rem; overflow: auto; overscroll-behavior: contain; }
+  .edycja__tresc p { margin: 0 0 .6rem; }
+  .edycja__pola, .edycja__wybor { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .6rem; align-items: end; margin: .6rem 0; }
+  .edycja__wybor { align-items: stretch; }
+  .edycja label { display: flex; flex-direction: column; font-weight: 700; color: var(--forest); margin-top: .35rem; min-width: 0; }
+  .edycja label:has(input[type=checkbox]) { flex-direction: row-reverse; gap: .6rem; justify-content: flex-end; align-items: center; min-height: 44px; cursor: pointer; }
+  .edycja input:not([type=checkbox]), .edycja select, .edycja textarea { width: 100%; border: 1px solid var(--gold); padding: .45rem; min-height: 42px; background: #fff; }
+  .edycja input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--forest); flex-shrink: 0; }
+  .edycja__mail { border-top: 1px solid var(--gold); margin-top: 1rem; }
+  .edycja .ostrzezenie:empty { display: none; }
+  .pozycja { display: grid; grid-template-columns: minmax(0,1fr) 12rem 6rem; align-items: center; border-top: 1px solid var(--ivory-dark); padding: .45rem; gap: .4rem; }
+  .pozycja.wybrana { background: var(--ivory-alt); }
+  .pozycja small { display: block; color: var(--brown); }
+  .pozycja strong { text-align: right; }
+  .pozycja div { display: flex; align-items: center; justify-content: space-between; }
+  .pozycja button { font-size: 1.2rem; padding: 0; width: 44px; }
+  .pozycja button:disabled { cursor: default; }
+  #komunikat { position: sticky; top: .25rem; z-index: 4; }
+  @media(max-width: 600px) {
+    .edycja { width: 100%; max-height: 100dvh; }
+    .edycja form { max-height: 99dvh; }
+    .edycja header, .edycja footer, .edycja__tresc { padding: .6rem; }
+    .edycja h2 { flex: 1; font-size: 1.05rem; }
+    .edycja footer button { width: 100%; }
+    .pozycja { grid-template-columns: 1fr 6rem; }
+    .pozycja > span { grid-column: 1 / -1; }
+    .zam .segment { max-width: 100%; }
+    .segment button { padding: .35rem; }
+    .wyd__waga { flex-wrap: wrap; }
+  }
+  #widok-catering summary { cursor: pointer; font-weight: 700; color: var(--forest); min-height: 44px; padding: .5rem 0; }
+  .catering-gora .podsumowanie { flex-basis: 100%; }
+  .c-filtry button, .segment button, .c-filtry select, .c-filtry input[type=search] { min-height: 44px; }
+  #widok-catering :focus-visible, .edycja :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+  .edycja__szukaj { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .edycja__szukaj input[type=search] { flex: 1 1 10rem; min-width: 8rem; }
+  .edycja__szukaj .btn { padding: .35rem .7rem; }
+  .zam__wiecej { margin-top: .5rem; border-top: 1px solid var(--ivory-dark); }
+  .zam__wiecej .zam__sterowanie { border: 0; margin: 0; }
+  .edycja__mail select { max-width: 100%; }
+  .edycja__tresc { min-height: 0; }
+  .edycja header, .edycja footer { flex-shrink: 0; }
+  .edycja footer { max-height: 46dvh; overflow: auto; }
+  .edycja__wybor .karta:has(:checked) { background: var(--ivory-alt); border-color: var(--forest); }
+  .edycja__wybor .karta { padding: .6rem; }
+  .edycja__wybor ul { margin: .3rem 0; padding-left: 1.3rem; }
+  .zam__wiecej summary { width: fit-content; }
+  .kartka__numer { max-width: 50%; }
+  .kartka tr { break-inside: avoid; }
+  @media(max-width: 650px) {
+    #widok-catering .catering-gora { gap: .4rem; margin-bottom: .45rem; }
+    #widok-catering .catering-gora .btn, #widok-catering .zam__sterowanie .btn { font-size: .83rem; letter-spacing: .03em; padding: .45rem .6rem; text-transform: none; }
+    #widok-catering .catering-gora .btn { font-size: 1rem; }
+    #widok-catering .zam__sterowanie .btn { font-size: 1rem; }
+    .c-filtry .etykieta-filtra { display: none; }
+    .c-filtry input[type=search] { min-width: 8rem; }
+    #c-sort { width: 7rem; }
+    #c-szybkie { gap: .3rem; margin: 0; }
+    #c-szybkie button { padding: .3rem .45rem; }
+    #c-nota-filtra { display: none; }
+    .zam { padding: .75rem; }
+    .zam__gora { gap: .4rem; }
+    .zam__numer { font-size: 1.18rem; }
+    .zam__suma { font-size: 1.15rem; }
+    .edycja__wybor { font-size: 1rem; }
+    .edycja__szukaj label { margin: 0; }
+  }
   /* ---------- WYDRUK ---------- */
   #wydruk { display: none; }
   @media print {
@@ -232,12 +313,29 @@
   .kartka th { text-align: left; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #000; padding: 3pt 4pt; }
   .kartka td { border-bottom: 1px solid #999; padding: 5pt 4pt; vertical-align: top; }
   .kartka td.num, .kartka th.num { text-align: right; white-space: nowrap; width: 1%; padding-left: 14pt; }
-  .kartka th:first-child { width: 1%; }
+  .kartka-pakowanie th:first-child { width: 1%; white-space: nowrap; }
+  .kartka-pakowanie .kartka__numer { text-align: right; }
+  .kartka-pakowanie .kartka__gora { gap: 5mm; }
+  .kartka .linia-uwag { display: flex; gap: 3mm; }
+  .kartka .linia-uwag::after { content: ""; flex: 1; border-bottom: 1px solid #444; }
   .kartka .kratka { width: 14pt; height: 14pt; border: 1px solid #000; display: inline-block; }
   .kartka__razem td { border-bottom: none; border-top: 2px solid #000; font-weight: bold; font-size: 13pt; }
   .kartka__uwagi { border: 1px solid #000; padding: 6pt 8pt; margin-top: 10pt; min-height: 30pt; }
   .kartka__stopka { margin-top: 18pt; display: grid; grid-template-columns: 1fr 1fr; gap: 24pt; font-size: 9pt; }
   .kartka__stopka div { border-top: 1px solid #000; padding-top: 3pt; }
+  .druk-tytul { font-size: 19pt; font-weight: bold; margin: 4mm 0; line-height: 1.15; }
+  .wydawka td { padding: 3mm 1mm; font-size: 10pt; }
+  .wydawka .kratka { text-align: center; line-height: 13pt; }
+  .wydawka th:first-child { width: 18%; }
+  .wydawka th:nth-child(2) { width: 27%; }
+  .wydawka th { letter-spacing: .03em; }
+  .pokwitowanie { min-height: 130mm; padding: 8mm 4mm; break-inside: avoid; font-size: 12pt; }
+  .pokwitowanie + .pokwitowanie { border-top: 1px dashed #555; }
+  .pokwitowanie .kartka__stopka { margin-top: 16mm; }
+  .etykiety { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .etykieta-paczki { min-height: 65mm; border: 1px dashed #888; padding: 5mm; break-inside: avoid; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .etykieta-paczki .druk-tytul { font-size: 16pt; }
+  .etykieta-paczki strong { margin-top: 3mm; }
   .kartka__nota { font-size: 9pt; color: #333; margin-top: 6pt; }
 </style>
 </head>
@@ -349,19 +447,32 @@
   <section id="widok-catering" hidden>
     <div class="catering-gora">
       <span class="podsumowanie" id="c-podsumowanie"></span>
+      <button class="btn btn--jasny" id="c-nowe" disabled>Nowe z telefonu</button>
       <button class="btn btn--jasny" id="c-tryb" aria-pressed="false">Tryb wydawania</button>
       <button class="btn btn--jasny" id="c-odswiez">Odśwież</button>
-      <a class="btn btn--jasny" href="/panel/druk/karteczka-opinia.pdf" target="_blank" rel="noopener">Karteczki z QR do opinii (PDF)</a>
-      <button class="btn btn--jasny" id="c-zestawienie">Drukuj zestawienie dla kuchni</button>
-      <button class="btn btn--ciemny" id="c-drukuj-wszystkie">Drukuj widoczne zamówienia</button>
+      <details class="c-druki"><summary>Wydruki</summary>
+        <p id="c-zakres"></p>
+        <div class="catering-gora">
+          <button class="btn btn--ciemny" id="c-drukuj-wszystkie">Karty pakowania</button>
+          <button class="btn btn--jasny" id="c-lista">Lista wydawki</button>
+          <button class="btn btn--jasny" id="c-podpis">Potwierdzenia odbioru</button>
+          <button class="btn btn--jasny" id="c-etykiety">Etykiety na paczki</button>
+          <button class="btn btn--jasny" id="c-zestawienie">Zestawienie dla kuchni</button>
+          <a class="btn btn--jasny" href="/panel/druk/karteczka-opinia.pdf" target="_blank" rel="noopener">Karteczki z QR do opinii</a>
+        </div>
+      </details>
     </div>
+    <div class="c-filtry" id="c-szybkie"></div>
+    <details class="c-wiecej"><summary>Etap, płatność i godziny odbiorów</summary>
     <div class="c-filtry" id="c-filtr-etap" role="group" aria-label="Filtr etapu"><span class="etykieta-filtra">Etap</span></div>
     <div class="c-filtry" id="c-filtr-platnosc" role="group" aria-label="Filtr płatności"><span class="etykieta-filtra">Płatność</span></div>
+    <div class="c-filtry" id="c-slot"></div>
+    </details>
     <div class="c-filtry">
       <span class="etykieta-filtra">Szukaj</span>
-      <input type="search" id="c-szukaj" placeholder="numer, nazwisko, telefon…" aria-label="Szukaj zamówienia">
+      <input type="search" id="c-szukaj" placeholder="Numer, nazwisko, telefon, e-mail…" aria-label="Szukaj zamówienia">
       <label class="etykieta-filtra" for="c-sort" style="min-width:0;margin-left:.6rem">Sortuj</label>
-      <select id="c-sort">
+      <select id="c-sort" aria-label="Sortowanie zamówień">
         <option value="numer">wg numeru</option>
         <option value="etap">wg etapu</option>
         <option value="platnosc">wg płatności</option>
@@ -584,6 +695,7 @@
 
   // ======================= STATYSTYKI =======================
   var ZRODLA = {
+    telefon: 'Telefon',
     'google/wizytowka': 'Wizytówka Google', 'google': 'Google (wyszukiwarka)', 'bezposrednio': 'Wejście bezpośrednie',
     'instagram': 'Instagram', 'facebook': 'Facebook', 'qr-front/offline': 'Kod QR (ekspozytor)', 'qr-witaj': 'Kod QR (/witaj/)',
     'qr-gosc': 'Kod QR (/gosc/)', 'chatgpt': 'ChatGPT', 'perplexity': 'Perplexity', '': 'nieznane'
@@ -967,13 +1079,13 @@
   var KOLEJNOSC_ETAPOW = ['przyjete', 'gotowe', 'wydane', 'anulowane'];
   var PLATNOSCI = { nieoplacone: 'Nieopłacone', oplacone: 'Opłacone' };
   var FORMY_ZADATKU = { gotowka: 'gotówka', przelew: 'przelew', blik: 'BLIK', karta: 'karta' };
-  var cf = { etap: 'aktywne', platnosc: 'wszystkie', szukaj: '', sort: 'numer', wydawanie: false };
+  var cf = { slot: '*', filtr: '', etap: 'aktywne', platnosc: 'wszystkie', szukaj: '', sort: 'numer', wydawanie: false };
 
   // Rozliczenie: kwota po zważeniu zastępuje sumę „ok.”, zadatek pomniejsza kwotę do zapłaty.
-  function kwotaZamowienia(z) { return z.sumaKoncowa != null ? z.sumaKoncowa : z.suma; }
-  function przyblizona(z) { return !!z.saWagowe && z.sumaKoncowa == null; }
+  function kwotaZamowienia(z) { return z.wartosc ?? z.sumaKoncowa ?? z.suma; }
+  function przyblizona(z) { return z.szacunek ?? (!!z.saWagowe && z.sumaKoncowa == null); }
   function zadatekKwota(z) { return z.zadatek ? z.zadatek.kwota : 0; }
-  function doZaplaty(z) { return z.platnosc === 'oplacone' ? 0 : Math.round((kwotaZamowienia(z) - zadatekKwota(z)) * 100) / 100; }
+  function doZaplaty(z) { return z.pozostalo ?? (z.platnosc === 'oplacone' ? 0 : Math.round((kwotaZamowienia(z) - zadatekKwota(z) - (z.doplacono || 0)) * 100) / 100); }
   function tekstDoZaplaty(z) {
     var d = doZaplaty(z);
     if (z.platnosc === 'oplacone') return 'opłacone';
@@ -988,51 +1100,68 @@
     return k;
   }
   function inneZamowienia(z) {
-    if (z.etap === 'anulowane') return [];
+    if (!aktywny(z) || z.grupa) return [];
     var moje = kluczeKlienta(z);
     return stan.catering.filter(function (x) {
-      return x.id !== z.id && x.etap !== 'anulowane' && kluczeKlienta(x).some(function (k) { return moje.indexOf(k) !== -1; });
+      return x.id !== z.id && !x.grupa && aktywny(x) && x.odbior === z.odbior && kluczeKlienta(x).some(function (k) { return moje.indexOf(k) !== -1; });
     }).sort(function (a, b) { return nrSort(a) - nrSort(b); });
   }
-  function opisPowiazanych(z, zKwota) {
-    var inne = inneZamowienia(z);
-    if (!inne.length) return '';
-    var t = 'Ten sam klient ma też: ' + inne.map(function (x) { return 'nr ' + x.numer + (zKwota ? ' (' + tekstDoZaplaty(x) + ')' : ''); }).join(', ') + '.';
-    if (zKwota) {
-      var wszystkie = [z].concat(inne);
-      var razem = wszystkie.reduce(function (s, x) { return s + Math.max(0, doZaplaty(x)); }, 0);
-      t += ' Razem do zapłaty: ' + (wszystkie.some(function (x) { return przyblizona(x) && x.platnosc !== 'oplacone'; }) ? 'ok. ' : '') + zl(razem) + '.';
-    }
-    return t;
+  function opisPowiazanych(z) {
+    const inne = inneZamowienia(z);
+    return inne.length ? 'Ten sam telefon lub e-mail · sprawdź nr ' + inne.map(x => x.numer).join(', ') : '';
   }
 
   function zamowien(n) { return n + ' ' + (n === 1 ? 'zamówienie' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'zamówienia' : 'zamówień')); }
-  function nrSort(z) { var p = String(z.numer || '0/0').split('/'); return Number(p[1]) * 100000 + Number(p[0]); }
+  function nrSort(z) { var p = String(z.numer || '0/0').split(',')[0].split('/'); return Number(p[1]) * 100000 + Number(p[0]); }
   // Kolejność kategorii i pozycji w zestawieniu = kolejność w catering/menu.json
   var kolejnoscMenu = null;
-  function wczytajKolejnoscMenu() {
-    if (kolejnoscMenu) return Promise.resolve();
-    return fetch('/catering/menu.json').then(function (r) { return r.json(); }).then(function (m) {
-      kolejnoscMenu = { kat: {}, poz: {} };
-      var i = 0;
-      m.kategorie.forEach(function (k, ki) { kolejnoscMenu.kat[k.nazwa] = ki; k.pozycje.forEach(function (p) { kolejnoscMenu.poz[p.id] = i++; }); });
-    }).catch(function () {});
-  }
+  let odczyt = 0;
+  stan.przedzialy = [];
   function wczytajCatering() {
-    wczytajKolejnoscMenu();
+    const nr = ++odczyt;
     return api('catering').then(function (w) {
+      if (nr !== odczyt) return;
       stan.catering = w.zamowienia;
+      stan.menu = w.menu;
+      stan.przedzialy = w.przedzialy;
+      $('c-nowe').disabled = false;
+      kolejnoscMenu = { kat: {}, poz: {} };
+      let i = 0;
+      w.menu.kategorie.forEach((k, ki) => {
+        kolejnoscMenu.kat[k.nazwa] = ki;
+        k.pozycje.forEach(p => { kolejnoscMenu.poz[p.id] = i++; });
+      });
       rysujCatering();
-    }).catch(function (e) { if (e.message !== 'sesja') komunikat('Nie udało się wczytać zamówień.', true); });
+    }).catch(function (e) { if (e.message !== 'sesja') komunikat('Nie udało się odświeżyć listy. Odśwież panel przed kolejną zmianą.', true); });
   }
   $('c-odswiez').addEventListener('click', wczytajCatering);
 
   // Filtry: etap (z licznikami), płatność, szukaj, sortowanie
   function przyciskFiltra(grupa, wartosc, etykieta, ile) {
-    return el('button', { type: 'button', 'aria-pressed': cf[grupa] === wartosc ? 'true' : 'false', onclick: function () { cf[grupa] = wartosc; rysujCatering(); } },
+    return el('button', { type: 'button', 'aria-pressed': cf[grupa] === wartosc && !(grupa === 'filtr' && !wartosc && cf.etap !== 'aktywne') ? 'true' : 'false', onclick: function () { cf[grupa] = wartosc;
+      if (grupa === 'etap' && wartosc !== 'aktywne') cf.filtr = '';
+      if (grupa === 'filtr') {
+        cf.etap = 'aktywne'; cf.platnosc = 'wszystkie'; cf.slot = '*'; cf.szukaj = $('c-szukaj').value = '';
+      }
+      rysujCatering(); } },
       [etykieta, ile != null ? el('span', { class: 'ile', text: '(' + ile + ')' }) : null]);
   }
+  const filtry = {
+    '': ['Aktywne', () => true],
+    duplikaty: ['Wspólne dane', z => inneZamowienia(z).length > 0],
+    grupy: ['Połączone', z => !!z.sklad],
+    kontakt: ['Do potwierdzenia', z => aktywny(z) && !z.potwierdzone],
+    druk: ['Do wydruku', z => aktywny(z) && z.doDruku]
+  };
   function rysujFiltry() {
+    const aktywne = stan.catering.filter(aktywny);
+    $('c-szybkie').replaceChildren(...Object.entries(filtry).map(([v, [n, test]]) =>
+      przyciskFiltra('filtr', v, n, aktywne.filter(test).length)));
+    $('c-slot').replaceChildren(przyciskFiltra('slot', '*', 'Każda godzina'), ...['', ...stan.przedzialy].map(v =>
+      przyciskFiltra('slot', v, v || 'Nieustalone', oblozenie(v))));
+    document.querySelector('.c-wiecej summary').textContent = 'Filtry · ' + (ETAPY[cf.etap] || (cf.etap === 'aktywne' ? 'do realizacji' : 'wszystkie etapy')) +
+      (cf.platnosc !== 'wszystkie' ? ' · ' + (PLATNOSCI[cf.platnosc] || 'z zadatkiem') : '') + ' · ' + (cf.slot === '*' ? 'godziny odbioru' : cf.slot || 'nieustalone');
+
     var wszystkie = stan.catering;
     var ile = function (f) { return wszystkie.filter(f).length; };
     var fe = $('c-filtr-etap');
@@ -1044,7 +1173,7 @@
     while (fp.children.length > 1) fp.removeChild(fp.lastChild);
     fp.appendChild(przyciskFiltra('platnosc', 'wszystkie', 'Wszystkie'));
     Object.keys(PLATNOSCI).forEach(function (p) { fp.appendChild(przyciskFiltra('platnosc', p, PLATNOSCI[p], ile(function (z) { return z.platnosc === p && z.etap !== 'anulowane'; }))); });
-    fp.appendChild(przyciskFiltra('platnosc', 'zadatek', 'Z zadatkiem', ile(function (z) { return !!z.zadatek && z.platnosc !== 'oplacone' && z.etap !== 'anulowane'; })));
+    fp.appendChild(przyciskFiltra('platnosc', 'zadatek', 'Z zadatkiem', ile(function (z) { return !!czesci(z).some(x => x.zadatek && x.platnosc !== 'oplacone') && z.etap !== 'anulowane'; })));
   }
   $('c-szukaj').addEventListener('input', function (e) { cf.szukaj = e.target.value.trim().toLowerCase(); rysujCatering(); });
   $('c-sort').addEventListener('change', function (e) { cf.sort = e.target.value; rysujCatering(); });
@@ -1052,14 +1181,14 @@
   function widoczneZamowienia() {
     var q = cf.szukaj, cyfry = q.replace(/\D/g, '');
     var lista = stan.catering.filter(function (z) {
+      if (!filtry[cf.filtr][1](z) || (cf.slot !== '*' && cf.slot !== (z.przedzial || ''))) return false;
       if (cf.etap === 'aktywne' && !(z.etap === 'przyjete' || z.etap === 'gotowe')) return false;
       if (cf.etap !== 'aktywne' && cf.etap !== 'wszystkie' && z.etap !== cf.etap) return false;
-      if (cf.platnosc === 'zadatek') { if (!z.zadatek || z.platnosc === 'oplacone') return false; }
+      if (cf.platnosc === 'zadatek') { if (!czesci(z).some(x => x.zadatek && x.platnosc !== 'oplacone')) return false; }
       else if (cf.platnosc !== 'wszystkie' && z.platnosc !== cf.platnosc) return false;
       if (q) {
-        var tekst = (z.numer + ' ' + z.imie + ' ' + z.nazwisko + ' ' + z.email).toLowerCase();
-        var tel = z.telefon.replace(/\D/g, '');
-        if (tekst.indexOf(q) === -1 && !(cyfry.length >= 3 && tel.indexOf(cyfry) !== -1)) return false;
+        if (!czesci(z).some(x => [x.numer, x.imie + ' ' + x.nazwisko, x.email].join(' ').toLowerCase().includes(q) ||
+          (cyfry.length >= 3 && /^[+0-9 ()-]+$/.test(q) && x.telefon.replace(/\D/g, '').includes(cyfry)))) return false;
       }
       return true;
     });
@@ -1077,18 +1206,19 @@
     rysujFiltry();
     var aktywne = stan.catering.filter(function (z) { return z.etap !== 'anulowane'; });
     var suma = aktywne.reduce(function (s, z) { return s + kwotaZamowienia(z); }, 0);
-    var zaplacone = aktywne.filter(function (z) { return z.platnosc === 'oplacone'; }).reduce(function (s, z) { return s + kwotaZamowienia(z); }, 0);
-    var zadatki = aktywne.filter(function (z) { return z.platnosc !== 'oplacone'; }).reduce(function (s, z) { return s + zadatekKwota(z); }, 0);
-    var doPobrania = aktywne.reduce(function (s, z) { return s + Math.max(0, doZaplaty(z)); }, 0);
-    $('c-podsumowanie').textContent = aktywne.length ? zamowien(aktywne.length) + ' (bez anulowanych) · razem ok. ' + zl(suma) + ' · opłacone ' + zl(zaplacone) +
-      (zadatki ? ' · zadatki ' + zl(zadatki) : '') + ' · do pobrania przy odbiorze ok. ' + zl(doPobrania) : '';
+    var doPobrania = aktywne.reduce((s, z) => s + Math.max(0, doZaplaty(z)), 0);
+    var wplaty = aktywne.reduce((s, z) => s + z.wplacono, 0);
+    $('c-podsumowanie').textContent = aktywne.length ? zamowien(aktywne.flatMap(czesci).length) + ' · do wydania: ' +
+      aktywne.filter(aktywny).length + ' · razem ok. ' + zl(suma) + ' · wpłaty ' + zl(wplaty) + ' · do pobrania ok. ' + zl(doPobrania) : '';
     $('c-tryb').setAttribute('aria-pressed', cf.wydawanie ? 'true' : 'false');
     $('c-tryb').textContent = cf.wydawanie ? 'Zakończ tryb wydawania' : 'Tryb wydawania';
 
     var lista = widoczneZamowienia();
     var doDruku = lista.filter(function (z) { return z.etap !== 'anulowane'; });
     $('c-drukuj-wszystkie').disabled = !doDruku.length;
-    $('c-zestawienie').disabled = !doDruku.length;
+    for (const id of ['c-zestawienie', 'c-lista', 'c-podpis', 'c-etykiety']) $(id).disabled = !doDruku.length;
+    $('c-zakres').textContent = 'Tylko widoczne odbiory bez anulowanych: ' + doDruku.length +
+      '. Każda grupa to jeden odbiór. Bez liczby paczek drukujemy jedną etykietę do uzupełnienia.';
     $('c-nota-filtra').textContent = 'Widoczne: ' + lista.length + '. Druk i zestawienie dla kuchni obejmują widoczne zamówienia bez anulowanych (' + doDruku.length + ').';
 
     var box = $('lista-catering');
@@ -1098,73 +1228,419 @@
   }
   $('c-tryb').addEventListener('click', function () {
     cf.wydawanie = !cf.wydawanie;
-    if (cf.wydawanie) { cf.etap = 'aktywne'; cf.sort = 'nazwisko'; $('c-sort').value = 'nazwisko'; }
+    if (cf.wydawanie) { cf.szukaj = $('c-szukaj').value = ''; cf.etap = 'aktywne'; cf.filtr = ''; cf.slot = '*'; cf.platnosc = 'wszystkie'; cf.sort = 'nazwisko'; $('c-sort').value = 'nazwisko'; }
     rysujCatering();
     if (cf.wydawanie) $('c-szukaj').focus();
   });
 
+  function czesci(z) { return z.sklad || [z]; }
+  function aktywny(z) { return z.etap === 'przyjete' || z.etap === 'gotowe'; }
+  function calosc(z) { return stan.catering.find(x => x.id === (z.grupa || z.id)) || z; }
+  function przycisk(text, onclick, glowny) {
+    return el('button', { type: 'button', class: 'btn btn--' + (glowny ? 'ciemny' : 'jasny'), text, onclick });
+  }
+  function pole(label, input) { return el('label', {}, [label, input]); }
+  function naLiczbe(v) { return Number(String(v).trim().replace(',', '.')); }
+  function saldo(v) { return (v < 0 ? 'Do zwrotu ' : 'Do zapłaty ') + zl(Math.abs(v)); }
+  function wersje(lista) { return Object.fromEntries(lista.map(x => [x.id, x.wersja])); }
+
+  const bledyCateringu = {
+    konflikt: 'Ktoś zmienił zamówienie lub trwa wysyłka. Odśwież listę i sprawdź dane przed ponownym zapisem.',
+    'brak-powodu': 'Podaj powód anulowania.', 'zly-zadatek': 'Sprawdź kwotę i formę zadatku.',
+    'zla-kwota': 'Podaj dodatnią kwotę po zważeniu.', 'bez-zmian': 'Nie zmieniono żadnej pozycji.',
+    grupa: 'Sprawdź zgodność kontaktu i terminu. Przed zmianą składu rozłącz odbiór.',
+    etap: 'Można zmieniać tylko aktywne zamówienia.', oplacone: 'Najpierw sprawdź i skoryguj rozliczenie.',
+    adres: 'Wybierz adres i potwierdź jego weryfikację.', kontakt: 'Sprawdź imię, nazwisko, telefon i e-mail.',
+    pozycje: 'Sprawdź ilości, ceny i gramatury. Wybierz co najmniej jedną pozycję.',
+    waga: 'Przed wydaniem wpisz kwotę po zważeniu.', zwazone: 'Potwierdź ponowne przeliczenie wagi.', termin: 'Wybierz przedział odbioru.'
+  };
+  async function zapiszCatering(b, btn, okno) {
+    const blad = okno && okno.querySelector('[role=alert]');
+    if (blad) { blad.textContent = ''; okno.dataset.trwa = '1'; okno.querySelector('header button').disabled = true; }
+    btn.disabled = true;
+    try {
+      const w = await api('catering-status', { method: 'POST', body: b });
+      if (okno) okno.close();
+      if (b.akcja === 'polacz' || b.akcja === 'rozlacz') {
+        cf.filtr = b.akcja === 'polacz' ? 'grupy' : 'duplikaty';
+        cf.slot = '*'; cf.platnosc = 'wszystkie';
+      }
+      if (b.akcja === 'telefon') {
+        cf.etap = 'aktywne'; cf.platnosc = 'wszystkie'; cf.filtr = ''; cf.slot = '*';
+        cf.szukaj = $('c-szukaj').value = w.numer;
+      }
+      const info = w.mail === false ? ' Mail nie wyszedł. Sprawdź adres i ponów wysyłkę.' :
+        w.mail ? ' Zlecono wysyłkę maila.' : '';
+      komunikat('Nr ' + w.numer + ' · zapisano.' + info + (w.utrwalono === false ? ' Nie udało się potwierdzić wyniku w historii.' : ''), w.mail === false || w.utrwalono === false);
+      await wczytajCatering();
+    } catch (e) {
+      if (e.message === 'sesja') { if (okno) okno.close(); return; }
+      const opis = bledyCateringu[e.message] || 'Nie potwierdzono zapisu. Odśwież listę przed ponowieniem.';
+      if (blad) blad.textContent = opis;
+      else komunikat(opis, true);
+    } finally { btn.disabled = false; if (okno) { delete okno.dataset.trwa; okno.querySelector('header button').disabled = false; } }
+  }
   function zmienStatus(z, zmiana, przycisk) {
-    if (przycisk) przycisk.disabled = true;
-    return api('catering-status', { method: 'POST', body: Object.assign({ id: z.id }, zmiana) })
-      .then(function (w) {
-        var i = stan.catering.findIndex(function (x) { return x.id === z.id; });
-        stan.catering[i] = w.zamowienie;
-        var ost = w.zamowienie.historia[w.zamowienie.historia.length - 1];
-        komunikat('Nr ' + z.numer + ': ' + (ost ? ost.co : 'zapisano'), ost && /NIE wyszedł/.test(ost.co));
-        rysujCatering();
-      })
-      .catch(function (e) { if (e.message !== 'sesja') { if (przycisk) przycisk.disabled = false; komunikat({ 'brak-powodu': 'Podaj powód anulowania.', 'zly-zadatek': 'Podaj kwotę zadatku (więcej niż 0 zł) i formę wpłaty.', 'zla-kwota': 'Kwota po zważeniu musi być większa od 0 zł.' }[e.message] || 'Nie udało się zapisać zmiany.', true); } });
+    return zapiszCatering({ id: z.id, wersje: wersje(czesci(calosc(z))), akcja: 'status', ...zmiana }, przycisk);
   }
 
-  function kartaZamowienia(z) {
-    var anulowane = z.etap === 'anulowane';
-    var segEtap = el('div', { class: 'segment', role: 'group', 'aria-label': 'Etap zamówienia ' + z.numer }, ['przyjete', 'gotowe', 'wydane'].map(function (e) {
-      return el('button', { type: 'button', 'aria-pressed': z.etap === e ? 'true' : 'false', text: ETAPY[e], disabled: anulowane,
-        onclick: function (ev) { if (z.etap !== e) zmienStatus(z, { etap: e }, ev.target); } });
-    }));
-    var segPlat = el('div', { class: 'segment', role: 'group', 'aria-label': 'Płatność zamówienia ' + z.numer }, Object.keys(PLATNOSCI).map(function (p) {
-      return el('button', { type: 'button', 'aria-pressed': z.platnosc === p ? 'true' : 'false', text: PLATNOSCI[p], disabled: anulowane,
-        onclick: function (ev) { if (z.platnosc !== p) zmienStatus(z, { platnosc: p }, ev.target); } });
-    }));
-    var karta = el('div', { class: 'karta zam zam--' + z.etap }, [
-      el('div', { class: 'zam__gora' }, [
-        el('span', { class: 'zam__numer', text: 'Nr ' + z.numer }),
-        el('span', { class: 'status status--' + z.etap, text: ETAPY[z.etap] }),
-        anulowane ? null : el('span', { class: 'status status--' + z.platnosc, text: PLATNOSCI[z.platnosc] }),
-        anulowane || !z.zadatek || z.platnosc === 'oplacone' ? null : el('span', { class: 'status status--zadatek', text: 'Zadatek' }),
-        el('span', { class: 'zam__suma', text: (przyblizona(z) ? 'ok. ' : '') + zl(kwotaZamowienia(z)) })
-      ]),
-      el('div', {}, [el('strong', { text: z.imie + ' ' + z.nazwisko }), ' · ',
-        el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon }), ' · ', el('a', { href: 'mailto:' + z.email, text: z.email })]),
-      el('ul', {}, z.pozycje.map(function (p) { return el('li', { text: p.nazwa + ' - ' + p.ilosc }); })),
-      z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: „' + z.uwagi + '”' }) : null,
-      anulowane ? null : linijkaRozliczenia(z),
-      opisPowiazanych(z) ? el('div', { class: 'zam__powiazane', text: opisPowiazanych(z) }) : null,
-      z.mailDoRestauracjiWyslany === false || z.mailDoKlientaWyslany === false ? el('div', { class: 'ostrzezenie', text: 'UWAGA: ' + [
-        z.mailDoRestauracjiWyslany === false ? 'powiadomienie mailowe do restauracji nie wyszło' : '',
-        z.mailDoKlientaWyslany === false ? 'klient nie dostał potwierdzenia mailem - zadzwoń' : ''
-      ].filter(Boolean).join('; ') + '.' }) : null,
-      anulowane ? el('div', { class: 'rez__uwagi', text: 'Powód anulowania: ' + z.powodAnulowania }) : null,
-      el('div', { class: 'zam__sterowanie' }, anulowane ? [
-        el('button', { class: 'btn btn--jasny', text: 'Przywróć zamówienie', onclick: function (ev) { zmienStatus(z, { etap: 'przyjete' }, ev.target); } })
-      ] : [
-        segEtap, segPlat,
-        el('button', { class: 'btn btn--jasny', text: 'Zadatek / waga…', onclick: function () { formularzRozliczenia(karta, z); } }),
-        el('button', { class: 'btn btn--jasny', text: 'Drukuj', onclick: function () { drukuj([z]); } }),
-        el('button', { class: 'btn btn--jasny', text: 'Anuluj…', onclick: function () { formularzAnulowania(karta, z); } })
-      ]),
-      el('details', { class: 'zam__historia' }, [
-        el('summary', { text: 'Historia (' + (z.historia || []).length + ')' }),
-        el('ol', {}, (z.historia || []).map(function (h) { return el('li', { text: kiedyUtworzono(h.kiedy) + ' - ' + h.co }); }))
-      ])
+  // Wspólny formularz obsługi. Przed zapisem pokazujemy adres i zakres odbioru.
+  function formularz(tytul, etykieta, wykonaj) {
+    const okno = el('dialog', { class: 'edycja', 'aria-labelledby': 'e-tytul' });
+    const zawartosc = el('div', { class: 'edycja__tresc' });
+    const podsumowanie = el('div', { class: 'edycja__suma', 'aria-live': 'polite' });
+    const blad = el('div', { class: 'ostrzezenie', role: 'alert' });
+    const zapisz = el('button', { type: 'submit', class: 'btn btn--ciemny', text: etykieta });
+    const form = el('form', { onsubmit: function (e) {
+      e.preventDefault();
+      if (zapisz.disabled || !etykieta) return;
+      const body = wykonaj();
+      if (typeof body === 'string') { blad.textContent = body; return; }
+      zapiszCatering(body, zapisz, okno);
+    } }, [
+      el('header', {}, [el('h2', { id: 'e-tytul', text: tytul }), przycisk('Zamknij', () => okno.close())]),
+      zawartosc, el('footer', {}, [podsumowanie, blad, zapisz])
     ]);
+    okno.append(form);
+    document.body.append(okno);
+    okno.addEventListener('close', () => okno.remove());
+    okno.addEventListener('cancel', e => { if (okno.dataset.trwa) e.preventDefault(); });
+    return { zawartosc, podsumowanie, zapisz, pokaz: () => okno.showModal() };
+  }
+  function wysylka(f, lista, domyslnie, tylkoMail) {
+    const adresy = [...new Set(lista.map(x => x.email))];
+    const wybor = el('select', {}, adresy.filter(Boolean).map(a => el('option', { text: a, value: a })));
+    const rozne = adresy.length > 1;
+    const potwierdz = el('input', { type: 'checkbox' });
+    const wyslij = el('input', { type: 'checkbox', checked: domyslnie && !!wybor.value, disabled: !wybor.value || tylkoMail });
+    const pola = el('div', { class: 'edycja__pola' }, [
+      pole('Adres podsumowania', wybor),
+      rozne ? pole('Sprawdzono z klientem adres dla wszystkich numerów', potwierdz) : null
+    ]);
+    const etykieta = f.zapisz.textContent;
+    wybor.onchange = () => { potwierdz.checked = false; };
+    function zmien() {
+      pola.hidden = !wyslij.checked || !rozne;
+      potwierdz.required = rozne && wyslij.checked;
+      f.zapisz.textContent = etykieta + (wyslij.checked && !tylkoMail ? ' i wyślij mail' : '');
+    }
+    wyslij.onchange = zmien;
+    zmien();
+    f.zawartosc.append(el('div', { class: 'edycja__mail' }, [
+      pole(wybor.value ? 'Podsumowanie nr ' + lista.map(x => x.numer).join(', ') + (rozne ? '' : ' na ' + wybor.value) : 'Brak adresu e-mail', wyslij), pola
+    ]));
+    return () => ({ powiadom: wyslij.checked, adres: wybor.value, zweryfikowano: potwierdz.checked });
+  }
+  function godzina(wartosc) {
+    return el('select', {}, ['', ...stan.przedzialy].map(v => el('option', {
+      value: v, selected: v === wartosc, text: (v || 'Bez ustalonej godziny') + ' · ' + oblozenie(v) + ' odb.'
+    })));
+  }
+  function oblozenie(v) { return stan.catering.filter(x => aktywny(x) && (x.przedzial || '') === v).length; }
+  function ustalenia(z, tylkoMail) {
+    const lista = czesci(z);
+    const slot = godzina(z.przedzial);
+    const paczki = el('input', { type: 'number', min: 1, max: 99, value: z.paczki || '', placeholder: 'Ustal przy pakowaniu' });
+    const potwierdz = el('input', { type: 'checkbox', checked: !!z.potwierdzone });
+    const notatka = el('textarea', { maxlength: 600, rows: 3, text: lista[0].notatka || '' });
+    const f = formularz((tylkoMail ? 'Podsumowanie' : 'Ustalenia') + ' · ' + z.numer, tylkoMail ? 'Wyślij podsumowanie' : 'Zapisz', () => ({
+      id: z.id, wersje: wersje(lista), akcja: tylkoMail ? 'mail' : 'odbior',
+      przedzial: slot.value, paczki: paczki.value ? Number(paczki.value) : null, potwierdzone: potwierdz.checked, notatka: notatka.value, ...mail()
+    }));
+    if (!tylkoMail) f.zawartosc.append(pole('Odbiór · ' + z.odbior, slot), pole('Liczba paczek na cały odbiór', paczki), pole('Potwierdzono telefonicznie', potwierdz),
+      pole('Notatka wewnętrzna do nr ' + lista[0].numer + ' (bez wysyłki do klienta)', notatka));
+    else f.zawartosc.append(el('p', { text: z.termin + ' · ' + tekstDoZaplaty(z) }), potrawy(z));
+    const mail = wysylka(f, lista, tylkoMail, tylkoMail);
+    f.pokaz();
+  }
+  function laczenie(z) {
+    const rozlacz = !!z.sklad;
+    const lista = rozlacz ? z.sklad : [z, ...inneZamowienia(z)];
+    const slot = godzina(z.przedzial);
+    const wybor = lista.map((x, i) => el('input', { type: 'checkbox', checked: !i || rozlacz, disabled: !i || rozlacz }));
+    const wybrane = () => lista.filter((x, i) => wybor[i].checked);
+    const f = formularz(rozlacz ? 'Rozłącz odbiór' : 'Połącz zamówienia', rozlacz ? 'Rozłącz' : 'Połącz', () => {
+      if (slot.value === 'wybierz') return 'Wybierz wspólną godzinę odbioru.';
+      if (wybrane().length < 2) return 'Zaznacz co najmniej dwa zamówienia.';
+      return { id: z.id, wersje: wersje(wybrane()), akcja: rozlacz ? 'rozlacz' : 'polacz', przedzial: slot.value, ...mail() };
+    });
+    f.zawartosc.append(el('p', { text: rozlacz ? 'Każdy numer zachowa swoje pozycje, wpłaty i godzinę odbioru.' :
+      'Sprawdź z klientem, które zamówienia odebrać razem. Identyczną listę dań warto sprawdzić pod kątem przypadkowego powtórzenia.' }));
+    const karty = el('div', { class: 'edycja__wybor' });
+    lista.forEach((x, i) => {
+      const zgodnosc = !i || rozlacz ? '' : kluczeKlienta(x).filter(k => kluczeKlienta(z).includes(k)).map(k => k.startsWith('e') ? 'e-mail' : 'telefon').join(' i ');
+      karty.append(el('div', { class: 'karta' }, [
+        pole('Nr ' + x.numer + ' · ' + x.imie + ' ' + x.nazwisko, wybor[i]),
+        el('div', { text: x.telefon + ' · ' + (x.email || 'brak e-maila') }),
+        zgodnosc ? el('strong', { text: 'Zgodny ' + zgodnosc }) : null,
+        potrawy(x), el('div', { text: x.uwagi || '' }), el('div', { text: x.termin }),
+        el('strong', { text: zl(x.wartosc) + ' · ' + saldo(x.pozostalo) })
+      ]));
+    });
+    f.zawartosc.append(karty);
+    if (!rozlacz) f.zawartosc.append(pole('Wspólny przedział odbioru', slot));
+    let mail = () => ({});
+    function przelicz() {
+      const g = wybrane();
+      const razem = k => g.reduce((s, x) => s + x[k], 0);
+      f.podsumowanie.textContent = zamowien(g.length) + ' · ' + (g.some(x => x.szacunek) ? 'ok. ' : '') +
+        zl(razem('wartosc')) + ' · wpłaty ' + zl(razem('wplacono')) + ' · ' + saldo(razem('pozostalo'));
+      if (!rozlacz) {
+        f.zapisz.disabled = g.length < 2;
+        if (new Set(g.map(x => x.przedzial || '')).size > 1 && !slot.dataset.wybrano) {
+          if (!slot.querySelector('[value="wybierz"]')) slot.prepend(el('option', { value: 'wybierz', text: 'Różne godziny · wybierz wspólną' }));
+          slot.value = 'wybierz';
+        }
+        slot.onchange = () => { slot.dataset.wybrano = '1'; };
+        f.zawartosc.querySelector('.edycja__mail')?.remove();
+        f.zapisz.textContent = 'Połącz';
+        mail = wysylka(f, g, false);
+      }
+    }
+    karty.onchange = przelicz;
+    przelicz();
+    f.pokaz();
+  }
+
+  function edytor(z) {
+    const nowy = !z;
+    const grupa = z ? calosc(z) : null;
+    const lista = z ? czesci(grupa) : [];
+    const proba = nowy ? crypto.randomUUID() : null;
+    const ilosci = {}, inne = [], kontakt = {};
+    let mail, slot, przeliczWage, zachowaj;
+    const f = formularz(nowy ? 'Zamówienie telefoniczne' : 'Edytuj nr ' + z.numer, 'Zapisz', () => {
+      const body = { ilosci, inne: inne.map(w => ({ nazwa: w.nazwa.value, cena: w.cena.value, q: naLiczbe(w.q.value), gramy: naLiczbe(w.gramy.value) })) };
+      if (nowy) {
+        for (const [k, pole] of Object.entries(kontakt)) body[k] = pole.value;
+        return { ...body, akcja: 'telefon', proba, przedzial: slot.value, powiadom: mail.checked };
+      }
+      return { ...body, akcja: 'edycja', id: z.id, wersje: wersje(lista), przelicz: !!przeliczWage?.checked, zachowajWplate: !!zachowaj?.checked, ...mail() };
+    });
+    if (nowy) {
+      const dane = el('div', { class: 'edycja__pola' });
+      for (const [k, t] of Object.entries({ imie: 'Imię', nazwisko: 'Nazwisko', telefon: 'Telefon', email: 'E-mail (opcjonalnie)', uwagi: 'Uwagi klienta' })) {
+        kontakt[k] = el('input', { required: !['email', 'uwagi'].includes(k), type: k === 'email' ? 'email' : k === 'telefon' ? 'tel' : 'text', maxlength: { imie: 60, nazwisko: 80, telefon: 30, email: 160, uwagi: 600 }[k], autocomplete: 'off' });
+        dane.append(pole(t, kontakt[k]));
+      }
+      slot = godzina('');
+      dane.append(pole('Odbiór · ' + stan.menu.odbior, slot));
+      f.zawartosc.append(dane);
+    } else {
+      f.zawartosc.append(el('p', { text: z.imie + ' ' + z.nazwisko + ' · ' + z.telefon + (z.grupa ? ' · Wspólny odbiór ' + grupa.numer : '') }));
+    }
+    const wiersze = [];
+    const szukaj = el('input', { type: 'search', placeholder: 'Znajdź danie…', 'aria-label': 'Znajdź danie' });
+    const wybrane = el('input', { type: 'checkbox' });
+    const brak = el('p', { hidden: true, text: 'Brak pasujących dań. Zmień filtr lub dodaj własną pozycję.' });
+    const norm = t => t.toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    function filtrujDania() {
+      const fraza = norm(szukaj.value.trim());
+      const widoczne = new Set();
+      for (const w of wiersze) {
+        w.wiersz.hidden = (wybrane.checked && !ilosci[w.p.id]) || !norm(w.p.n).includes(fraza);
+        if (!w.wiersz.hidden) widoczne.add(w.tytul);
+      }
+      for (const w of wiersze) w.tytul.hidden = !widoczne.has(w.tytul);
+      brak.hidden = !!widoczne.size;
+    }
+    szukaj.oninput = wybrane.onchange = filtrujDania;
+    szukaj.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+    f.zawartosc.append(el('div', { class: 'edycja__szukaj' }, [
+      szukaj, przycisk('Inne +', () => dodaj()), pole('Tylko wybrane', wybrane)
+    ]), brak);
+    function przelicz() {
+      let grosze = 0, wagowe = false;
+      for (const { p, kwota } of wiersze) {
+        const q = ilosci[p.id] || 0;
+        const g = Math.round(q / p.cenaZa * p.cena * 100);
+        grosze += g;
+        wagowe ||= !!(q && p.waga);
+        kwota.textContent = (p.waga && q ? 'ok. ' : '') + zl(g / 100);
+      }
+      for (const w of inne) {
+        const g = Math.round(naLiczbe(w.cena.value) * 100) * naLiczbe(w.q.value);
+        w.wartosc.textContent = Number.isFinite(g) ? zl(g / 100) : '—';
+        if (Number.isFinite(g)) grosze += g;
+      }
+      const suma = grosze / 100;
+      const poprzednia = z ? kwotaZamowienia(z) : 0;
+      const roznica = suma - poprzednia;
+      f.podsumowanie.textContent = (z ? 'Było ' + zl(poprzednia) + ' · ' : '') + 'Razem ' + (wagowe ? 'ok. ' : '') + zl(suma) +
+        (z ? ' · zmiana ' + (roznica > 0 ? '+' : '') + zl(roznica) + ' · wpłaty ' + zl(grupa.wplacono) +
+          ' · ' + (z.grupa ? 'cały odbiór · ' : '') + saldo(grupa.pozostalo + roznica) : '');
+    }
+    for (const k of stan.menu.kategorie) {
+      const tytul = el('h3', { text: k.nazwa });
+      f.zawartosc.append(tytul);
+      for (const p of k.pozycje) {
+        const q = z?.pozycje.find(x => x.id === p.id)?.q || 0;
+        if (q) ilosci[p.id] = q;
+        const kwota = el('strong');
+        const jednostka = p.jedn === 'porcja' ? '× 500 g' : p.jedn === 'szt' ? 'szt.' : p.jedn;
+        const ile = el('span', { 'aria-live': 'polite' });
+        const wiersz = el('div', { class: 'pozycja' });
+        const zmien = n => {
+          if (n) ilosci[p.id] = n; else delete ilosci[p.id];
+          ile.textContent = n + ' ' + jednostka;
+          minus.disabled = !n;
+          plus.disabled = n >= p.krok * 50;
+          wiersz.classList.toggle('wybrana', !!n);
+          przelicz();
+        };
+        const minus = przycisk('−', () => zmien(ilosci[p.id] - p.krok));
+        const plus = przycisk('+', () => zmien((ilosci[p.id] || 0) + p.krok));
+        minus.setAttribute('aria-label', 'Odejmij ' + p.n);
+        plus.setAttribute('aria-label', 'Dodaj ' + p.n);
+        wiersz.append(el('span', {}, [p.n, el('small', { text: zl(p.cena) + ' / ' + p.cenaZa + ' ' + jednostka })]),
+          el('div', {}, [minus, ile, plus]), kwota);
+        wiersze.push({ p, kwota, tytul, wiersz });
+        f.zawartosc.append(wiersz);
+        zmien(q);
+      }
+    }
+    const dodatkowe = el('div');
+    function dodaj(p = {}) {
+      const w = {
+        nazwa: el('input', { value: p.nazwa || '', maxlength: 100, required: true }),
+        gramy: el('input', { type: 'number', min: 1, max: 100000, value: p.gramy || '', required: true }),
+        q: el('input', { type: 'number', min: 1, max: 500, value: p.q || 1, required: true }),
+        cena: el('input', { inputmode: 'decimal', value: p.cena || '', required: true }),
+        wartosc: el('strong')
+      };
+      const rzad = el('div', { class: 'edycja__pola', oninput: przelicz }, [
+        pole('Nazwa', w.nazwa), pole('Gramatura szt. (g)', w.gramy), pole('Ilość (szt.)', w.q), pole('Cena za szt. (zł)', w.cena),
+        w.wartosc, przycisk('Usuń', () => { inne.splice(inne.indexOf(w), 1); rzad.remove(); przelicz(); })
+      ]);
+      inne.push(w);
+      dodatkowe.append(rzad);
+      przelicz();
+      if (!p.nazwa) { rzad.scrollIntoView({ block: 'center' }); w.nazwa.focus({ preventScroll: true }); }
+    }
+    f.zawartosc.append(el('h3', { text: 'Inne' }), dodatkowe, przycisk('Dodaj własną pozycję', () => dodaj()));
+    z?.pozycje.filter(p => p.inne).forEach(dodaj);
+    if (z?.platnosc === 'oplacone') {
+      zachowaj = el('input', { type: 'checkbox', required: true });
+      f.zawartosc.querySelector('.edycja__szukaj').before(pole('Zachowaj opłacone ' + zl(kwotaZamowienia(z)) + ' i przelicz saldo.', zachowaj));
+    }
+    if (z?.sumaKoncowa != null) {
+      przeliczWage = el('input', { type: 'checkbox', required: true });
+      f.zawartosc.querySelector('.edycja__szukaj').before(pole('Usuń poprzednią kwotę po zważeniu. Trzeba będzie zważyć ponownie.', przeliczWage));
+    }
+    if (nowy) {
+      mail = el('input', { type: 'checkbox' });
+      mail.onchange = () => { kontakt.email.required = mail.checked; };
+      f.zawartosc.append(pole('Wyślij klientowi potwierdzenie na podany adres', mail));
+    } else {
+      mail = wysylka(f, lista, true);
+      f.zawartosc.querySelector('.edycja__szukaj').after(f.zawartosc.querySelector('.edycja__mail'));
+    }
+    f.pokaz();
+  }
+  $('c-nowe').onclick = () => edytor();
+  function potrawy(z) {
+    return el('ul', {}, z.pozycje.map(p => el('li', { text: p.nazwa + ' · ' + p.ilosc + (p.inne ? ' · ' + zl(p.wartosc) : '') })));
+  }
+  function historia(z) {
+    return el('details', { class: 'zam__historia' }, [
+      el('summary', { text: 'Historia (' + z.historia.length + ')' }),
+      el('ol', {}, z.historia.map(h => el('li', { text: kiedyUtworzono(h.kiedy) + ' · ' + h.co })))
+    ]);
+  }
+  function ostrzezenia(z) {
+    const bledy = [];
+    if (z.mailDoRestauracjiWyslany === false) bledy.push('pierwotny mail do restauracji nie wyszedł');
+    if (z.mailDoKlientaWyslany === false && !z.ostatniMail) bledy.push('brak potwierdzenia dla klienta');
+    if (z.ostatniMail === false) bledy.push('ostatnia wysyłka nie powiodła się');
+    if (z.wysylka) bledy.push('brak wyniku wysyłki, sprawdź historię przed ponowieniem');
+    return bledy.length ? el('div', { class: 'ostrzezenie', text: 'Nr ' + z.numer + ' · ' + bledy.join(' · ') }) : null;
+  }
+  function daneKlienta(z) {
+    return el('div', {}, [el('strong', { text: z.imie + ' ' + z.nazwisko }), ' · ',
+      el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon }),
+      z.email ? el('a', { href: 'mailto:' + z.email, text: ' · ' + z.email }) : null]);
+  }
+  function oryginal(z, osobno) {
+    const anulowane = z.etap === 'anulowane';
+    const karta = el('div', { class: osobno ? 'zam__czesc' : 'zam__dane' });
+    if (osobno) karta.append(el('strong', { text: 'Nr ' + z.numer + ' · ' + zl(kwotaZamowienia(z)) }),
+      daneKlienta(z), potrawy(z), el('div', { text: z.uwagi || '' }));
+    const sterowanie = el('div', { class: 'zam__sterowanie' });
+    if (anulowane) {
+      karta.append(el('div', { text: 'Powód anulowania: ' + z.powodAnulowania }));
+      sterowanie.append(przycisk('Przywróć zamówienie', e => zmienStatus(z, { etap: 'przyjete' }, e.target)));
+    } else {
+      const platnosc = el('div', { class: 'segment', role: 'group', 'aria-label': 'Płatność ' + z.numer },
+        Object.keys(PLATNOSCI).map(p => el('button', { type: 'button', text: PLATNOSCI[p], 'aria-pressed': String(z.platnosc === p),
+          onclick: e => { if (p !== z.platnosc) zmienStatus(z, { platnosc: p }, e.target); } })));
+      sterowanie.append(platnosc, przycisk('Zadatek / waga…', () => formularzRozliczenia(karta, z)));
+      if (aktywny(z)) {
+        if (osobno) sterowanie.append(przycisk('Edytuj zamówienie', () => edytor(z), true));
+        if (!osobno) sterowanie.append(przycisk('Anuluj…', () => formularzAnulowania(karta, z)));
+      }
+      const rozliczenie = linijkaRozliczenia(z);
+      if (rozliczenie) karta.append(rozliczenie);
+    }
+    karta.append(sterowanie, historia(z));
     return karta;
   }
+  function kartaZamowienia(z) {
+    const lista = czesci(z);
+    const aktywne = aktywny(z);
+    const karta = el('article', { class: 'karta zam zam--' + z.etap }, [
+      el('div', { class: 'zam__gora' }, [
+        el('span', { class: 'zam__numer', text: (z.sklad ? 'Wspólny odbiór · ' : 'Nr ') + z.numer }),
+        el('span', { class: 'status status--' + z.etap, text: ETAPY[z.etap] }),
+        z.etap !== 'anulowane' ? el('span', { class: 'status status--' + z.platnosc, text: PLATNOSCI[z.platnosc] }) : null,
+        aktywne && z.doDruku ? el('span', { class: 'status status--zadatek', text: 'Do wydruku' }) : null,
+        el('span', { class: 'zam__suma', text: (z.szacunek ? 'ok. ' : '') + zl(z.wartosc) })
+      ]),
+      daneKlienta(z),
+      el('div', { text: z.termin + (z.paczki ? ' · paczki: ' + z.paczki : '') + (z.potwierdzone ? ' · Potwierdzono telefonicznie' : '') }),
+      potrawy(z),
+      z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: ' + z.uwagi }) : null,
+      z.notatka ? el('div', { class: 'rez__uwagi', text: 'Dla obsługi: ' + z.notatka }) : null,
+      ...lista.map(ostrzezenia)
+    ]);
+    if (z.etap !== 'anulowane') {
+      karta.append(el('strong', { text: 'Wpłaty ' + zl(z.wplacono) + ' · ' + (z.szacunek ? 'ok. ' : '') + saldo(z.pozostalo) }));
+      const akcje = el('div', { class: 'zam__sterowanie' });
+      const glowne = el('div', { class: 'zam__sterowanie' });
+      if (aktywne && !z.sklad) glowne.append(przycisk('Edytuj zamówienie', () => edytor(z), true));
+      const etap = el('div', { class: 'segment', role: 'group', 'aria-label': 'Etap ' + z.numer },
+        ['przyjete', 'gotowe', 'wydane'].filter(e => !z.sklad || e !== 'wydane').map(e => el('button', {
+          type: 'button', 'aria-pressed': String(e === z.etap), text: ETAPY[e],
+          onclick: ev => { if (e !== z.etap) zmienStatus(z, { etap: e }, ev.target); }
+        })));
+      akcje.append(etap);
+      if (z.sklad && aktywne && !z.szacunek) akcje.append(przycisk('Wydaj razem i rozlicz', ev => zmienStatus(z, { etap: 'wydane', platnosc: 'oplacone' }, ev.target), true));
+      if (aktywne) glowne.append(przycisk('Odbiór i notatka', () => ustalenia(z, false)));
+      if (lista.some(x => x.email)) akcje.append(przycisk('Wyślij podsumowanie', () => ustalenia(z, true)));
 
+      if (aktywne && (z.sklad || inneZamowienia(z).length)) {
+        if (!z.sklad) karta.append(el('div', { class: 'zam__powiazane', text: opisPowiazanych(z) }));
+        (z.sklad ? akcje : glowne).append(przycisk(z.sklad ? 'Rozłącz' : 'Połącz zamówienia', () => laczenie(z)));
+      }
+      glowne.append(przycisk('Drukuj', () => wydrukiOdbioru(z)));
+      const wiecej = el('details', { class: 'zam__wiecej' }, [
+        el('summary', { text: z.sklad ? 'Etap, e-mail i rozłączanie' : 'Etap, płatność, zadatek, waga i e-mail' }), akcje
+      ]);
+      if (!z.sklad) wiecej.append(oryginal(z, false));
+      karta.append(glowne, wiecej);
+    }
+    if (z.sklad) {
+      karta.append(el('details', { class: 'zam__oryginaly' }, [
+        el('summary', { text: 'Edytuj zamówienia, zadatki i wagi · ' + z.numer }),
+        ...lista.map(x => oryginal(x, true))
+      ]));
+    } else if (z.etap === 'anulowane') karta.append(oryginal(z, false));
+    return karta;
+  }
   function linijkaRozliczenia(z) {
     var czesci = [];
     if (z.sumaKoncowa != null) czesci.push('Po zważeniu ' + zl(z.sumaKoncowa) + ' (zamówione ' + (z.saWagowe ? 'ok. ' : '') + zl(z.suma) + ')');
     if (z.zadatek) czesci.push('Zadatek ' + zl(z.zadatek.kwota) + ' (' + FORMY_ZADATKU[z.zadatek.forma] + ', ' + kiedyUtworzono(z.zadatek.kiedy) + ')');
+    if (z.doplacono) czesci.push('Wcześniejsza dopłata ' + zl(z.doplacono));
     if (!czesci.length && z.platnosc !== 'oplacone') return null;
     return el('div', { class: 'zam__rozliczenie' }, [czesci.join(' · ') + (czesci.length ? ' · ' : ''), 'Do zapłaty przy odbiorze: ', el('b', { text: tekstDoZaplaty(z) })]);
   }
@@ -1204,22 +1680,24 @@
   function kartaWydania(z) {
     var anulowane = z.etap === 'anulowane';
     var akcje = [];
-    if (!anulowane && z.etap !== 'wydane' && przyblizona(z)) {
-      var pole = el('input', { type: 'text', inputmode: 'decimal', placeholder: 'np. ' + Math.round(z.suma), 'aria-label': 'Kwota po zważeniu, zamówienie ' + z.numer });
+    const wagi = czesci(z).filter(x => aktywny(x) && przyblizona(x));
+    if (wagi.length) {
+      const pola = wagi.map(x => el('input', { type: 'text', inputmode: 'decimal', placeholder: 'np. ' + Math.round(x.suma) }));
       akcje.push(el('div', { class: 'wyd__waga' }, [
-        el('label', {}, ['Kwota po zważeniu (zł)', pole]),
-        el('button', { class: 'btn btn--jasny', text: 'Zapisz kwotę', onclick: function (ev) {
-          if (!pole.value.trim()) { pole.focus(); return; }
-          zmienStatus(z, { sumaKoncowa: pole.value.trim() }, ev.target);
-        } })
+        ...wagi.map((x, i) => el('label', {}, ['Kwota po zważeniu nr ' + x.numer + ' (zł)', pola[i]])),
+        przycisk('Zapisz po zważeniu', ev => {
+          const puste = pola.find(p => !p.value.trim());
+          if (puste) { puste.focus(); return; }
+          zmienStatus(z, { akcja: 'wagi', kwoty: Object.fromEntries(wagi.map((x, i) => [x.id, pola[i].value])) }, ev.target);
+        })
       ]));
     }
-    if (!anulowane && z.etap === 'przyjete') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Gotowe do odbioru', onclick: function (ev) { zmienStatus(z, { etap: 'gotowe' }, ev.target); } }));
-    if (!anulowane && z.etap !== 'wydane') akcje.push(el('button', { class: 'btn btn--ciemny',
+    if (!anulowane && !wagi.length && z.etap === 'przyjete') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Gotowe do odbioru', onclick: function (ev) { zmienStatus(z, { etap: 'gotowe' }, ev.target); } }));
+    if (!anulowane && z.etap !== 'wydane' && !przyblizona(z)) akcje.push(el('button', { class: 'btn btn--ciemny',
       text: z.platnosc === 'oplacone' ? 'Wydane' : 'Wydane i opłacone (' + tekstDoZaplaty(z) + ')',
       onclick: function (ev) { zmienStatus(z, { etap: 'wydane', platnosc: 'oplacone' }, ev.target); } }));
     if (z.etap === 'wydane') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Cofnij wydanie', onclick: function (ev) { zmienStatus(z, { etap: 'gotowe' }, ev.target); } }));
-    if (!anulowane && z.platnosc === 'oplacone') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Oznacz jako nieopłacone', onclick: function (ev) { zmienStatus(z, { platnosc: 'nieoplacone' }, ev.target); } }));
+    if (!z.sklad && !anulowane && z.platnosc === 'oplacone') akcje.push(el('button', { class: 'btn btn--jasny', text: 'Oznacz jako nieopłacone', onclick: function (ev) { zmienStatus(z, { platnosc: 'nieoplacone' }, ev.target); } }));
     return el('div', { class: 'karta zam wyd zam--' + z.etap }, [
       el('div', {}, [
         el('div', {}, [el('span', { class: 'wyd__numer', text: 'Nr ' + z.numer }), el('span', { class: 'status status--' + z.etap, text: ETAPY[z.etap] })]),
@@ -1227,9 +1705,12 @@
         el('div', { text: z.pozycje.length + (z.pozycje.length === 1 ? ' pozycja' : (z.pozycje.length % 10 >= 2 && z.pozycje.length % 10 <= 4 && (z.pozycje.length % 100 < 10 || z.pozycje.length % 100 >= 20) ? ' pozycje' : ' pozycji')) +
           (z.zadatek ? ' · zadatek ' + zl(z.zadatek.kwota) + ' (' + FORMY_ZADATKU[z.zadatek.forma] + ')' : '') }),
         z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: „' + z.uwagi + '”' }) : null,
+        el('strong', { text: z.termin + (z.paczki ? ' · paczki: ' + z.paczki : '') }),
+        z.notatka ? el('div', { text: 'Dla obsługi: ' + z.notatka }) : null,
+        el('details', {}, [el('summary', { text: 'Pokaż potrawy' }), potrawy(z)]),
         opisPowiazanych(z, true) ? el('div', { class: 'zam__powiazane', text: opisPowiazanych(z, true) }) : null
       ]),
-      el('div', { class: 'wyd__kwota' }, [el('small', { text: 'Do zapłaty' }), el('strong', { text: anulowane ? '-' : tekstDoZaplaty(z) })]),
+      el('div', { class: 'wyd__kwota' }, [el('small', { text: z.pozostalo < 0 ? 'Do zwrotu' : 'Do zapłaty' }), el('strong', { text: anulowane ? '-' : z.pozostalo < 0 ? zl(-z.pozostalo) : tekstDoZaplaty(z) })]),
       akcje.length ? el('div', { class: 'wyd__akcje' }, akcje) : null
     ]);
   }
@@ -1237,7 +1718,7 @@
   function formularzAnulowania(karta, z) {
     if (karta.querySelector('.odrzucanie')) return;
     var powod = el('textarea', { maxlength: '300', placeholder: 'np. Klient zrezygnował telefonicznie / brak możliwości realizacji' });
-    var powiadom = el('input', { type: 'checkbox', checked: true });
+    var powiadom = el('input', { type: 'checkbox', checked: !!z.email, disabled: !z.email });
     var box = el('div', { class: 'odrzucanie' }, [
       el('div', { class: 'eyebrow', text: 'Anulowanie zamówienia nr ' + z.numer }),
       el('label', { style: 'flex-direction:column;align-items:stretch' }, ['Powód (obowiązkowy)', powod]),
@@ -1255,25 +1736,26 @@
   }
 
   // ---------- Wydruk ----------
-  function kgL(g) { return (Math.round(g / 10) / 100).toLocaleString('pl-PL') + ' kg'; }
-  function litry(ml) { return (Math.round(ml / 10) / 100).toLocaleString('pl-PL') + ' l'; }
+  function kgL(g) { return (g / 1000).toLocaleString('pl-PL') + ' kg'; }
+  function litry(ml) { return (ml / 1000).toLocaleString('pl-PL') + ' l'; }
 
   function kartkaZamowienia(z) {
-    return el('div', { class: 'kartka' }, [
+    return el('div', { class: 'kartka kartka-pakowanie' }, [
       el('div', { class: 'kartka__gora' }, [
         el('div', {}, [el('div', { class: 'kartka__marka', text: 'Karkonoski Wyszynk · catering świąteczny' }),
-          el('div', { text: 'Odbiór: ' + z.odbior }),
+          el('div', { text: 'Karta pakowania · ' + czasDruku() }),
+          el('div', { text: 'Odbiór: ' + z.termin }),
           el('div', { text: 'Etap: ' + ETAPY[z.etap] + ' · Płatność: ' + PLATNOSCI[z.platnosc] })]),
         el('div', { class: 'kartka__numer' }, [el('small', { text: 'Zamówienie nr' }), z.numer])
       ]),
       el('div', { class: 'kartka__dane' }, [
         el('div', {}, [el('b', { text: 'Klient' }), z.imie + ' ' + z.nazwisko]),
         el('div', {}, [el('b', { text: 'Telefon' }), z.telefon]),
-        el('div', {}, [el('b', { text: 'E-mail' }), z.email]),
-        el('div', {}, [el('b', { text: 'Złożone' }), kiedyUtworzono(z.utworzono)])
+        el('div', {}, [el('b', { text: 'Liczba paczek' }), String(z.paczki || '________')]),
+        el('div', {}, [el('b', { text: 'Miejsce odłożenia' }), '________________'])
       ]),
       el('table', {}, [
-        el('thead', {}, [el('tr', {}, [el('th', { text: 'Spak.' }), el('th', { text: 'Pozycja' }), el('th', { class: 'num', text: 'Ilość' }), el('th', { class: 'num', text: 'Wartość' })])]),
+        el('thead', {}, [el('tr', {}, [el('th', { text: 'Pak.' }), el('th', { text: 'Pozycja' }), el('th', { class: 'num', text: 'Ilość' }), el('th', { class: 'num', text: 'Wartość' })])]),
         el('tbody', {}, z.pozycje.map(function (p) {
           return el('tr', {}, [el('td', {}, [el('span', { class: 'kratka' })]), el('td', { text: p.nazwa }), el('td', { class: 'num', text: p.ilosc }), el('td', { class: 'num', text: (p.waga ? 'ok. ' : '') + zl(p.wartosc) })]);
         }).concat([el('tr', { class: 'kartka__razem' }, [el('td'), el('td', { text: 'Razem' }), el('td'), el('td', { class: 'num', text: (z.saWagowe ? 'ok. ' : '') + zl(z.suma) })])],
@@ -1282,14 +1764,17 @@
       el('p', { class: 'kartka__nota', text: (przyblizona(z) ? 'Pozycje „ok.” rozliczane wg rzeczywistej wagi przy odbiorze. ' : '') + (z.platnosc === 'oplacone' ? 'Opłacone.' : 'Płatność przy odbiorze.') +
         (opisPowiazanych(z) ? ' ' + opisPowiazanych(z) : '') }),
       el('div', { class: 'kartka__uwagi' }, [el('b', { text: 'Uwagi: ' }), z.uwagi || '']),
+      z.notatka ? el('div', { class: 'kartka__uwagi', text: 'Dla obsługi: ' + z.notatka }) : null,
       el('div', { class: 'kartka__stopka' }, [el('div', { text: 'Spakował(a)' }), el('div', { text: 'Wydano / zapłacono' })])
     ]);
   }
 
   function wierszeRozliczenia(z) {
-    if (!z.zadatek && z.sumaKoncowa == null && z.platnosc !== 'oplacone') return [];
+    if (!z.sklad && !z.zadatek && !z.doplacono && z.sumaKoncowa == null && z.platnosc !== 'oplacone') return [];
     var w = [];
-    if (z.sumaKoncowa != null) w.push(['Kwota po zważeniu', zl(z.sumaKoncowa)]);
+    if (z.sumaKoncowa != null) w.push(['Po zważeniu', (z.szacunek ? 'ok. ' : '') + zl(z.sumaKoncowa)]);
+    if (!z.sklad && z.doplacono) w.push(['Wcześniejsza dopłata', '- ' + zl(z.doplacono)]);
+    if (z.sklad) w.push(['Wpłaty z zadatkami', '- ' + zl(z.wplacono)]);
     if (z.zadatek) w.push(['Zadatek (' + FORMY_ZADATKU[z.zadatek.forma] + ')', '- ' + zl(z.zadatek.kwota)]);
     w.push(['Do zapłaty przy odbiorze', tekstDoZaplaty(z)]);
     return w.map(function (r, i) {
@@ -1303,11 +1788,12 @@
     return p.jedn || (/× 500 g$/.test(p.ilosc) ? 'porcja' : /szt\.$/.test(p.ilosc) ? 'szt' : / k?g$/.test(p.ilosc) ? 'g' : / m?l$/.test(p.ilosc) ? 'ml' : '');
   }
   function kartkaZestawienia(lista) {
-    var poz = {}, kolejnosc = [];
-    lista.forEach(function (z) { z.pozycje.forEach(function (p) {
-      if (!poz[p.id]) { poz[p.id] = { nazwa: p.nazwa, kategoria: p.kategoria || '', jedn: jednostkaZamowienia(p), q: 0, masaG: 0, objMl: 0, przybl: false, zamowien: 0 }; kolejnosc.push(p.id); }
+    var poz = Object.create(null), kolejnosc = [];
+    lista.forEach(function (z) { const widziane = new Set(); z.pozycje.forEach(function (p) {
+      if (!poz[p.id]) { poz[p.id] = { nazwa: p.nazwa + (p.inne ? ' · ' + p.gramy + ' g/szt.' : ''), kategoria: p.kategoria || '', jedn: jednostkaZamowienia(p), q: 0, masaG: 0, objMl: 0, przybl: false, zamowien: 0 }; kolejnosc.push(p.id); }
       var s = poz[p.id];
-      s.q += p.q; s.zamowien++;
+      s.q += p.q;
+      if (!widziane.has(p.id)) { s.zamowien++; widziane.add(p.id); }
       var j = s.jedn;
       s.masaG += p.masaG != null ? p.masaG : (j === 'g' ? p.q : j === 'porcja' ? p.q * 500 : 0);
       s.objMl += p.objMl != null ? p.objMl : (j === 'ml' ? p.q : 0);
@@ -1346,24 +1832,105 @@
     return el('div', { class: 'kartka' }, [
       el('div', { class: 'kartka__gora' }, [
         el('div', {}, [el('div', { class: 'kartka__marka', text: 'Karkonoski Wyszynk · catering świąteczny' }), el('div', { text: 'Zestawienie dla kuchni - zamówienia: ' + opisFiltra })]),
-        el('div', { class: 'kartka__numer' }, [el('small', { text: 'Zamówień' }), String(lista.length)])
+        el('div', { class: 'kartka__numer' }, [el('small', { text: 'Odbiorów' }), String(lista.length)])
       ]),
       el('p', { class: 'kartka__nota', text: 'Stan na ' + new Date().toLocaleString('pl-PL') + ' · numery: ' + numery.join(', ') }),
       el('table', {}, [
-        el('thead', {}, [el('tr', {}, [el('th', { text: 'Pozycja' }), el('th', { class: 'num', text: 'Zamówiono' }), el('th', { class: 'num', text: 'Razem kg / l' }), el('th', { class: 'num', text: 'Zamówień' })])]),
+        el('thead', {}, [el('tr', {}, [el('th', { text: 'Pozycja' }), el('th', { class: 'num', text: 'Zamówiono' }), el('th', { class: 'num', text: 'Razem kg / l' }), el('th', { class: 'num', text: 'Odbiorów' })])]),
         el('tbody', {}, wiersze.concat([el('tr', { class: 'kartka__razem' }, [el('td', { text: 'Razem' }), el('td'), el('td', { class: 'num', text: [sumaKg ? 'ok. ' + kgL(sumaKg) : '', sumaL ? litry(sumaL) : ''].filter(Boolean).join(' + ') }), el('td')])]))
       ]),
       el('p', { class: 'kartka__nota', text: 'Ryby i ciasta: ilości zamówione (rozliczenie wg wagi). Gołąbki i krokiety przeliczone na kg orientacyjnie (ok. 120 g/szt.).' })
     ]);
+  }
+  function czasDruku() {
+    return new Date().toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Warsaw' });
+  }
+  function listaWydawki(lista) {
+    const kolejnosc = [...lista].sort((a, b) => (a.przedzial || '99').localeCompare(b.przedzial || '99') ||
+      a.nazwisko.localeCompare(b.nazwisko, 'pl') || nrSort(a) - nrSort(b));
+    const kolumny = ['Godzina', 'Klient i numery', 'Paczki', 'Wpłaty', 'Saldo', 'Zapł.', 'Wyd.'];
+    const razem = lista.reduce((s, z) => s + Math.max(0, z.pozostalo), 0);
+    const zwroty = lista.reduce((s, z) => s + Math.max(0, -z.pozostalo), 0);
+    const kratka = tak => el('td', {}, [el('span', { class: 'kratka', text: tak ? 'X' : '' })]);
+    return el('div', { class: 'kartka wydawka' }, [
+      el('div', { class: 'kartka__gora' }, [
+        el('div', {}, [el('div', { class: 'kartka__marka', text: 'Karkonoski Wyszynk · dla obsługi' }),
+          el('div', { class: 'druk-tytul', text: 'Lista wydawki' })]),
+        el('div', { text: 'Odbiorów: ' + lista.length + ' · ' + czasDruku() })
+      ]),
+      el('p', { text: 'Do pobrania ' + (lista.some(z => z.szacunek) ? 'ok. ' : '') + zl(razem) +
+        (zwroty ? ' · do zwrotu ' + zl(zwroty) : '') + ' · kwoty „ok.” sprawdź po zważeniu.' }),
+      el('table', {}, [
+        el('thead', {}, [el('tr', {}, kolumny.map(text => el('th', { text })))]),
+        el('tbody', {}, kolejnosc.map(z => el('tr', {}, [
+          el('td', { text: z.przedzial || 'Do ustalenia' }),
+          el('td', {}, [el('strong', { text: z.nazwisko + ' ' + z.imie }), el('div', { text: z.numer })]),
+          el('td', { text: z.paczki || '___' }), el('td', { text: zl(z.wplacono) }),
+          el('td', {}, [el('strong', { text: z.pozostalo < 0 ? 'Zwrot ' + zl(-z.pozostalo) : tekstDoZaplaty(z) })]),
+          kratka(z.platnosc === 'oplacone'), kratka(z.etap === 'wydane')
+        ])))
+      ])
+    ]);
+  }
+  function potwierdzenie(z) {
+    return el('section', { class: 'pokwitowanie' }, [
+      el('div', { class: 'kartka__marka', text: 'Karkonoski Wyszynk · Szklarska Poręba' }),
+      el('div', { class: 'druk-tytul', text: 'Potwierdzenie odbioru' }),
+      el('div', { text: 'Termin odbioru · ' + z.termin }),
+      el('p', {}, ['Potwierdzam odbiór zamówienia ', el('strong', { text: 'nr ' + z.numer }),
+        ' na nazwisko ', el('strong', { text: z.imie + ' ' + z.nazwisko }), '.']),
+      el('p', { text: 'Liczba paczek: ' + (z.paczki || '______') + '       ·       Data i godzina: ____________________' }),
+      el('p', { class: 'linia-uwag', text: 'Uwagi' }),
+      el('div', { class: 'kartka__stopka' }, [el('div', { text: 'Podpis osoby odbierającej' }), el('div', { text: 'Podpis osoby wydającej' })])
+    ]);
+  }
+  function etykiety(z) {
+    return Array.from({ length: z.paczki || 1 }, (_, i) => el('section', { class: 'etykieta-paczki' }, [
+      el('div', { class: 'kartka__marka', text: 'Karkonoski Wyszynk' }),
+      el('div', { class: 'druk-tytul', text: 'Nr ' + z.numer }),
+      el('div', { text: z.termin }),
+      el('strong', { text: 'Paczka ' + (z.paczki ? (i + 1) + ' z ' + z.paczki : '____ z ____') })
+    ]));
+  }
+  function arkusze(elementy, ile) {
+    const kartki = [];
+    for (let i = 0; i < elementy.length; i += ile) {
+      kartki.push(el('div', { class: 'kartka' + (ile === 8 ? ' etykiety' : '') }, elementy.slice(i, i + ile)));
+    }
+    return kartki;
+  }
+  function wydrukiOdbioru(z) {
+    const f = formularz('Wydruki · ' + z.numer, '');
+    f.zapisz.parentElement.hidden = true;
+    const wybor = (tekst, kartki) => przycisk(tekst, () => {
+      f.zawartosc.closest('dialog').close();
+      drukuj(kartki);
+    });
+    f.zawartosc.append(el('div', { class: 'edycja__pola' }, [
+      wybor('Karta pakowania', [z]),
+      wybor('Potwierdzenie odbioru', arkusze([potwierdzenie(z)], 2)),
+      wybor('Etykiety na paczki', arkusze(etykiety(z), 8))
+    ]), el('p', { text: z.paczki ? 'Paczki: ' + z.paczki : 'Bez liczby paczek drukujemy jedną etykietę z miejscem na numer. Liczbę ustawisz w „Odbiór i notatka”.' }));
+    f.pokaz();
   }
   function drukuj(kartki) {
     var w = $('wydruk');
     w.textContent = '';
     kartki.forEach(function (k) { w.appendChild(k.nodeType ? k : kartkaZamowienia(k)); });
     window.print();
+    const wydruki = kartki.filter(z => !z.nodeType && aktywny(z));
+    if (!wydruki.length) return;
+    const f = formularz('Potwierdzenie wydruku', 'Oznacz jako wydrukowane', () => ({
+      akcja: 'druk', id: wydruki[0].id, wersje: wersje(wydruki.flatMap(czesci))
+    }));
+    f.zawartosc.append(el('p', { text: 'Potwierdź tylko udany wydruk. Numery: ' + wydruki.map(z => z.numer).join(', ') }));
+    f.pokaz();
   }
   function doDruku() { return widoczneZamowienia().filter(function (z) { return z.etap !== 'anulowane'; }); }
   $('c-drukuj-wszystkie').addEventListener('click', function () { drukuj(doDruku()); });
+  $('c-lista').onclick = () => drukuj([listaWydawki(doDruku())]);
+  $('c-podpis').onclick = () => drukuj(arkusze(doDruku().map(potwierdzenie), 2));
+  $('c-etykiety').onclick = () => drukuj(arkusze(doDruku().flatMap(etykiety), 8));
   $('c-zestawienie').addEventListener('click', function () { drukuj([kartkaZestawienia(doDruku())]); });
 
   // ---------- Start ----------
