@@ -5,6 +5,9 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+[functions."strona-cateringu"]
+  included_files = ["catering/index.html", "netlify/templates/catering.html"]
+
 [functions."instagram-sync"]
   schedule = "17 * * * *"
 

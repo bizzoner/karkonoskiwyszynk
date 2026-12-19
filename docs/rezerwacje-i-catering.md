@@ -68,6 +68,19 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
   Termin w menu i w atrybutach `data-do` na stronie głównej jest zapisany w ISO 8601
   z przesunięciem strefy czasowej. Obsługa zachowuje dostęp do korekt i wydawania.
 
+### Catering całoroczny
+
+- Link w menu pozostaje. Funkcja `strona-cateringu` wybiera HTML pod `/catering/`
+  według terminu z menu. Od 20.12.2026 o 9.00 czasu polskiego zwraca stronę
+  z `netlify/templates/catering.html`. Komunikat o odbiorze znika po 24 grudnia.
+  Nagłówek `X-Catering` wskazuje wariant `swiateczny` lub `caloroczny`.
+- Formularz korzysta z wariantów i walidacji w `netlify/lib/wycena.mjs`.
+  Po zamknięciu zamówień świątecznych `POST /api/wycena` zapisuje zapytanie
+  w `wycena/` i powiadamia obsługę na `MAIL_RESTAURACJA`. W panelu wybierz
+  **Imprezy i wyceny → Wyceny cateringu**. Status można zmienić jak przy imprezie.
+  Zapytania nie rezerwują terminu i nie trafiają do zamówień świątecznych.
+  Funkcja porządkowa usuwa je 30 dni po ostatnim dniu planowanej realizacji.
+
 ### Panel → Catering · instrukcja obsługi
 
 - **Wspólne dane** pokazuje aktywne osobne zamówienia o tym samym telefonie

@@ -4,6 +4,7 @@ import { wszystkieRezerwacje, zdecyduj, ustawDzienPelny } from '../lib/rezerwacj
 import { menu, przedzialy } from '../lib/menu-catering.mjs';
 import { wszystkieZamowienia, zmienZamowienie, odbiory } from '../lib/catering.mjs';
 import { daneStatystyk } from '../lib/statystyki.mjs';
+import { opisWyceny } from '../lib/wycena.mjs';
 import { wszystkieImprezy, zmienStatusImprezy } from '../lib/imprezy.mjs';
 
 const czekaj = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -58,7 +59,10 @@ export default async function handler(request) {
       return json({ grafik: await ustawDzienPelny(b.data, !!b.pelny) });
     }
 
-    if (trasa === 'imprezy' && metoda === 'GET') return json({ imprezy: await wszystkieImprezy() });
+    if (trasa === 'imprezy' && metoda === 'GET') {
+      const imprezy = await wszystkieImprezy();
+      return json({ imprezy: imprezy.map(z => z.typ === 'wycena' ? { ...z, szczegoly: opisWyceny(z) } : z) });
+    }
     if (trasa === 'impreza-status' && metoda === 'POST') {
       const b = await cialoJson(request);
       const w = await zmienStatusImprezy(b?.id, b?.status);

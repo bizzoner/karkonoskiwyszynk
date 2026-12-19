@@ -349,7 +349,7 @@
       <button role="tab" data-widok="rezerwacje" aria-selected="true">Rezerwacje<span class="licznik-zakladki" id="licznik-oczekujacych" hidden></span></button>
       <button role="tab" data-widok="grafik" aria-selected="false">Grafik</button>
       <button role="tab" data-widok="catering" aria-selected="false">Catering</button>
-      <button role="tab" data-widok="imprezy" aria-selected="false">Imprezy<span class="licznik-zakladki" id="licznik-imprez" hidden></span></button>
+      <button role="tab" data-widok="imprezy" aria-selected="false">Imprezy i wyceny<span class="licznik-zakladki" id="licznik-imprez" hidden></span></button>
       <button role="tab" data-widok="statystyki" aria-selected="false">Statystyki</button>
     </nav>
     <button class="wyloguj" id="wyloguj" hidden>Wyloguj</button>
@@ -490,6 +490,7 @@
       <button data-filtr="aktywne" aria-pressed="true">Do obsługi</button>
       <button data-filtr="potwierdzone" aria-pressed="false">Potwierdzone</button>
       <button data-filtr="wszystkie" aria-pressed="false">Wszystkie</button>
+      <button data-filtr="wycena" aria-pressed="false">Wyceny cateringu</button>
       <button class="btn btn--jasny" id="i-odswiez">Odśwież</button>
     </div>
     <div id="lista-imprez"></div>
@@ -651,8 +652,9 @@
     var nowe = imp.lista.filter(function (z) { return z.status === 'nowe'; }).length;
     $('licznik-imprez').textContent = nowe; $('licznik-imprez').hidden = !nowe;
     var lista = imp.lista.filter(function (z) {
-      if (imp.filtr === 'aktywne') return (z.status === 'nowe' || z.status === 'kontakt') && z.data >= dzis;
-      if (imp.filtr === 'potwierdzone') return z.status === 'potwierdzone' && z.data >= dzis;
+      if (imp.filtr === 'wycena') return z.typ === 'wycena';
+      if (imp.filtr === 'aktywne') return (z.status === 'nowe' || z.status === 'kontakt') && (z.koniec || z.data) >= dzis;
+      if (imp.filtr === 'potwierdzone') return z.status === 'potwierdzone' && (z.koniec || z.data) >= dzis;
       return true;
     });
     if (imp.filtr === 'wszystkie') lista = lista.slice().reverse();
@@ -676,10 +678,11 @@
         el('span', { class: 'status status--' + (z.status === 'nowe' ? 'oczekuje' : z.status === 'potwierdzone' ? 'potwierdzona' : z.status === 'odrzucone' ? 'odrzucona' : 'zamknieta'), text: I_STATUSY[z.status] }),
         el('span', { class: 'zam__suma', text: osoby(z.goscie) })
       ]),
+      z.typ === 'wycena' ? el('div', {}, z.szczegoly.map(([k,v]) => el('div', {}, [el('strong', { text: k + ' · ' }), String(v)]))) :
       el('div', {}, [el('strong', { text: rodzaj }), z.wylacznosc ? ' · sala na wyłączność' : '', ' · ' + (I_FORMATY[z.format] || z.format)]),
       z.dodatki && z.dodatki.length ? el('div', { text: 'Dodatki: ' + z.dodatki.map(function (d) { return I_DODATKI[d] || d; }).join(', ') }) : null,
-      el('div', {}, [el('strong', { text: z.imie + ' ' + z.nazwisko }), z.nazwaFirmy ? ' (' + z.nazwaFirmy + ')' : '', ' · ',
-        el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon }), ' · ', el('a', { href: 'mailto:' + z.email, text: z.email })]),
+      el('div', {}, [el('strong', { text: z.imie + (z.nazwisko ? ' ' + z.nazwisko : '') }), z.nazwaFirmy ? ' (' + z.nazwaFirmy + ')' : '', ' · ',
+        el('a', { href: 'tel:' + z.telefon.replace(/[^\d+]/g, ''), text: z.telefon }), z.email ? ' · ' : '', z.email ? el('a', { href: 'mailto:' + z.email, text: z.email }) : null]),
       z.uwagi ? el('div', { class: 'rez__uwagi', text: '„' + z.uwagi + '”' }) : null,
       el('div', { class: 'rez__meta', text: 'Wpłynęło ' + kiedyUtworzono(z.utworzono) }),
       ostrzezenia.length ? el('div', { class: 'ostrzezenie', text: 'UWAGA: ' + ostrzezenia.join('; ') + '.' }) : null,

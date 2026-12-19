@@ -3,6 +3,7 @@
 // zieleń, złote linie włosowe, krój szeryfowy, zero cieni i zaokrągleń.
 
 import { ustawienia, dataSlownie, TELEFON, ADRES } from './wyszynk.mjs';
+import { USLUGI, opisWyceny } from './wycena.mjs';
 import { FORMATY, DODATKI, opisRodzaju } from './imprezy.mjs';
 
 const K = {
@@ -376,9 +377,9 @@ export function mailRaportPoranny(d) {
       lista(d.dzis.map((r) => `<strong>${esc(r.godzina)}</strong> · ${esc(osoby(r.osoby))} · ${esc(r.imie)} ${esc(r.nazwisko)}${r.uwagi ? ` · <em>${esc(r.uwagi)}</em>` : ''}`)) +
       naglowek(`Czekają na decyzję (${d.doDecyzji.length})`) +
       lista(d.doDecyzji.map((r) => `${esc(dataSlownie(r.data))}, ${esc(r.godzina)} · ${esc(osoby(r.osoby))} · ${esc(r.imie)} ${esc(r.nazwisko)}${r.poTerminie ? ' · <strong style="color:#9B2C1A;">termin minął</strong>' : ''}`)) +
-      naglowek(`Nowe zapytania o imprezy (${d.noweImprezy.length})`) +
+      naglowek(`Nowe zapytania o imprezy i catering (${d.noweImprezy.length})`) +
       lista(d.noweImprezy.map((z) => `${esc(dataSlownie(z.data))} · ${esc(opisRodzaju(z))} · ${esc(osoby(z.goscie))} · ${esc(z.imie)} ${esc(z.nazwisko)}`)) +
-      (d.imprezyTydzien.length ? naglowek(`Potwierdzone imprezy w tym tygodniu (${d.imprezyTydzien.length})`) + lista(d.imprezyTydzien.map((z) => `${esc(dataSlownie(z.data))}${z.godzina ? ', ' + esc(z.godzina) : ''} · ${esc(opisRodzaju(z))} · ${esc(osoby(z.goscie))}`)) : '') +
+      (d.imprezyTydzien.length ? naglowek(`Potwierdzone imprezy i catering w tym tygodniu (${d.imprezyTydzien.length})`) + lista(d.imprezyTydzien.map((z) => `${esc(dataSlownie(z.data))}${z.godzina ? ', ' + esc(z.godzina) : ''} · ${esc(opisRodzaju(z))} · ${esc(osoby(z.goscie))}`)) : '') +
       (d.cateringAktywne ? naglowek('Catering świąteczny') + akapit(`Nowe zamówienia od wczoraj: <strong>${d.cateringNowe}</strong> · w realizacji: <strong>${d.cateringAktywne}</strong> (${esc(zl(d.cateringSuma))})`, 'font-size:16px;') : '') +
       `<div style="margin:24px 0 4px;">${przycisk(`${adresStrony}/panel/`, 'Otwórz panel')}</div>`
   });
@@ -386,7 +387,7 @@ export function mailRaportPoranny(d) {
     `Raport poranny - ${dataSlownie(d.data)}`, '',
     ...(problemy.length ? ['PROBLEM Z SYSTEMEM:', ...problemy.map(([k, v]) => `${OPIS_STANU[k] || k}: ${v.blad}`), ''] : []),
     `Rezerwacje na dziś (${d.dzis.length}, ${osoby(d.osobDzis)}):`, ...d.dzis.map((r) => `- ${r.godzina}, ${osoby(r.osoby)}, ${r.imie} ${r.nazwisko}`), '',
-    `Czekają na decyzję: ${d.doDecyzji.length}`, `Nowe zapytania o imprezy: ${d.noweImprezy.length}`,
+    `Czekają na decyzję: ${d.doDecyzji.length}`, `Nowe zapytania o imprezy i catering: ${d.noweImprezy.length}`,
     d.cateringAktywne ? `Catering: nowe od wczoraj ${d.cateringNowe}, w realizacji ${d.cateringAktywne}` : null, '', `Panel: ${adresStrony}/panel/`
   ]);
   return {
@@ -417,5 +418,24 @@ export function mailAktualizacjaCateringu(z, akcja) {
         tabelaDanych(wiersze.map(([k, v]) => [k, esc(v)])) + akapit(kontakt, 'margin-top:16px;') }),
     text: tekstowa([tytul, wstep, ...z.pozycje.map((p) => p.nazwa + ' · ' + p.ilosc + ' · ' + (p.waga ? 'ok. ' : '') + zl(p.wartosc)),
       ...wiersze.map(([k, v]) => k + ': ' + v), kontakt])
+  };
+}
+
+export function mailWycena(z) {
+  const wiersze = [
+    ...opisWyceny(z),
+    ['Kontakt', z.imie], ['Telefon', z.telefon], ['E-mail', z.email], ['Uwagi', z.uwagi]
+  ].filter(([, v]) => v);
+  const temat = 'Wycena cateringu · ' + USLUGI[z.rodzaj] + ' · ' + z.data;
+  const panel = ustawienia().adresStrony + '/panel/';
+  return {
+    temat,
+    html: szablon({ zajawka: temat, eyebrow: 'Catering całoroczny', tytul: 'Prośba o wycenę',
+      stopkaDlaGoscia: false,
+      tresc: tabelaDanych(wiersze.map(([k, v]) => [k, nl2br(v)])) +
+        akapit('Skontaktuj się z klientem i ustal zakres realizacji. Zmień status w zakładce Imprezy i wyceny.', 'margin-top:16px;') +
+        przycisk('tel:' + z.telefon.replace(/[^+\d]/g, ''), 'Zadzwoń') + przycisk(panel, 'Otwórz panel', 'jasny')
+    }),
+    text: tekstowa([temat, ...wiersze.map(([k,v]) => k + ': ' + v), 'Panel: ' + panel])
   };
 }

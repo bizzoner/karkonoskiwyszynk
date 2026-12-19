@@ -53,7 +53,7 @@
       "get": {
         "operationId": "getChristmasCateringMenu",
         "summary": "Seasonal Christmas catering menu (pickup only)",
-        "description": "Orders are placed at https://karkonoskiwyszynk.pl/catering/ until koniecZamowien; pickup time in odbior. Prices: cena zl per cenaZa units (jedn).",
+        "description": "Christmas orders close at koniecZamowien. This seasonal menu does not apply to year-round catering. After the deadline, use https://karkonoskiwyszynk.pl/catering/ for individual quotes. Christmas pickup time in odbior. Prices: cena zl per cenaZa units (jedn).",
         "responses": {
           "200": { "description": "Catering menu", "content": { "application/json": { "schema": { "type": "object" } } } }
         }

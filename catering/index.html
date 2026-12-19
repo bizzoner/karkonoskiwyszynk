@@ -489,6 +489,12 @@
   function zamknij() {
     if ($('potwierdzenie').classList.contains('jest-widoczne')) return;
     $('zamkniete').classList.add('jest-widoczne');
+    // Nie przerywaj wysyłki, która mogła się udać tuż przed zamknięciem.
+    if (!$('wyslij').disabled) {
+      fetch('/catering/', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        if (r.headers.get('X-Catering') === 'caloroczny') location.reload();
+      }).catch(function () {}); // Przy braku sieci zostaje informacja o odbiorze.
+    }
     $('pasek-sumy').style.display = 'none';
     document.querySelector('.terminy > div').hidden = true;
     document.querySelector('.wstep').hidden = true;

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catering w Szklarskiej Porębie dla firm i rodzin | Karkonoski Wyszynk</title>
+<meta name="description" content="Catering w Szklarskiej Porębie na przyjęcia, szkolenia i pobyty w górach. Wybierz posiłki, dostawę i obsługę lub odbiór własny. Poproś Wyszynk o wycenę.">
+<link rel="canonical" href="https://karkonoskiwyszynk.pl/catering/">
+<link rel="icon" href="/assets/img/logokrzywe.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://karkonoskiwyszynk.pl/catering/">
+<meta property="og:title" content="Catering w Szklarskiej Porębie · Karkonoski Wyszynk">
+<meta property="og:description" content="Od kolacji w domku po bankiet z obsługą. Ułóż zapytanie i poproś o indywidualną wycenę.">
+<meta property="og:image" content="https://karkonoskiwyszynk.pl/assets/img/pierogi.webp">
+<meta property="og:image:alt" content="Pierogi z kuchni Karkonoskiego Wyszynku">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Restaurant","@id":"https://karkonoskiwyszynk.pl/#restauracja","name":"Karkonoski Wyszynk","url":"https://karkonoskiwyszynk.pl/","telephone":"+48793066186","image":"https://karkonoskiwyszynk.pl/assets/img/pierogi.webp","address":{"@type":"PostalAddress","streetAddress":"ul. Jedności Narodowej 18","postalCode":"58-580","addressLocality":"Szklarska Poręba","addressCountry":"PL"}},
+ {"@type":"Service","@id":"https://karkonoskiwyszynk.pl/catering/#usluga","name":"Catering w Szklarskiej Porębie","serviceType":"Catering","provider":{"@id":"https://karkonoskiwyszynk.pl/#restauracja"},"areaServed":{"@type":"City","name":"Szklarska Poręba"},"url":"https://karkonoskiwyszynk.pl/catering/"},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Karkonoski Wyszynk","item":"https://karkonoskiwyszynk.pl/"},{"@type":"ListItem","position":2,"name":"Catering","item":"https://karkonoskiwyszynk.pl/catering/"}]}
+]}
+</script>
+<style>
+:root{--las:#1F4A2E;--papier:#F5EDD8;--jasny:#FBF6EA;--zloto:#C49A22;--linia:#c2aa70;--tusz:#2E1F0E;--etykieta:#7A5F12}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papier);color:var(--tusz);font:1.08rem/1.53 Georgia,serif}
+a{color:var(--las);text-underline-offset:.2em}
+header,footer{background:var(--las);color:var(--papier);border-block:1px solid var(--zloto)}
+header a,footer a{color:inherit}
+.wrap{width:min(1080px,91%);margin:auto}
+nav,footer .wrap,.akcje{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav{min-height:74px;font-size:.95rem}
+nav img{display:block;filter:brightness(0) invert(1)}
+footer{padding:1.6rem 0;font-size:.95rem}
+.odbior{padding:.85rem 0;border-bottom:1px solid var(--linia);font-size:1rem;text-align:center}
+.odbior strong{color:var(--las)}
+.hero{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;align-items:center;padding:clamp(2rem,4vw,3.8rem) 0}
+figure{margin:0;padding:7px;border:1px solid var(--zloto)}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1.23;object-fit:cover}
+h1,h2,legend{color:var(--las);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.7vw,3.95rem);letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(1.65rem,3vw,2.1rem);margin:.5rem 0 1.25rem}
+p{margin:.5rem 0 1.2rem}
+.metka{display:block;font:bold .77rem/1.5 Georgia,serif;text-transform:uppercase;letter-spacing:.16em;color:var(--etykieta)}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:2px}
+button,.btn{cursor:pointer;min-height:46px;color:var(--papier);background:var(--las);border:1px solid var(--las);padding:.73rem 1.1rem;font-weight:bold;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#2D6B42}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--zloto);outline-offset:3px}
+.tel{display:inline-block;font-size:1rem;margin:.75rem 0 .75rem 1rem;font-weight:bold}
+#wycena,.pytania{border-top:1px solid var(--zloto);padding:2rem 0 2.4rem;scroll-margin-top:8px}
+#wycena:focus{outline:none}
+.wybor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linia);border-left:1px solid var(--linia)}
+.wybor button{background:var(--jasny);color:var(--tusz);border:0;border-bottom:1px solid var(--linia);border-right:1px solid var(--linia);text-align:left;padding:1.25rem;border-radius:0;font-size:1rem;font-weight:normal;display:flex;flex-direction:column;gap:.45rem}
+.wybor b{font-size:1.23rem;line-height:1.25;color:var(--las)}
+.wybor button:hover,.wybor button:focus-visible{background:var(--las);color:var(--papier);position:relative}
+.wybor button:is(:hover,:focus-visible) :is(b,.metka){color:inherit}
+.wybor .metka{font-size:.72rem}
+.wstecz,.inne{border:0;padding:.4rem 0;color:var(--las);background:none;text-decoration:underline;text-underline-offset:4px;font-size:1rem}
+.wstecz:hover,.inne:hover{background:none;color:var(--etykieta)}
+.inne{margin-top:.7rem}
+fieldset{min-width:0;margin:0 0 1.45rem;border:0;padding:0}
+legend{font-size:1.18rem;padding:0;margin-bottom:.65rem;font-weight:bold}
+label{display:block;font-size:1rem;font-weight:bold}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;min-width:0;min-height:46px;background:var(--jasny);border:1px solid var(--linia);border-bottom-color:var(--etykieta);display:block;padding:.6rem;font-weight:normal;font-size:1rem;margin-top:.3rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.opcje{display:flex;flex-wrap:wrap;gap:.45rem}
+.opcje label{cursor:pointer;padding:.65rem .85rem;border:1px solid var(--linia);background:var(--jasny);min-height:46px;display:flex;align-items:center;gap:.55rem;font-weight:normal}
+.opcje input{accent-color:var(--las);width:1rem;height:1rem;margin:0;flex-shrink:0}
+.opcje label:has(:checked){background:var(--las);border-color:var(--las);color:var(--papier)}
+.opcje label:focus-within{outline:2px solid var(--zloto)}
+.etap{max-width:780px;margin:auto}
+small,.nota{font-size:.93rem;font-weight:normal}
+.akcje{border-top:1px solid var(--linia);padding-top:1rem;margin-top:1.5rem}
+.nowrap{white-space:nowrap}
+.pytania{display:grid;grid-template-columns:1fr 2fr;gap:4%}
+details{border-bottom:1px solid var(--linia)}
+summary{padding:1rem 0;cursor:pointer;color:var(--las);font-weight:bold}
+dl{background:var(--jasny);border:1px solid var(--linia);padding:1rem 1.3rem;display:grid;grid-template-columns:1fr 2.5fr;gap:.6rem;font-size:1rem}
+dt{color:var(--las);font-weight:bold}
+dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+#blad{color:#932b17;font-weight:bold}
+.pulapka{position:absolute;left:-9999px;width:1px}
+@media(max-width:850px){.wybor{grid-template-columns:repeat(2,1fr)}.tel{margin-left:0;margin-right:1rem}.hero{gap:4%}figure img{aspect-ratio:.86}.pytania{display:block}}
+@media(max-width:620px){
+body{font-size:1rem}nav{min-height:62px}nav img{width:86px;height:auto}
+.odbior{font-size:.94rem;text-align:left}.hero{display:flex;flex-direction:column;gap:1rem;align-items:stretch;padding:1.6rem 0}
+.hero a{display:block;text-align:center;margin:0}.hero .tel{padding:.8rem 0 0}
+figure img{aspect-ratio:2.4}.wybor,.grid{grid-template-columns:minmax(0,1fr)}
+.wybor button{display:grid;grid-template-columns:2rem 1fr;gap:.3rem .6rem;padding:1rem}
+.wybor button span:last-child{grid-column:2}.wybor .metka{padding-top:.18rem}
+.akcje{gap:.5rem}.akcje button{width:100%}.opcje label{flex-grow:1}
+dl{display:block}dd{margin:0 0 .65rem}.pytania h2{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Nawigacja"><a href="/"><img src="/assets/img/logokrzywe.svg" width="106" height="46" alt="Karkonoski Wyszynk"></a><a href="/#menu">Menu restauracji</a></nav></header>
+<main class="wrap">
+<!-- ODBIOR -->
+<aside class="odbior"><strong>Zamówienia świąteczne są już zamknięte.</strong> Zapraszamy po odbiór 24 grudnia w godz. <span class="nowrap">12:00–15:00</span>, ul. Jedności Narodowej 18, Szklarska Poręba.</aside>
+<!-- KONIEC ODBIORU -->
+<div class="hero">
+<div>
+<span class="metka">Karkonoski Wyszynk</span>
+<h1>Catering w&nbsp;Szklarskiej Porębie</h1>
+<p>Planujesz rodzinne przyjęcie, obiad dla grupy lub spotkanie firmowe? Zadzwoń i podaj termin, miejsce oraz liczbę osób. Wspólnie ustalimy menu i wycenę.</p>
+<a class="btn" href="#wycena">Wybierz rodzaj cateringu</a>
+<a class="tel" href="tel:+48793066186">Zadzwoń · 793 066 186</a>
+</div>
+<figure><img src="/assets/img/pierogi.webp" width="600" height="600" fetchpriority="high" alt="Ręcznie lepione pierogi z kuchni Karkonoskiego Wyszynku"></figure>
+</div>
+<section id="wycena" tabindex="-1" aria-labelledby="tytul">
+<span id="krok" class="metka">Krok 1 z 4 · Rodzaj cateringu</span>
+<h2 id="tytul" aria-live="polite">Na jaką okazję gotujemy?</h2>
+<div id="wybor">
+<noscript><p>Żeby omówić wycenę, zadzwoń pod numer <a href="tel:+48793066186">793 066 186</a>. Formularz wymaga JavaScriptu.</p></noscript>
+<div class="wybor">{{KATEGORIE}}</div>
+<button type="button" class="inne" data-rodzaj="inne">Inne zapytanie</button>
+</div>
+<form id="formularz" method="post" action="/api/wycena" hidden class="etap" novalidate>
+<fieldset id="termin">
+<legend>Kiedy i dla ilu osób?</legend>
+<div class="grid">
+<label><span id="data-etykieta">Data</span><input name="data" type="date" min="{{DZIS}}" required></label>
+<label id="do">Do kiedy? <small>(opcjonalnie)</small><input name="koniec" type="date"></label>
+<label><span id="liczba">Liczba osób</span><input name="goscie" type="number" inputmode="numeric" min="1" max="99999" required></label>
+<label>Godzina <small>(opcjonalnie)</small><input type="time" name="godzina"></label>
+</div>
+<fieldset id="dni"><legend>W które dni tygodnia?</legend><div class="opcje"></div></fieldset>
+<fieldset><legend>Co uwzględnić w ofercie?</legend><div id="dania" class="opcje"></div>
+<small>Możesz zaznaczyć kilka opcji. Zostaw puste, jeśli mamy zaproponować menu.</small></fieldset>
+<label><span id="plan"></span> <small>(opcjonalnie)</small><textarea name="plan" rows="2" maxlength="160"></textarea></label>
+</fieldset>
+<fieldset id="logistyka" hidden>
+<legend>Jak przekazać posiłki?</legend>
+<div class="opcje" id="realizacja"></div>
+<div class="grid">
+<label id="miejsce">Miejscowość <small id="opcjonalnie">(opcjonalnie)</small><input name="miejsce" maxlength="100" autocomplete="address-level2"></label>
+<label>Budżet <small>(opcjonalnie)</small><input name="budzet" maxlength="60" placeholder="Np. 90 zł za osobę lub 2 000 zł łącznie"></label>
+</div>
+<fieldset id="serwis"><legend>Co mamy zrobić na miejscu?</legend><div class="opcje"></div></fieldset>
+<fieldset id="zwrot"><legend>Kiedy odebrać naczynia lub sprzęt?</legend><div class="opcje"></div></fieldset>
+<label>Dodatkowe ustalenia <small>(opcjonalnie)</small><textarea rows="3" name="uwagi" maxlength="600" placeholder="Np. dostęp do kuchni, liczba porcji bez mięsa lub godziny obsługi."></textarea></label>
+</fieldset>
+<fieldset id="kontakt" hidden>
+<legend>Twoje zapytanie</legend>
+<dl id="podsumowanie"></dl>
+<div class="grid">
+<label>Imię<input name="imie" autocomplete="given-name" required maxlength="80"></label>
+<label>Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
+<label>E-mail <small>(opcjonalnie)</small><input name="email" type="email" maxlength="160" autocomplete="email"></label>
+</div>
+<div class="pulapka" aria-hidden="true"><label>Firma<input name="firma" tabindex="-1" autocomplete="off"></label></div>
+<p class="nota">Termin, menu i cenę potwierdzimy po rozmowie. Wysłanie zapytania nie rezerwuje terminu. Dane wykorzystamy do kontaktu w sprawie wyceny. <a href="/regulamin/#dane">Informacja o danych osobowych</a></p>
+</fieldset>
+<p id="blad" role="alert"></p>
+<div class="akcje"><button type="button" id="wstecz" class="wstecz">Wstecz</button><button type="submit" id="dalej">Dalej</button></div>
+</form>
+<p id="sukces" hidden>Otrzymaliśmy zapytanie. Skontaktujemy się z Tobą, żeby ustalić szczegóły i wycenę.</p>
+</section>
+<section class="pytania">
+<h2>Przed wyceną</h2>
+<div>
+<details open><summary>Jak wygląda catering do domku lub apartamentu?</summary>
+<p>Możesz zaplanować samą kolację na przyjazd lub posiłki na cały pobyt w górach. Jeśli potrzebujesz zastawy, zaznacz ją w formularzu. Po wieczornym spotkaniu możemy odebrać naczynia następnego dnia. Ustalimy godzinę tak, by zdążyć przed oddaniem kluczy.</p></details>
+<details><summary>Co obejmuje obsługa imprezy poza restauracją?</summary>
+<p>Wybierz dostawę, rozstawienie bufetu, zastawę, obsługę na miejscu lub sprzątanie. Daj nam znać, czy w sali są stoły i kuchnia. Jeśli szukasz też sali, zobacz <a href="/imprezy/">przyjęcia w Karkonoskim Wyszynku</a>.</p></details>
+<details><summary>Jak zaplanować posiłki dla pracowników?</summary>
+<p>Podaj liczbę porcji na każdą zmianę oraz dni i godziny przerw. Jeśli zespół pracuje w kilku miejscach, wpisz liczbę punktów dostawy. Przy cateringu abonamentowym dopisz, na jaki okres mamy przygotować propozycję.</p></details>
+<details><summary>Od czego zależy cena cateringu?</summary>
+<p>Wycenę przygotowujemy dla konkretnej liczby osób i wybranego menu. Uwzględniamy miejsce, transport, potrzebną zastawę i czas pracy obsługi. Przy odbiorze własnym zapraszamy do restauracji przy ul. Jedności Narodowej 18 w Szklarskiej Porębie.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Karkonoski Wyszynk · ul. Jedności Narodowej 18, Szklarska Poręba</span><a href="tel:+48793066186">793 066 186</a><a href="/regulamin/">Regulamin</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  const { oferta, realizacje, serwis, zwrot, dni } = {{USTAWIENIA}};
+  const $ = id => document.getElementById(id);
+  const form = $('formularz'), pola = form.elements;
+  const etapy = ['wybor', 'termin', 'logistyka', 'kontakt'];
+  const nazwy = ['Rodzaj cateringu', 'Termin i menu', 'Odbiór i obsługa', 'Podsumowanie i kontakt'];
+  let krok = 0, rodzaj = '', wysylanie = false;
+  function opcje(box, nazwa, lista, radio = false) {
+    box.replaceChildren();
+    for (const [value, tekst] of Array.isArray(lista) ? lista.map(x => [x,x]) : Object.entries(lista)) {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = radio ? 'radio' : 'checkbox';
+      input.name = nazwa;
+      input.value = value;
+      input.required = radio;
+      label.append(input, tekst);
+      box.append(label);
+    }
+  }
+  opcje($('realizacja'), 'realizacja', realizacje, true);
+  opcje($('serwis').querySelector('.opcje'), 'serwis', serwis);
+  opcje($('zwrot').querySelector('.opcje'), 'zwrot', zwrot, true);
+  opcje($('dni').querySelector('.opcje'), 'dni', dni);
+  function pokaz(id, widac) {
+    $(id).hidden = !widac;
+    $(id).disabled = !widac;
+  }
+  function dopasuj() {
+    const odbior = pola.realizacja.value === 'odbior';
+    pokaz('serwis', !odbior);
+    const uslugi = new FormData(form).getAll('serwis');
+    $('miejsce').hidden = pola.miejsce.disabled = odbior;
+    pola.miejsce.required = pola.realizacja.value === 'dowoz';
+    if (!pola.miejsce.required) pola.miejsce.setCustomValidity('');
+    $('opcjonalnie').hidden = pola.miejsce.required;
+    pokaz('zwrot', !odbior && (uslugi.includes('Zastawa i sztućce') || uslugi.includes('Rozstawienie bufetu')));
+    pola.koniec.min = pola.data.value;
+  }
+  function dane() {
+    const fd = new FormData(form);
+    const d = Object.fromEntries(fd);
+    for (const k of ['dni', 'menu', 'serwis']) d[k] = fd.getAll(k);
+    return { ...d, rodzaj };
+  }
+  function podsumuj() {
+    const d = dane();
+    const box = $('podsumowanie');
+    box.replaceChildren();
+    const data = v => v.split('-').reverse().join('.');
+    const opis = [
+      ['Termin', data(d.data) + (d.koniec ? ' – ' + data(d.koniec) : '') + (d.godzina ? ', godz. ' + d.godzina : '')],
+      ['Liczba osób', d.goscie], ['Dni', d.dni.join(', ')], ['Menu', d.menu.join(', ') || 'Do ustalenia'],
+      ['Plan', d.plan], ['Realizacja', realizacje[d.realizacja]], ['Miejscowość', d.miejsce],
+      ['Obsługa', d.serwis.join(', ')], ['Odbiór sprzętu', zwrot[d.zwrot]], ['Budżet', d.budzet], ['Uwagi', d.uwagi]
+    ];
+    for (const [nazwa, tekst] of opis) {
+      if (!tekst) continue;
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = nazwa;
+      dd.textContent = tekst;
+      box.append(dt,dd);
+    }
+  }
+  function przejdz(n) {
+    krok = n;
+    $('blad').textContent = '';
+    $('krok').textContent = 'Krok ' + (n+1) + ' z 4 · ' + nazwy[n];
+    $('tytul').textContent = n ? oferta[rodzaj].nazwa : 'Na jaką okazję gotujemy?';
+    $('dalej').textContent = n === 3 ? 'Poproś o wycenę' : 'Dalej';
+    form.hidden = !n;
+    etapy.forEach((id,i) => $(id).hidden = i !== n);
+    if (n === 3) podsumuj();
+    $('wycena').focus({ preventScroll:true });
+    $('wycena').scrollIntoView();
+  }
+  $('wybor').addEventListener('click', e => {
+    const btn = e.target.closest('[data-rodzaj]');
+    if (!btn) return;
+    if (rodzaj !== btn.dataset.rodzaj) {
+      rodzaj = btn.dataset.rodzaj;
+      const o = oferta[rodzaj];
+      const cykl = ['pracownicy','abonament'].includes(rodzaj);
+      const zakres = cykl || ['pobyt','szkolenie','inne'].includes(rodzaj);
+      $('data-etykieta').textContent = zakres ? 'Pierwszy dzień' : 'Data wydarzenia';
+      $('liczba').textContent = cykl ? 'Liczba osób dziennie' : 'Liczba osób';
+      $('do').hidden = pola.koniec.disabled = !zakres;
+      pokaz('dni', cykl);
+      $('plan').textContent = o.plan;
+      pola.plan.placeholder = o.przyklad;
+      pola.plan.value = '';
+      for (const pole of form.querySelectorAll('input[type=checkbox],input[type=radio]')) pole.checked = false;
+      opcje($('dania'), 'menu', o.menu);
+      dopasuj();
+    }
+    przejdz(1);
+  });
+  form.addEventListener('change', dopasuj);
+  form.addEventListener('input', e => e.target.setCustomValidity(''));
+  $('wstecz').onclick = () => przejdz(krok - 1);
+  function sprawdz() {
+    if (krok === 3) {
+      pola.imie.setCustomValidity(pola.imie.value.trim() ? '' : 'Podaj imię.');
+      const tel = pola.telefon.value.trim();
+      pola.telefon.setCustomValidity(/^\+?[\d ().-]+$/.test(tel) && /^\d{9,15}$/.test(tel.replace(/\D/g,'')) ? '' : 'Podaj telefon z numerem kierunkowym lub 9 cyfr.');
+    }
+    if (krok === 2) dopasuj();
+    if (krok === 2) pola.miejsce.setCustomValidity(pola.miejsce.required && !pola.miejsce.value.trim() ? 'Podaj miejscowość.' : '');
+    for (const pole of $(etapy[krok]).querySelectorAll('input,textarea')) {
+      if (!pole.reportValidity()) return false;
+    }
+    return true;
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (wysylanie || !sprawdz()) return;
+    if (krok < 3) return przejdz(krok + 1);
+    wysylanie = $('wstecz').disabled = $('dalej').disabled = true;
+    $('dalej').textContent = 'Wysyłanie…';
+    $('blad').textContent = '';
+    try {
+      const r = await fetch('/api/wycena', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(dane()) });
+      const w = await r.json();
+      if (r.ok && w.ok) {
+        form.hidden = true;
+        $('krok').textContent = 'Karkonoski Wyszynk';
+        $('tytul').textContent = 'Dziękujemy!';
+        $('sukces').hidden = false;
+        $('wycena').focus();
+        $('wycena').scrollIntoView();
+        form.reset();
+        return;
+      }
+      if (r.status === 422) {
+        const pole = pola.namedItem(w.pola[0]);
+        const etap = etapy.findIndex(id => pole && pole.nodeType && $(id).contains(pole));
+        if (etap > 0) przejdz(etap);
+        $('blad').textContent = 'Sprawdź dane w formularzu. Termin nie może być w przeszłości.';
+        if (pole && pole.focus) pole.focus();
+      } else if (r.status === 429) $('blad').textContent = 'Osiągnięto limit zgłoszeń. Zadzwoń pod numer 793 066 186.';
+      else throw new Error();
+    } catch {
+      $('blad').textContent = 'Nie udało się potwierdzić wysyłki. Zadzwoń pod numer 793 066 186.';
+    } finally {
+      wysylanie = $('wstecz').disabled = $('dalej').disabled = false;
+      if (krok === 3) $('dalej').textContent = 'Poproś o wycenę';
+    }
+  });
+})();
+</script>
+</body>
+</html>

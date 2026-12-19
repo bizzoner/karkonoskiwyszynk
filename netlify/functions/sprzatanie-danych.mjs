@@ -35,6 +35,10 @@ export default async function handler() {
       await m.del(k); usuniete++;
     }
   }
+  for (const k of await m.list('wycena/')) {
+    const z = await m.get(k);
+    if (z && (z.koniec || z.data) < granica) { await m.del(k); usuniete++; }
+  }
   for (const k of await m.list('limit/')) {
     const l = await m.get(k);
     if (!l || Date.now() - l.start > 86400000) await m.del(k);

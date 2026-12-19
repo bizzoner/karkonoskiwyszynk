@@ -1,5 +1,6 @@
 // Zapytania o imprezy okolicznościowe (konfigurator /imprezy/).
 // Słowniki opcji są jedynym źródłem: czyta je serwer (walidacja), maile i panel.
+import { USLUGI, kluczWyceny } from './wycena.mjs';
 import { magazyn, tekst } from './wyszynk.mjs';
 
 export const GOSCIE_MIN = 10;
@@ -42,23 +43,26 @@ export function daneImprezy(body, dzis) {
   };
 }
 
-export const opisRodzaju = (z) => (z.rodzaj === 'inne' && z.rodzajInny ? `Inne: ${z.rodzajInny}` : RODZAJE[z.rodzaj] || z.rodzaj);
+export const opisRodzaju = (z) => z.typ === 'wycena' ? 'Wycena · ' + USLUGI[z.rodzaj] : (z.rodzaj === 'inne' && z.rodzajInny ? `Inne: ${z.rodzajInny}` : RODZAJE[z.rodzaj] || z.rodzaj);
 
 export async function wszystkieImprezy() {
   const m = await magazyn();
-  const lista = (await Promise.all((await m.list('impreza/')).map((k) => m.get(k)))).filter(Boolean);
+  const klucze = await Promise.all([m.list('impreza/'), m.list('wycena/')]);
+  const lista = (await Promise.all(klucze.flat().map((k) => m.get(k)))).filter(Boolean);
   return lista.sort((a, b) => a.data.localeCompare(b.data));
 }
 
 export async function zmienStatusImprezy(id, status) {
-  if (!ID.test(String(id)) || !Object.hasOwn(STATUSY_IMPREZY, status)) return { blad: 'zle-dane' };
+  const wycena = typeof id === 'string' && id.startsWith('wc-');
+  if (typeof id !== 'string' || !ID.test(wycena ? id.slice(3) : id) || typeof status !== 'string' || !Object.hasOwn(STATUSY_IMPREZY, status)) return { blad: 'zle-dane' };
   const m = await magazyn();
-  const z = await m.get(kluczImprezy(id));
+  const klucz = wycena ? kluczWyceny(id) : kluczImprezy(id);
+  const z = await m.get(klucz);
   if (!z) return { blad: 'nie-ma' };
   if (z.status !== status) {
     z.status = status;
     z.historia = [...(z.historia || []), { kiedy: new Date().toISOString(), co: `Status: ${STATUSY_IMPREZY[status]}` }];
-    await m.set(kluczImprezy(id), z);
+    await m.set(klucz, z);
   }
   return { impreza: z };
 }

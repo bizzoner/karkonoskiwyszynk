@@ -33,9 +33,8 @@ const TRESC = `# Karkonoski Wyszynk
 ## Private events
 - [Event configurator](https://karkonoskiwyszynk.pl/imprezy/): company Christmas parties, birthdays, communions, christenings, weddings, anniversaries; 10-60 guests, room can be booked exclusively; food from the menu, set menu per person or buffet; DJ, live music, projector, sound system, childcare and photo booth can be arranged. The restaurant replies with an offer.
 
-## Christmas catering
+## Catering
 {{CATERING}}
-- [Catering menu as JSON](https://karkonoskiwyszynk.pl/catering/menu.json)
 
 ## Other
 - [History of the building](https://karkonoskiwyszynk.pl/historia/)
@@ -46,8 +45,8 @@ const TRESC = `# Karkonoski Wyszynk
 export function opisCateringu(teraz) {
   const link = '[Christmas catering](https://karkonoskiwyszynk.pl/catering/)';
   return przyjmujemyZamowienia(teraz)
-    ? `- ${link}: orders until ${catering.koniecZamowien} (Europe/Warsaw). Pickup only (${catering.odbior}).`
-    : `- ${link}: orders closed. The deadline was ${catering.koniecZamowien}.`;
+    ? `- ${link}: orders until ${catering.koniecZamowien} (Europe/Warsaw). Pickup only (${catering.odbior}). [Seasonal menu](https://karkonoskiwyszynk.pl/catering/menu.json)`
+    : `- [Year-round catering in Szklarska Poręba](https://karkonoskiwyszynk.pl/catering/): request a quote for events, family gatherings, holiday stays, conferences, staff meals or recurring catering. Pickup, delivery, setup, on-site service and next-day dish collection by arrangement. Call +48 793 066 186. Christmas 2026 orders closed.`;
 }
 
 export default async function handler() {

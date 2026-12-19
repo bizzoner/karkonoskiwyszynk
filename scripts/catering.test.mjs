@@ -37,8 +37,9 @@ test('Zamówienia online zamykają się 20 grudnia o 9:00 czasu polskiego', asyn
   assert.equal(Date.parse(menu.koniecZamowien), koniec);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const terminy = [...html.matchAll(/data-do="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(terminy, Array(3).fill(menu.koniecZamowien));
+  assert.deepEqual(terminy, Array(2).fill(menu.koniecZamowien));
 
+  assert.match(html, /<li><a href="\/catering\/" data-i18n="ui_nav_catering">/);
   const wyslij = (body) => catering(new Request('http://localhost/api/catering', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   }));
