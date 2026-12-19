@@ -1153,6 +1153,17 @@
     kontakt: ['Do potwierdzenia', z => aktywny(z) && !z.potwierdzone],
     druk: ['Do wydruku', z => aktywny(z) && z.doDruku]
   };
+  const filtryPlatnosci = { ...PLATNOSCI, zadatek: 'Z zadatkiem', bezZadatku: 'Bez zadatku' };
+  function bezZadatku(x) {
+    return x.platnosc !== 'oplacone' && !x.zadatek && x.etap !== 'anulowane';
+  }
+  function pasujePlatnosc(z, filtr) {
+    if (filtr === 'wszystkie') return true;
+    if (z.etap === 'anulowane') return false;
+    if (filtr === 'bezZadatku') return czesci(z).some(bezZadatku);
+    if (filtr === 'zadatek') return czesci(z).some(x => x.zadatek && x.platnosc !== 'oplacone');
+    return z.platnosc === filtr;
+  }
   function rysujFiltry() {
     const aktywne = stan.catering.filter(aktywny);
     $('c-szybkie').replaceChildren(...Object.entries(filtry).map(([v, [n, test]]) =>
@@ -1160,7 +1171,7 @@
     $('c-slot').replaceChildren(przyciskFiltra('slot', '*', 'Każda godzina'), ...['', ...stan.przedzialy].map(v =>
       przyciskFiltra('slot', v, v || 'Nieustalone', oblozenie(v))));
     document.querySelector('.c-wiecej summary').textContent = 'Filtry · ' + (ETAPY[cf.etap] || (cf.etap === 'aktywne' ? 'do realizacji' : 'wszystkie etapy')) +
-      (cf.platnosc !== 'wszystkie' ? ' · ' + (PLATNOSCI[cf.platnosc] || 'z zadatkiem') : '') + ' · ' + (cf.slot === '*' ? 'godziny odbioru' : cf.slot || 'nieustalone');
+      (cf.platnosc !== 'wszystkie' ? ' · ' + filtryPlatnosci[cf.platnosc] : '') + ' · ' + (cf.slot === '*' ? 'godziny odbioru' : cf.slot || 'nieustalone');
 
     var wszystkie = stan.catering;
     var ile = function (f) { return wszystkie.filter(f).length; };
@@ -1172,26 +1183,24 @@
     var fp = $('c-filtr-platnosc');
     while (fp.children.length > 1) fp.removeChild(fp.lastChild);
     fp.appendChild(przyciskFiltra('platnosc', 'wszystkie', 'Wszystkie'));
-    Object.keys(PLATNOSCI).forEach(function (p) { fp.appendChild(przyciskFiltra('platnosc', p, PLATNOSCI[p], ile(function (z) { return z.platnosc === p && z.etap !== 'anulowane'; }))); });
-    fp.appendChild(przyciskFiltra('platnosc', 'zadatek', 'Z zadatkiem', ile(function (z) { return !!czesci(z).some(x => x.zadatek && x.platnosc !== 'oplacone') && z.etap !== 'anulowane'; })));
+    const zakres = wszystkie.filter(pasujeDoListy);
+    for (const [p, nazwa] of Object.entries(filtryPlatnosci)) {
+      fp.appendChild(przyciskFiltra('platnosc', p, nazwa, zakres.filter(z => pasujePlatnosc(z, p)).length));
+    }
   }
   $('c-szukaj').addEventListener('input', function (e) { cf.szukaj = e.target.value.trim().toLowerCase(); rysujCatering(); });
   $('c-sort').addEventListener('change', function (e) { cf.sort = e.target.value; rysujCatering(); });
 
-  function widoczneZamowienia() {
+  function pasujeDoListy(z) {
+    if (!filtry[cf.filtr][1](z) || (cf.slot !== '*' && cf.slot !== (z.przedzial || ''))) return false;
+    if (cf.etap === 'aktywne' && !aktywny(z)) return false;
+    if (cf.etap !== 'aktywne' && cf.etap !== 'wszystkie' && z.etap !== cf.etap) return false;
     var q = cf.szukaj, cyfry = q.replace(/\D/g, '');
-    var lista = stan.catering.filter(function (z) {
-      if (!filtry[cf.filtr][1](z) || (cf.slot !== '*' && cf.slot !== (z.przedzial || ''))) return false;
-      if (cf.etap === 'aktywne' && !(z.etap === 'przyjete' || z.etap === 'gotowe')) return false;
-      if (cf.etap !== 'aktywne' && cf.etap !== 'wszystkie' && z.etap !== cf.etap) return false;
-      if (cf.platnosc === 'zadatek') { if (!czesci(z).some(x => x.zadatek && x.platnosc !== 'oplacone')) return false; }
-      else if (cf.platnosc !== 'wszystkie' && z.platnosc !== cf.platnosc) return false;
-      if (q) {
-        if (!czesci(z).some(x => [x.numer, x.imie + ' ' + x.nazwisko, x.email].join(' ').toLowerCase().includes(q) ||
-          (cyfry.length >= 3 && /^[+0-9 ()-]+$/.test(q) && x.telefon.replace(/\D/g, '').includes(cyfry)))) return false;
-      }
-      return true;
-    });
+    return !q || czesci(z).some(x => [x.numer, x.imie + ' ' + x.nazwisko, x.email].join(' ').toLowerCase().includes(q) ||
+      (cyfry.length >= 3 && /^[+0-9 ()-]+$/.test(q) && x.telefon.replace(/\D/g, '').includes(cyfry)));
+  }
+  function widoczneZamowienia() {
+    var lista = stan.catering.filter(z => pasujeDoListy(z) && pasujePlatnosc(z, cf.platnosc));
     var porownaj = {
       numer: function (a, b) { return nrSort(a) - nrSort(b); },
       etap: function (a, b) { return KOLEJNOSC_ETAPOW.indexOf(a.etap) - KOLEJNOSC_ETAPOW.indexOf(b.etap) || nrSort(a) - nrSort(b); },
@@ -1224,7 +1233,16 @@
     var box = $('lista-catering');
     box.textContent = '';
     if (!lista.length) { box.appendChild(el('p', { class: 'pusto', text: stan.catering.length ? 'Brak zamówień dla wybranych filtrów.' : 'Brak zamówień.' })); return; }
-    lista.forEach(function (z) { box.appendChild(cf.wydawanie ? kartaWydania(z) : kartaZamowienia(z)); });
+    lista.forEach(function (z) {
+      const karta = cf.wydawanie ? kartaWydania(z) : kartaZamowienia(z);
+      if (cf.platnosc === 'bezZadatku' && z.sklad) {
+        const numery = z.sklad.filter(bezZadatku).map(x => x.numer);
+        const opis = el('div', { class: 'zam__powiazane', text: 'Bez zadatku · nr ' + numery.join(', ') });
+        if (cf.wydawanie) karta.firstElementChild.append(opis);
+        else karta.firstElementChild.after(opis);
+      }
+      box.appendChild(karta);
+    });
   }
   $('c-tryb').addEventListener('click', function () {
     cf.wydawanie = !cf.wydawanie;

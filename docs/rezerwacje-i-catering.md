@@ -88,6 +88,9 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
 - **Nowe z telefonu** tworzy zamówienie z kolejnym numerem. E-mail jest opcjonalny.
   **Odbiór i notatka** ustawia godzinę, liczbę paczek i potwierdzenie telefoniczne.
   Notatka wewnętrzna trafia na kartę pakowania i do trybu wydawania. Nie trafia do klienta.
+- **Filtry → Płatność → Bez zadatku** pokazuje nieopłacone zamówienia bez wpisanego
+  zadatku. Pomija anulowane. Przy wspólnym odbiorze panel wskazuje konkretne numery
+  bez zadatku. Licznik zlicza karty odbiorów, a wydruk obejmuje całą widoczną kartę.
 - **Etap, płatność, zadatek, waga i e-mail** zawiera rozliczenie, wysyłkę podsumowania,
   historię i anulowanie z powodem. Przy błędzie maila sprawdź historię i ponów
   wysyłkę przez **Wyślij podsumowanie**. Nie przepisuj zamówienia drugi raz.
