@@ -36,7 +36,12 @@ Plik jest w `docs/`, więc nie jest publiczny (netlify.toml zwraca 404).
 
 ## Stałe zasady
 - Po każdej zmianie dań lub cen: `npm run menu` (generuje `/menu.json` i
-  schema.org `Menu`). Sprawdzenie: `npm run menu -- --check`.
+  schema.org `Menu`, a potem uruchamia generator języków i przewodników).
+  Sprawdzenie `npm run menu -- --check` obejmuje wszystkie trzy etapy.
+- Treść przewodników w `scripts/przewodniki-teksty.mjs`, układ i style w
+  `scripts/przewodniki.mjs` i `scripts/przewodniki.css`. Po zmianie tekstów
+  uruchom `npm run jezyki`. Przy usuwaniu dań z karty sprawdź też dobór
+  propozycji w przewodnikach. Zaktualizuj daty zmienionych stron w sitemap.xml.
 - Godziny i wyjątki zmieniamy w wizytówce Google. Strona, dane strukturalne,
   `/api/godziny` i `/llms.txt` korzystają ze wspólnego odczytu. Odświeżanie
   przy żądaniu po 3 h lub zmianie daty, dodatkowo do 10 minut cache.
@@ -50,6 +55,10 @@ Plik jest w `docs/`, więc nie jest publiczny (netlify.toml zwraca 404).
   przed publikacją.
 
 ## Zrobione
+- 2026-12-19: dodano 5 przewodników w PL, EN, DE i CS wraz z linkami
+  z galerii, alternatywami językowymi, mapą witryny i odnośnikami w llms.txt.
+  Testy w `scripts/przewodniki.test.mjs`. Osobne opracowanie rynku usług
+  wyjazdowych i posiłków dla firm w [analizie cateringu](catering-caloroczny.md).
 - 2026-12-19: nowe tytuły, opisy i podpis nad logo w czterech językach.
   Godziny bez stałego grafiku w HTML, wyjątki na 7 dni w kontakcie, JSON-LD
   i llms.txt. Dodano godziny do OpenAPI i linki do danych w head.

@@ -24,7 +24,7 @@ function ceny(cenaTekst) {
   return cenaTekst.replace('zł', '').split('/').map((x) => Number(x.trim().replace(',', '.'))).filter((n) => Number.isFinite(n));
 }
 
-export function czytajMenu(html) {
+export function czytajMenu(html, zKluczami = false) {
   const sekcja = html.slice(html.indexOf('id="menu"'));
   const kategorie = [];
   const czesci = sekcja.split(/<div class="menu__kategoria[^"]*" id="/).slice(1);
@@ -73,6 +73,7 @@ export function czytajMenu(html) {
         }
       }
       pozycje.push({
+        ...(zKluczami ? { klucz: n[0].match(/data-i18n="d(\d+)_n"/)?.[1] } : {}),
         nazwa: nazwaDania,
         ...(gramatura ? { porcja: gramatura } : {}),
         cena: cenaTekst || listaCen.map((c) => `${c.rozmiar}: ${c.zl} zł`).join(', '),
@@ -150,4 +151,7 @@ async function main() {
   console.log(`Zapisano menu.json i schema.org Menu: ${kategorie.length} kategorii, ${liczba} pozycji.`);
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  // Po zmianie karty odśwież także wszystkie języki i ceny w przewodnikach.
+  main().then(() => import('./jezyki.mjs')).catch(e => { console.error(e.message); process.exit(1); });
+}

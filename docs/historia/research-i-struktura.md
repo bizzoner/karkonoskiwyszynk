@@ -110,3 +110,23 @@ Nowe strony: treść w początkowym HTML, własne title/description, self-canoni
 - S10: [Google — helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 - S11: [Google — witryny wielojęzyczne](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites).
 - S12: [Google — struktura adresów](https://developers.google.com/search/docs/crawling-indexing/url-structure).
+
+## Czy materiał wystarcza do Wikipedii? 19 grudnia 2026
+
+W sprawdzonych źródłach jest potwierdzenie tożsamości budynku [S7] i krótki
+wpis w przewodniku [S4]. Uwaga na osobne wpisy o Hotelu Schenkenstein (s. 140)
+i Villi Schenkenstein w tym samym przewodniku. Nie przenosić informacji z willi
+na hotel na podstawie podobnej nazwy. Warto szukać opracowania historycznego
+poświęconego hotelowi, opartego na archiwach i niezależnego od właściciela.
+Kwerenda nie dała dostatecznej podstawy do rekomendacji osobnego hasła.
+
+- Sprawdzić [kryteria encyklopedyczności](https://pl.wikipedia.org/wiki/Wikipedia:Encyklopedyczność).
+- Autor samodzielnie przygotowuje neutralny [brudnopis z przypisami](https://pl.wikipedia.org/wiki/Pomoc:Jak_napisać_nowy_artykuł) i prosi o ocenę.
+  [Zasady polskiej Wikipedii dotyczące AI](https://pl.wikipedia.org/wiki/Wikipedia:LLM)
+  wykluczają generowanie gotowego artykułu i wypowiedzi w dyskusji.
+- Przy odpłatnej edycji trzeba ujawnić pracodawcę, klienta, beneficjenta
+  i powiązania zgodnie z [warunkami Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#4._Refraining_from_Certain_Activities).
+- [Zasady linków zewnętrznych](https://pl.wikipedia.org/wiki/Wikipedia:Zasady_wstawiania_linków_zewnętrznych)
+  przemawiają przeciw linkowi do współczesnej restauracji umieszczonemu dla promocji.
+  [Strona Villi Bożena](https://villabozena.pl/) już kieruje do Wyszynku z menu
+  i części o restauracji. Na Wikipedii nie dokonano edycji.

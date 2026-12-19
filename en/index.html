@@ -1352,6 +1352,20 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
 /* Pozycja sezonowa w menu - złota, żeby odróżniała się od kotwic strony */
 .nawigacja__sezonowe a { color: var(--gold-lighter); }
 [data-do][hidden] { display: none !important; }
+
+.przewodniki { text-align: center; padding-bottom: 4rem; }
+.przewodniki h2 { margin: 0 0 1.25rem; }
+.przewodniki__linki {
+  border-block: 1px solid var(--gold); padding-block: 1rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2rem;
+}
+.przewodniki__linki a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--forest); font-weight: 700; font-size: 1.2rem;
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--gold);
+}
+.przewodniki__linki a:hover { text-decoration-color: currentColor; }
+@media (max-width: 650px) { .przewodniki__linki { flex-direction: column; align-items: center; } }
 </style>
 
 <!-- Dane strukturalne Schema.org dla restauracji -->
@@ -3256,6 +3270,19 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
       </div>
     </div>
   </section>
+
+  <!-- PRZEWODNIKI:START -->
+  <nav class="container przewodniki" aria-labelledby="przewodniki-tytul">
+    <h2 class="sekcja__tytul" id="przewodniki-tytul">What to eat at Wyszynk</h2>
+    <div class="przewodniki__linki">
+      <a href="/en/gdzie-zjesc/">Family lunch</a>
+      <a href="/en/kuchnia-regionalna/">Regional cuisine</a>
+      <a href="/en/pierogi/">Pierogi</a>
+      <a href="/en/kuchnia-czeska/">Czech food and beer</a>
+      <a href="/en/obiad-po-szrenicy/">After the hike</a>
+    </div>
+  </nav>
+  <!-- PRZEWODNIKI:END -->
 
   <!-- ============ LOKALIZACJA I KONTAKT ============ -->
   <section class="sekcja sekcja--ciemna rolki" id="zajrzyj" aria-labelledby="rolki-tytul" hidden>
