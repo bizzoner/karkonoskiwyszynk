@@ -12,7 +12,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
-import { przewodniki, linkiPrzewodnikow } from './przewodniki.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -166,14 +165,6 @@ async function generuj() {
     let h = tlumacz(pliki['index.html'], I18N[j], true);
     h = ustawHead(h, j, '/', GLOWNA_HEAD[j]);
     pliki[`${j}/index.html`] = linkiJezykowe(h, j);
-  }
-  if (!glowna.includes('<!-- PRZEWODNIKI:START -->')) throw Error('Brak miejsca na linki przewodników');
-  // Nawigacja i podstrony korzystają z tych samych tłumaczeń i cen co karta.
-  for (const [i, j] of ['pl', ...JEZYKI].entries()) {
-    const nazwa = j === 'pl' ? 'index.html' : j + '/index.html';
-    const html = pliki[nazwa].replace(/<!-- PRZEWODNIKI:START -->[\s\S]*?<!-- PRZEWODNIKI:END -->/, linkiPrzewodnikow(i));
-    pliki[nazwa] = html;
-    Object.assign(pliki, przewodniki(html, i, I18N[j], blokHreflang));
   }
   // Historia
   const historia = await readFile(path.join(ROOT, 'historia/index.html'), 'utf8');

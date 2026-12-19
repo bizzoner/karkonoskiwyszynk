@@ -27,13 +27,6 @@ const TRESC = `# Karkonoski Wyszynk
 - [Menu (website)](https://karkonoskiwyszynk.pl/#menu)
 - [Menu as JSON](https://karkonoskiwyszynk.pl/menu.json): all dishes with prices in PLN, generated from the website
 
-## Food guides
-- [Family lunch with sample total](https://karkonoskiwyszynk.pl/en/gdzie-zjesc/)
-- [Regional dishes](https://karkonoskiwyszynk.pl/en/kuchnia-regionalna/)
-- [Pierogi fillings and prices](https://karkonoskiwyszynk.pl/en/pierogi/)
-- [Czech dishes and beer](https://karkonoskiwyszynk.pl/en/kuchnia-czeska/)
-- [After hiking up Szrenica](https://karkonoskiwyszynk.pl/en/obiad-po-szrenicy/)
-
 ## Booking
 - [Book a table](https://karkonoskiwyszynk.pl/rezerwacja/): online booking at least one hour ahead
 - [Table availability API](https://karkonoskiwyszynk.pl/api/grafik): free booking times (Europe/Warsaw)
