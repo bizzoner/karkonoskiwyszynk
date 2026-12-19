@@ -1,17 +1,16 @@
 // POST /api/catering - zamówienie cateringu świątecznego.
 // Ceny i sumy liczy serwer z catering/menu.json - przeglądarce nie ufamy.
-import menu from '../../catering/menu.json' with { type: 'json' };
-import { daneKontaktowe, przekroczonyLimit, wyslijMail, magazyn, noweId, ustawienia, terazWPolsce, cialoJson, json, zrodloWizyty } from '../lib/wyszynk.mjs';
+import { daneKontaktowe, przekroczonyLimit, wyslijMail, magazyn, noweId, ustawienia, cialoJson, json, zrodloWizyty } from '../lib/wyszynk.mjs';
 import { mailNoweZamowienieCatering, mailZamowienieCateringPrzyjete } from '../lib/maile.mjs';
 
-import { wycen, nadajNumer } from '../lib/menu-catering.mjs';
+import { menu, przyjmujemyZamowienia, wycen, nadajNumer } from '../lib/menu-catering.mjs';
 
 export default async function handler(request) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
   const body = await cialoJson(request);
   if (!body) return json({ blad: 'zle-dane' }, 400);
   if (body.firma) return json({ ok: true });
-  if (terazWPolsce().data > menu.koniecZamowien) return json({ blad: 'zamkniete' }, 409);
+  if (!przyjmujemyZamowienia()) return json({ blad: 'zamkniete' }, 409);
 
   const { dane, bledy } = daneKontaktowe(body);
   const koszyk = wycen(body.ilosci);

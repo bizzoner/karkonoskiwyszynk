@@ -2447,11 +2447,11 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
 
 <a class="skip-link" href="#tresc" data-i18n="ui_skip">Zum Inhalt springen</a>
 
-<!-- Pasek ogłoszenia: catering świąteczny. Znika sam po dniu z data-do
+<!-- Pasek ogłoszenia: catering świąteczny. Znika w terminie z data-do
      (koniec przyjmowania zamówień) - patrz skrypt „Elementy sezonowe”. -->
-<div class="ogloszenie" data-do="2026-12-20">
+<div class="ogloszenie" data-do="2026-12-20T09:00:00+01:00">
   <div class="container ogloszenie__wnetrze">
-    <span class="ogloszenie__tekst"><strong data-i18n="og_catering_tytul">Weihnachts-Catering</strong> <span class="ogloszenie__romb ogloszenie__dlugie" aria-hidden="true">◆</span> <span class="ogloszenie__dlugie" data-i18n="og_catering_opis">Bestellung bis 20. Dezember, Abholung an Heiligabend</span></span>
+    <span class="ogloszenie__tekst"><strong data-i18n="og_catering_tytul">Weihnachts-Catering</strong> <span class="ogloszenie__romb ogloszenie__dlugie" aria-hidden="true">◆</span> <span class="ogloszenie__dlugie" data-i18n="og_catering_opis">Bestellung bis 20. Dezember um 9 Uhr, Abholung an Heiligabend</span></span>
     <a class="ogloszenie__link" href="/catering/" data-i18n="og_catering_cta">Bestellen →</a>
   </div>
 </div>
@@ -2471,7 +2471,7 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
         <li><a href="#galeria" data-i18n="ui_nav_galeria">Galerie</a></li>
         <li><a href="/imprezy/" data-i18n="ui_nav_imprezy">Feiern</a></li>
         <li><a href="#kontakt" data-i18n="ui_nav_kontakt">Kontakt</a></li>
-        <li class="nawigacja__sezonowe" data-do="2026-12-20"><a href="/catering/" data-i18n="ui_nav_catering">Catering</a></li>
+        <li class="nawigacja__sezonowe" data-do="2026-12-20T09:00:00+01:00"><a href="/catering/" data-i18n="ui_nav_catering">Catering</a></li>
       </ul>
       <div class="jezyk-przelacznik" role="group" aria-label="Wybór języka"></div>
       <a class="naglowek__cta" href="/rezerwacja/" data-i18n="ui_nav_rezerwuj">Reservieren</a>
@@ -3347,15 +3347,15 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
   </a>
 </div>
 
-<!-- Popup: catering świąteczny. Pokazuje się po chwili, do 20.12.2026
+<!-- Popup: catering świąteczny. Pokazuje się po chwili, do 20.12.2026 godz. 9:00
      (koniec przyjmowania zamówień). Zamknięcie zapamiętane na sesję.
      Tylko po polsku - oferta głównie dla klientów lokalnych.
      Podgląd bez czekania: /?popup=1 -->
-<aside class="popup-catering" id="popup-catering" aria-labelledby="popup-catering-tytul" hidden>
+<aside class="popup-catering" data-do="2026-12-20T09:00:00+01:00" id="popup-catering" aria-labelledby="popup-catering-tytul" hidden>
   <button class="popup-catering__zamknij" id="popup-catering-zamknij" aria-label="Zamknij">&times;</button>
   <span class="eyebrow popup-catering__eyebrow">Boże Narodzenie 2026</span>
   <p class="popup-catering__tytul" id="popup-catering-tytul">Zamów catering świąteczny</p>
-  <p class="popup-catering__tekst">Barszcz, karp, uszka, pierogi i domowe ciasta. Zamówienia do 20 grudnia, odbiór w Wigilię.</p>
+  <p class="popup-catering__tekst">Barszcz, karp, uszka, pierogi i domowe ciasta. Zamówienia do godz. 9:00 w niedzielę 20 grudnia, odbiór w Wigilię.</p>
   <a class="btn btn--primary popup-catering__cta" href="/catering/">Zobacz menu i zamów</a>
 </aside>
 
@@ -3394,7 +3394,7 @@ var I18N_DANE = {
   "pl": {
     "ui_nav_catering": "Catering",
     "og_catering_tytul": "Catering świąteczny",
-    "og_catering_opis": "zamówienia do 20 grudnia, odbiór w Wigilię",
+    "og_catering_opis": "zamówienia do godz. 9:00 w niedzielę 20 grudnia, odbiór w Wigilię",
     "og_catering_cta": "Zamów →",
     "foot_regulamin": "Regulamin",
     "kon_rez_online": "Zarezerwuj stolik online",
@@ -3636,7 +3636,7 @@ var I18N_DANE = {
   "en": {
     "ui_nav_catering": "Catering",
     "og_catering_tytul": "Christmas catering",
-    "og_catering_opis": "order by 20 December, pick up on Christmas Eve",
+    "og_catering_opis": "order by 9 am CET on 20 December, pick up on Christmas Eve",
     "og_catering_cta": "Order →",
     "foot_regulamin": "Terms",
     "kon_rez_online": "Book a table online",
@@ -3878,7 +3878,7 @@ var I18N_DANE = {
   "de": {
     "ui_nav_catering": "Catering",
     "og_catering_tytul": "Weihnachts-Catering",
-    "og_catering_opis": "Bestellung bis 20. Dezember, Abholung an Heiligabend",
+    "og_catering_opis": "Bestellung bis 20. Dezember um 9 Uhr, Abholung an Heiligabend",
     "og_catering_cta": "Bestellen →",
     "foot_regulamin": "AGB",
     "kon_rez_online": "Tisch online reservieren",
@@ -4120,7 +4120,7 @@ var I18N_DANE = {
   "cs": {
     "ui_nav_catering": "Catering",
     "og_catering_tytul": "Vánoční catering",
-    "og_catering_opis": "objednávky do 20. prosince, vyzvednutí na Štědrý den",
+    "og_catering_opis": "objednávky do 9:00 dne 20. prosince, vyzvednutí na Štědrý den",
     "og_catering_cta": "Objednat →",
     "foot_regulamin": "Obchodní podmínky",
     "kon_rez_online": "Rezervovat stůl online",
@@ -4859,18 +4859,18 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var popup = document.getElementById('popup-catering');
   if (!popup) return;
-  var KONIEC = new Date(2026, 11, 20, 23, 59, 59);
+  var KONIEC = Date.parse(popup.dataset.do);
   var KLUCZ = 'wyszynk_popup_catering_zamkniety';
   var wymus = /[?&]popup=1/.test(location.search);
   var zamkniety = false;
   try { zamkniety = sessionStorage.getItem(KLUCZ) === '1'; } catch (e) {}
-  if (!wymus && (zamkniety || new Date() > KONIEC)) return;
+  if (Date.now() >= KONIEC || (!wymus && zamkniety)) return;
 
   function zamknij() {
     popup.hidden = true;
     try { sessionStorage.setItem(KLUCZ, '1'); } catch (e) {}
   }
-  setTimeout(function () { popup.hidden = false; }, wymus ? 300 : 2500);
+  setTimeout(function () { popup.hidden = Date.now() >= KONIEC; }, wymus ? 300 : 2500);
   document.getElementById('popup-catering-zamknij').addEventListener('click', zamknij);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !popup.hidden) zamknij();
@@ -4878,15 +4878,16 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ---------- Elementy sezonowe ----------
-// Wszystko z atrybutem data-do="RRRR-MM-DD" znika po tym dniu (czas polski).
-(function () {
-  var dzis;
-  try { dzis = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-  catch (e) { return; }
-  document.querySelectorAll('[data-do]').forEach(function (el) {
-    if (dzis > el.getAttribute('data-do')) el.hidden = true;
-  });
-})();
+// Termin zawiera godzinę i przesunięcie strefy czasowej jak w catering/menu.json.
+document.querySelectorAll('[data-do]').forEach(function (el) {
+  var koniec = Date.parse(el.dataset.do);
+  function sprawdzTermin() {
+    var pozostalo = koniec - Date.now();
+    if (pozostalo > 0) setTimeout(sprawdzTermin, Math.min(pozostalo, 86400000));
+    else el.hidden = true;
+  }
+  sprawdzTermin();
+});
 </script>
 <script>
 // Godziny otwarcia z wizytówki Google (/api/godziny): lista w kontakcie, stan

@@ -1,8 +1,7 @@
 // GET /llms.txt - opis restauracji dla asystentów AI. Godziny z wizytówki Google.
 // Tekst edytuj tutaj (plik statyczny llms.txt nie istnieje - generuje go ta funkcja).
 import { godziny, opisAngielski } from '../lib/godziny.mjs';
-import { terazWPolsce } from '../lib/wyszynk.mjs';
-import catering from '../../catering/menu.json' with { type: 'json' };
+import { menu as catering, koniecZamowien, przyjmujemyZamowienia } from '../lib/menu-catering.mjs';
 
 const TRESC = `# Karkonoski Wyszynk
 
@@ -44,19 +43,22 @@ const TRESC = `# Karkonoski Wyszynk
 - [Terms and privacy](https://karkonoskiwyszynk.pl/regulamin/)
 `;
 
-export function opisCateringu(data) {
+export function opisCateringu(teraz) {
   const link = '[Christmas catering](https://karkonoskiwyszynk.pl/catering/)';
-  return data <= catering.koniecZamowien
-    ? `- ${link}: orders through ${catering.koniecZamowien} (Europe/Warsaw). Pickup only (${catering.odbior}).`
+  return przyjmujemyZamowienia(teraz)
+    ? `- ${link}: orders until ${catering.koniecZamowien} (Europe/Warsaw). Pickup only (${catering.odbior}).`
     : `- ${link}: orders closed. The deadline was ${catering.koniecZamowien}.`;
 }
 
 export default async function handler() {
   let opis = 'see the Google Business Profile';
   try { opis = opisAngielski(await godziny()); } catch (e) { console.error('llms: godziny', e.message); }
-  const tekst = TRESC.replace('{{GODZINY}}', opis).replace('{{CATERING}}', opisCateringu(terazWPolsce().data));
+  const teraz = Date.now();
+  // Opis otwartych zamówień nie może pozostać w cache po zamknięciu.
+  const ttl = przyjmujemyZamowienia(teraz) ? Math.min(600, Math.floor((koniecZamowien - teraz) / 1000)) : 600;
+  const tekst = TRESC.replace('{{GODZINY}}', opis).replace('{{CATERING}}', opisCateringu(teraz));
   return new Response(tekst, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Netlify-CDN-Cache-Control': 'public, s-maxage=600', 'Access-Control-Allow-Origin': '*' }
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=' + ttl, 'Netlify-CDN-Cache-Control': 'public, s-maxage=' + ttl, 'Access-Control-Allow-Origin': '*' }
   });
 }
 

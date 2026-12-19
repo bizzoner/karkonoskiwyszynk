@@ -64,8 +64,9 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
 - Numeracja roczna `46/2026`, `47/2026`… od 2027 od 1. Numer nadaje `nadajNumer`
   w `netlify/lib/menu-catering.mjs` przez warunkowy zapis licznika. Formularz publiczny
   i panel używają tej samej wyceny i tego samego licznika.
-- Po 20 grudnia formularz online przestaje przyjmować zamówienia. Pasek i linki sezonowe
-  strony głównej korzystają z atrybutu `data-do`. Obsługa zachowuje dostęp do korekt.
+- Od 20 grudnia 2026 o 9:00 czasu polskiego formularz i API nie przyjmują nowych zamówień.
+  Termin w menu i w atrybutach `data-do` na stronie głównej jest zapisany w ISO 8601
+  z przesunięciem strefy czasowej. Obsługa zachowuje dostęp do korekt i wydawania.
 
 ### Panel → Catering · instrukcja obsługi
 

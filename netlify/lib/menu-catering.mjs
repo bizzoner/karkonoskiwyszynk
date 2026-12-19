@@ -2,6 +2,11 @@ import menu from '../../catering/menu.json' with { type: 'json' };
 import { magazyn, terazWPolsce, tekst } from './wyszynk.mjs';
 export { menu };
 
+export const koniecZamowien = Date.parse(menu.koniecZamowien);
+export function przyjmujemyZamowienia(teraz = Date.now()) {
+  return teraz < koniecZamowien;
+}
+
 // Numeracja zamówień: seria roczna "46/2026". W 2026 zaczynamy od 46
 // (kontynuacja numeracji restauracji), od 2027 każdy rok od 1.
 const PIERWSZY_NUMER = { 2026: 46 };

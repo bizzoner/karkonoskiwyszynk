@@ -1,6 +1,6 @@
 {
   "_opis": "Jedno źródło menu cateringu: czyta je strona /catering/ i funkcja api-catering (ceny liczy serwer). cena = zł za cenaZa jednostek; krok = zmiana jednym kliknięciem; waga = rozliczenie wg wagi; wagaSzt = przybliżona waga sztuki w g (do zestawienia dla kuchni).",
-  "koniecZamowien": "2026-12-20",
+  "koniecZamowien": "2026-12-20T09:00:00+01:00",
   "odbior": "24 grudnia, 12:00-15:00",
   "kategorie": [
     { "nazwa": "Zupy", "pozycje": [

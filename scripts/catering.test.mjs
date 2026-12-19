@@ -9,6 +9,7 @@ import { magazyn, noweId, utworzSesje } from '../netlify/lib/wyszynk.mjs';
 import { wszystkieZamowienia, odbiory, zmienZamowienie } from '../netlify/lib/catering.mjs';
 import { menu, wycen, przedzialy } from '../netlify/lib/menu-catering.mjs';
 import { daneStatystyk } from '../netlify/lib/statystyki.mjs';
+import catering from '../netlify/functions/api-catering.mjs';
 import panel from '../netlify/functions/api-panel.mjs';
 import sprzatanie from '../netlify/functions/sprzatanie-danych.mjs';
 
@@ -30,6 +31,25 @@ const odczyt = async id => (await lista()).find(x => x.id === id);
 const wersje = (...g) => Object.fromEntries(g.flatMap(z => z.sklad || [z]).map(x => [x.id, x.wersja]));
 const zmien = (z, akcja, reszta = {}) => zmienZamowienie({ akcja, id: z.id, wersje: wersje(z), ...reszta });
 const ok = wynik => assert.equal(wynik.ok, true, JSON.stringify(wynik));
+
+test('Zamówienia online zamykają się 20 grudnia o 9:00 czasu polskiego', async t => {
+  const koniec = Date.parse('2026-12-20T08:00:00Z');
+  assert.equal(Date.parse(menu.koniecZamowien), koniec);
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const terminy = [...html.matchAll(/data-do="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(terminy, Array(3).fill(menu.koniecZamowien));
+
+  const wyslij = (body) => catering(new Request('http://localhost/api/catering', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  }));
+  t.mock.timers.enable({ apis: ['Date'], now: koniec - 1 });
+  assert.equal((await wyslij({})).status, 422); // Przed terminem działa walidacja.
+  t.mock.timers.tick(1);
+  const odp = await wyslij({ ...dane, ilosci: { barszcz: 900 } });
+  assert.equal(odp.status, 409);
+  assert.deepEqual(await odp.json(), { blad: 'zamkniete' });
+  assert.deepEqual(await lista(), []);
+});
 
 test('API panelu wymaga sesji i nagłówka przy zmianach', async () => {
   const url = 'http://localhost/api/panel/catering';

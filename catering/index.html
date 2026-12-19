@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catering świąteczny 2026 - Karkonoski Wyszynk</title>
-<meta name="description" content="Catering na Boże Narodzenie 2026 z Karkonoskiego Wyszynku: barszcz, karp, pierogi, uszka, ciasta. Zamówienia do 20 grudnia, odbiór 24 grudnia w Szklarskiej Porębie.">
+<meta name="description" content="Catering na Boże Narodzenie 2026 z Karkonoskiego Wyszynku: barszcz, karp, pierogi, uszka, ciasta. Zamówienia do godz. 9:00 w niedzielę 20 grudnia, odbiór 24 grudnia w Szklarskiej Porębie.">
 <link rel="canonical" href="https://karkonoskiwyszynk.pl/catering/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,7 +257,7 @@
   <p class="wstep">Wigilijne i świąteczne potrawy z naszej kuchni - gotowane i lepione na miejscu, w Wyszynku. Wybierz, ile czego potrzebujesz, a suma policzy się sama.</p>
 
   <div class="terminy">
-    <div><strong>Zamówienia do 20 grudnia</strong><span>online lub pod nr <a href="tel:+48793066186" style="color:inherit">793 066 186</a></span></div>
+    <div><strong>Zamówienia do godz. 9:00 w niedzielę 20 grudnia</strong><span>online lub pod nr <a href="tel:+48793066186" style="color:inherit">793 066 186</a></span></div>
     <div><strong>Odbiór 24 grudnia, 12:00-15:00</strong><span>ul. Jedności Narodowej 18, Szklarska Poręba</span></div>
   </div>
 
@@ -265,7 +265,7 @@
 
   <div class="zamkniete" id="zamkniete">
     <h2>Zamówienia zostały zamknięte</h2>
-    <p>Przyjmowaliśmy je do 20 grudnia. Zapytaj telefonicznie, czy coś jeszcze zostało: <a href="tel:+48793066186">793 066 186</a>.</p>
+    <p>Termin minął 20 grudnia o godz. 9:00. Zapytaj telefonicznie, czy coś jeszcze zostało: <a href="tel:+48793066186">793 066 186</a>.</p>
   </div>
 
   <div id="menu-cateringu"></div>
@@ -476,11 +476,23 @@
   }
 
   // ---------- Termin ----------
-  function dzisWPolsce() {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  function sprawdzTermin() {
+    var pozostalo = Date.parse(MENU.koniecZamowien) - Date.now();
+    if (!(pozostalo > 0)) {
+      zamknij();
+      return false;
+    }
+    // Długie terminy przekraczają zakres setTimeout.
+    setTimeout(sprawdzTermin, Math.min(pozostalo, 86400000));
+    return true;
   }
   function zamknij() {
+    if ($('potwierdzenie').classList.contains('jest-widoczne')) return;
     $('zamkniete').classList.add('jest-widoczne');
+    $('pasek-sumy').style.display = 'none';
+    document.querySelector('.terminy > div').hidden = true;
+    document.querySelector('.wstep').hidden = true;
+    document.querySelector('.alergeny').hidden = true;
     $('ostatnie').hidden = true;
     kontener.style.display = 'none';
     $('formularz').style.display = 'none';
@@ -546,6 +558,7 @@
           document.querySelector('.terminy').style.display = 'none';
           $('pasek-sumy').style.display = 'none';
           var pot = $('potwierdzenie');
+          $('zamkniete').classList.remove('jest-widoczne');
           pot.classList.add('jest-widoczne');
           pot.focus();
           window.scrollTo(0, 0);
@@ -573,7 +586,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (m) {
       MENU = m;
-      if (dzisWPolsce() > MENU.koniecZamowien) return zamknij();
+      if (!sprawdzTermin()) return;
       rysujMenu();
       odswiez();
     })

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { opisAngielski, przetworz, schematWyjatkow, stanTeraz, tydzienOd } from '../netlify/lib/godziny.mjs';
 import { opisCateringu } from '../netlify/functions/llms.mjs';
-import { dodajDni } from '../netlify/lib/wyszynk.mjs';
 import catering from '../catering/menu.json' with { type: 'json' };
 
 const okres = (day, start, end, date) => ({ open: { day, hour: start, date }, close: { day, hour: end, date } });
@@ -37,7 +36,8 @@ test('Zamknięty piątek i krótsza sobota mają tę samą datę i godziny w API
   assert.deepEqual(tydzienOd(g, '2026-12-27').wyjatki, []);
 });
 
-test('Opis dla AI zamyka zamówienia dopiero po terminie z menu', () => {
-  assert.match(opisCateringu(catering.koniecZamowien), /orders through/);
-  assert.match(opisCateringu(dodajDni(catering.koniecZamowien, 1)), /orders closed/);
+test('Opis dla AI zamyka zamówienia dokładnie w terminie z menu', () => {
+  const koniec = Date.parse(catering.koniecZamowien);
+  assert.match(opisCateringu(koniec - 1), /orders until/);
+  assert.match(opisCateringu(koniec), /orders closed/);
 });
