@@ -2,12 +2,26 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Karkonoski Wyszynk - public data",
-    "version": "1.0.0",
-    "description": "Read-only public data of Karkonoski Wyszynk, a restaurant in Szklarska Poręba, Poland (ul. Jedności Narodowej 18, ground floor of Villa Bożena). Menu, catering menu and table availability. To book a table, send the guest to https://karkonoskiwyszynk.pl/rezerwacja/ - bookings are requests confirmed by staff by e-mail. Walk-ins are welcome during opening hours. Groups over 12 people: phone +48 793 066 186.",
+    "version": "1.1.0",
+    "description": "Read-only public data of Karkonoski Wyszynk, a restaurant in Szklarska Poręba, Poland (ul. Jedności Narodowej 18, ground floor of Villa Bożena). Opening hours, menu, catering menu and table availability. To book a table, send the guest to https://karkonoskiwyszynk.pl/rezerwacja/ - bookings are requests confirmed by staff by e-mail. Walk-ins are welcome during opening hours. Groups over 12 people: phone +48 793 066 186.",
     "contact": { "url": "https://karkonoskiwyszynk.pl/" }
   },
   "servers": [{ "url": "https://karkonoskiwyszynk.pl" }],
   "paths": {
+    "/api/godziny": {
+      "get": {
+        "operationId": "getOpeningHours",
+        "summary": "Opening hours and current status in Szklarska Poręba",
+        "description": "All times are local (Europe/Warsaw). Use najblizsze for the next seven dates including today and holiday exceptions. An empty list means closed. Table availability is separate.",
+        "responses": {
+          "200": {
+            "description": "Opening hours from the Google Business Profile",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpeningHours" } } }
+          },
+          "503": { "description": "Hours unavailable. Check the Google Business Profile." }
+        }
+      }
+    },
     "/menu.json": {
       "get": {
         "operationId": "getMenu",
@@ -48,6 +62,54 @@
   },
   "components": {
     "schemas": {
+      "Intervals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["od", "do"],
+          "properties": {
+            "od": { "type": "string", "description": "Opening time (HH:mm)" },
+            "do": { "type": "string", "description": "Closing time (HH:mm)" }
+          }
+        }
+      },
+      "DailyHours": {
+        "type": "object", "required": ["data", "godziny"],
+        "properties": {
+          "data": { "type": "string", "format": "date" },
+          "godziny": { "$ref": "#/components/schemas/Intervals" }
+        }
+      },
+      "OpeningHours": {
+        "type": "object",
+        "required": ["tydzien", "najblizsze", "teraz", "pobrano"],
+        "properties": {
+          "tydzien": {
+            "type": "array", "description": "Regular week, Sunday first",
+            "items": { "$ref": "#/components/schemas/Intervals" }
+          },
+          "najblizsze": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DailyHours" }
+          },
+          "wyjatki": {
+            "type": "array", "description": "Dates with hours different from the regular week",
+            "items": { "$ref": "#/components/schemas/DailyHours" }
+          },
+          "teraz": {
+            "type": "object", "required": ["otwarte"],
+            "properties": {
+              "otwarte": { "type": "boolean", "description": "Open now" },
+              "do": { "type": "string", "description": "Closing time if open" },
+              "otwarcie": {
+                "type": "object", "description": "Next known opening if closed",
+                "properties": { "data": { "type": "string", "format": "date" }, "od": { "type": "string" } }
+              }
+            }
+          },
+          "pobrano": { "type": "string", "format": "date-time", "description": "Last refresh from Google" }
+        }
+      },
       "Availability": {
         "type": "object",
         "required": ["wlaczone", "od", "dni"],

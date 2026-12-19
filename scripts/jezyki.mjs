@@ -24,16 +24,16 @@ const HREF_KONIEC = '<!-- HREFLANG:END -->';
 // Tytuły i opisy strony głównej (słownik I18N_DANE nie obejmuje <head>).
 const GLOWNA_HEAD = {
   en: {
-    title: 'Karkonoski Wyszynk – Restaurant and tavern | Szklarska Poręba',
-    description: 'Karkonoski Wyszynk in Szklarska Poręba: home-style lunches, hand-made pierogi, pork knuckle and Pilsner Urquell on tap. Town centre, ground floor of Villa Bożena. Book a table online.'
+    title: 'Karkonoski Wyszynk – Restaurant in Szklarska Poręba',
+    description: 'Restaurant in the centre of Szklarska Poręba. Stop by for a home-style lunch, handmade pierogi and Czech Pilsner on tap. Book a table online.'
   },
   de: {
-    title: 'Karkonoski Wyszynk – Restaurant und Gasthaus | Szklarska Poręba (Schreiberhau)',
-    description: 'Karkonoski Wyszynk in Szklarska Poręba (Schreiberhau): Hausmannskost, handgemachte Piroggen, Schweinshaxe und Pilsner Urquell vom Fass. Im Zentrum, Erdgeschoss der Villa Bożena. Tisch online reservieren.'
+    title: 'Karkonoski Wyszynk – Restaurant in Szklarska Poręba (Schreiberhau)',
+    description: 'Restaurant im Zentrum von Szklarska Poręba. Genießen Sie Hausmannskost, handgemachte Piroggen und tschechisches Pils vom Fass. Tisch online reservieren.'
   },
   cs: {
-    title: 'Karkonoski Wyszynk – Restaurace a hospoda | Szklarska Poręba',
-    description: 'Karkonoski Wyszynk ve Szklarské Porębě: domácí obědy, ručně dělané pirohy, vepřové koleno a čepovaný Pilsner Urquell. Centrum města, přízemí Villa Bożena. Rezervujte si stůl online.'
+    title: 'Karkonoski Wyszynk – restaurace ve Szklarské Porębě',
+    description: 'Restaurace v centru města Szklarska Poręba. Zastavte se na domácí oběd, ručně dělané pirohy a čepovanou plzeň. Rezervujte si stůl online.'
   }
 };
 

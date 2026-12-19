@@ -37,14 +37,28 @@ Plik jest w `docs/`, więc nie jest publiczny (netlify.toml zwraca 404).
 ## Stałe zasady
 - Po każdej zmianie dań lub cen: `npm run menu` (generuje `/menu.json` i
   schema.org `Menu`). Sprawdzenie: `npm run menu -- --check`.
-- `llms.txt` opisuje restaurację dla AI - aktualizuj przy zmianie godzin,
-  cen orientacyjnych, języków obsługi, sezonu cateringu.
+- Godziny i wyjątki zmieniamy w wizytówce Google. Strona, dane strukturalne,
+  `/api/godziny` i `/llms.txt` korzystają ze wspólnego odczytu. Odświeżanie
+  przy żądaniu po 3 h lub zmianie daty, dodatkowo do 10 minut cache.
+  Przy awarii Google używamy ostatniego zapisu przez maksymalnie dobę od pobrania.
+  Grafik rezerwacji pozostaje osobny.
+- `llms.txt` aktualizuj przy zmianie cen orientacyjnych i języków obsługi.
+  Termin zamówień i odbiór pochodzą z `catering/menu.json`.
 - Obsługa mówi po polsku i angielsku (nie po czesku/niemiecku); menu jest w 4
   językach. Ogródek tylko w sezonie. (Potwierdzone przez Krystiana 21.11.2026.)
 - Teksty dla gości (strona, maile, odpowiedzi na opinie) pokazujemy do akceptacji
   przed publikacją.
 
 ## Zrobione
+- 2026-12-19: nowe tytuły, opisy i podpis nad logo w czterech językach.
+  Godziny bez stałego grafiku w HTML, wyjątki na 7 dni w kontakcie, JSON-LD
+  i llms.txt. Dodano godziny do OpenAPI i linki do danych w head.
+  Testy godzin i terminu zamówień uruchamia `node --test scripts/godziny.test.mjs`.
+- 2026-12-19: w Search Console wszystkie cztery wersje strony głównej mają
+  wyświetlenia. Raport z 14.12 pokazuje 10 stron w indeksie. Wykryte poza
+  indeksem są /cs/historia/ i /de/historia/. Za 18.09–17.12 średnia pozycja
+  „restauracja szklarska poręba” wynosiła 35,7 (108 wyświetleń, 2 kliknięcia),
+  „restauracje szklarska poręba” 34,9 (100 wyświetleń, 0 kliknięć).
 - 2026-11-21: raport poranny dla restauracji + kontrola wysyłki maili i godzin z Google,
   komunikat o awarii w panelu.
 - 2026-11-21: szablony grafiku rezerwacji (tygodnia i dnia) w panelu; grafik celowo

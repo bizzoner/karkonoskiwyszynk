@@ -4,13 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/img/logokrzywe.svg" type="image/svg+xml">
-<title>Karkonoski Wyszynk – Restaurace a hospoda | Szklarska Poręba</title>
-<meta name="description" content="Karkonoski Wyszynk ve Szklarské Porębě: domácí obědy, ručně dělané pirohy, vepřové koleno a čepovaný Pilsner Urquell. Centrum města, přízemí Villa Bożena. Rezervujte si stůl online.">
+<title>Karkonoski Wyszynk – restaurace ve Szklarské Porębě</title>
+<meta name="description" content="Restaurace v centru města Szklarska Poręba. Zastavte se na domácí oběd, ručně dělané pirohy a čepovanou plzeň. Rezervujte si stůl online.">
 <meta name="google-site-verification" content="vKxTHDYAmH4tzRb9LDvFxGf6AF75WMDIZfKAQzwjiKw">
 
+<link rel="service-desc" type="application/json" href="/openapi.json">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+
 <!-- Open Graph -->
-<meta property="og:title" content="Karkonoski Wyszynk – Restaurace a hospoda | Szklarska Poręba">
-<meta property="og:description" content="Karkonoski Wyszynk ve Szklarské Porębě: domácí obědy, ručně dělané pirohy, vepřové koleno a čepovaný Pilsner Urquell. Centrum města, přízemí Villa Bożena. Rezervujte si stůl online.">
+<meta property="og:title" content="Karkonoski Wyszynk – restaurace ve Szklarské Porębě">
+<meta property="og:description" content="Restaurace v centru města Szklarska Poręba. Zastavte se na domácí oběd, ručně dělané pirohy a čepovanou plzeň. Rezervujte si stůl online.">
 <meta property="og:type" content="restaurant">
 <meta property="og:locale" content="cs_CZ">
 <link rel="canonical" href="https://karkonoskiwyszynk.pl/cs/">
@@ -1084,7 +1087,7 @@ html { scroll-padding-top: calc(var(--header-height, 90px) + 16px); }
 :where(a, button, select, summary):focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 4px; }
 :where(.naglowek, .hero, .sekcja--ciemna, .stopka, .pasek-mobilny) :where(a, button, summary):focus-visible { outline-color: var(--gold-lighter); }
 .eyebrow { font-size: 0.8125rem; letter-spacing: 0.16em; }
-.hero__eyebrow { color: var(--ivory); }
+.hero__eyebrow { color: var(--ivory); text-wrap: balance; }
 .hero__tresc { padding: 4rem 1.5rem; }
 .hero__haslo { font-size: clamp(1.25rem, 2.2vw, 1.5rem); color: var(--ivory); }
 .hero .btn--ghost { background: var(--forest); border-color: var(--ivory); }
@@ -1143,6 +1146,7 @@ html { scroll-padding-top: calc(var(--header-height, 90px) + 16px); }
   .jezyk-przelacznik button { min-width: 28px; }
   .hero { min-height: min(680px, calc(100svh - var(--header-height, 74px) - 76px)); }
   .hero__tresc { padding: 3rem 1rem; }
+  .hero__eyebrow { letter-spacing: clamp(.02em, 1vw - 2.9px, .16em); }
   .hero__cta .btn { padding-inline: 1.25rem; }
   .o-miejscu__zdjecie { max-height: 320px; }
   .o-miejscu__historia p { font-size: 1.125rem; }
@@ -1250,7 +1254,8 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
   .miejsce-kadr__zdjecie { aspect-ratio: 4 / 3; }
   .menu-fotografie { grid-template-columns: 1fr; gap: 2rem; }
   .menu-sezon__naglowek { display: block; }
-  .menu-sezon__karta { margin-top: .5rem; }
+  .menu-sezon__karta { margin-top: .5rem; white-space: normal; }
+  .menu-sezon__danie { overflow-wrap: anywhere; hyphens: auto; }
   .menu-sezon__danie h4 { font-size: 1.1rem; }
   .menu-sezon__danie p { font-size: 1rem; }
   .galeria__siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 155px; gap: .6rem; }
@@ -1400,11 +1405,6 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
   },
   "publicAccess": true,
   "knowsLanguage": ["pl", "en"],
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "13:00", "closes": "20:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "13:00", "closes": "21:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "18:00" }
-  ],
   "containedInPlace": {
     "@type": "LodgingBusiness",
     "name": "Villa Bożena",
@@ -2489,7 +2489,7 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
     <!-- PLACEHOLDER: zdjęcie ciepłego, żarówkowego wnętrza karczmy z beczką piwa, docelowo tło pod tym divem -->
     <div class="hero__tlo-placeholder" aria-hidden="true"></div>
     <div class="hero__tresc">
-      <p class="eyebrow hero__eyebrow" data-i18n="ui_tagline">Szklarska Poręba</p>
+      <p class="eyebrow hero__eyebrow" data-i18n="hero_lokalizacja">Restaurace · Szklarska Poręba</p>
       <h1 class="hero__tytul">
         <img src="/assets/img/logokrzywe.svg" alt="Karkonoski Wyszynk" class="logo-img logo-img--hero" width="360" height="157" loading="eager" fetchpriority="high">
       </h1>
@@ -3297,12 +3297,8 @@ dialog::backdrop { background: rgba(28, 20, 9, .94); }
 
           <h3 data-i18n="kon_godz_label">Otevírací doba</h3>
           <p class="kontakt__teraz" id="godziny-teraz" hidden></p>
-          <p id="godziny-lista">
-            <span data-i18n="kon_godz_1">Pondělí - čtvrtek: zavřeno</span><br>
-            <span data-i18n="kon_godz_2">Pátek: 13:00 - 20:00, sobota: 13:00 - 21:00</span><br>
-            <span data-i18n="kon_godz_3">Neděle: 12:00 - 18:00</span>
-          </p>
-          <p class="kontakt__godz-nota" data-i18n="kon_godz_nota">Otevírací dobu přebíráme z našeho profilu Google.</p>
+          <p id="godziny-lista" hidden></p>
+          <p class="kontakt__godz-nota" data-i18n="kon_godz_nota">Aktuální otevírací dobu najdete na Mapách Google.</p>
           <a class="btn-google" href="https://maps.app.goo.gl/uMgw76Eg7TdJMY2r9" target="_blank" rel="noopener" data-i18n="kon_google">Podívejte se na nás na Google</a>
           <a class="btn-google btn-google--opinie" href="https://maps.app.goo.gl/uMgw76Eg7TdJMY2r9" target="_blank" rel="noopener">
             <svg class="btn-google__ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 21.3l1.4-6.8L2.2 9.7l6.9-.7L12 2z"/></svg>
@@ -3568,6 +3564,7 @@ var I18N_DANE = {
     "ui_nav_menu": "Menu",
     "ui_nav_galeria": "Galeria",
     "ui_nav_kontakt": "Kontakt",
+    "hero_lokalizacja": "Restauracja · Szklarska Poręba",
     "hero_haslo": "Karkonosze na talerzu i w kuflu",
     "hero_cta1": "Zobacz menu",
     "hero_cta_rezerwuj": "Zarezerwuj stolik",
@@ -3594,12 +3591,9 @@ var I18N_DANE = {
     "kon_adres_label": "Adres",
     "kon_rez_label": "Rezerwacje",
     "kon_godz_label": "Godziny otwarcia",
-    "kon_godz_1": "Poniedziałek - czwartek: nieczynne",
-    "kon_godz_2": "Piątek: 13:00 - 20:00, sobota: 13:00 - 21:00",
-    "kon_godz_3": "Niedziela: 12:00 - 18:00",
     "kon_imprezy": "Impreza dla 10-60 osób? Skonfiguruj ją online",
     "ui_nav_imprezy": "Imprezy",
-    "kon_godz_nota": "Godziny pobieramy z naszej wizytówki Google.",
+    "kon_godz_nota": "Aktualne godziny sprawdzisz w Mapach Google.",
     "kon_google": "Zobacz nas w Google",
     "kon_opinie": "Zobacz opinie",
     "kon_nota": "Nocujesz w Villa Bożena? Wyszynk masz na parterze.",
@@ -3812,6 +3806,7 @@ var I18N_DANE = {
     "ui_nav_menu": "Menu",
     "ui_nav_galeria": "Gallery",
     "ui_nav_kontakt": "Contact",
+    "hero_lokalizacja": "Restaurant · Szklarska Poręba",
     "hero_haslo": "The Karkonosze Mountains, on your plate and in your glass",
     "hero_cta1": "See the menu",
     "hero_cta_rezerwuj": "Book a table",
@@ -3841,12 +3836,9 @@ var I18N_DANE = {
     "kon_adres_label": "Address",
     "kon_rez_label": "Reservations",
     "kon_godz_label": "Opening hours",
-    "kon_godz_1": "Monday - Thursday: closed",
-    "kon_godz_2": "Friday: 13:00 - 20:00, Saturday: 13:00 - 21:00",
-    "kon_godz_3": "Sunday: 12:00 - 18:00",
     "kon_imprezy": "Planning an event for 10-60 guests? Configure it online",
     "ui_nav_imprezy": "Events",
-    "kon_godz_nota": "Hours are taken from our Google listing.",
+    "kon_godz_nota": "Check Google Maps for current opening hours.",
     "kon_google": "Find us on Google",
     "kon_opinie": "Read reviews",
     "kon_nota": "Staying at Villa Bożena? The Wyszynk is right downstairs.",
@@ -4056,6 +4048,7 @@ var I18N_DANE = {
     "ui_nav_menu": "Speisekarte",
     "ui_nav_galeria": "Galerie",
     "ui_nav_kontakt": "Kontakt",
+    "hero_lokalizacja": "Restaurant · Szklarska Poręba",
     "hero_haslo": "Das Riesengebirge auf dem Teller und im Krug",
     "hero_cta1": "Speisekarte ansehen",
     "hero_cta_rezerwuj": "Tisch reservieren",
@@ -4085,12 +4078,9 @@ var I18N_DANE = {
     "kon_adres_label": "Adresse",
     "kon_rez_label": "Reservierungen",
     "kon_godz_label": "Öffnungszeiten",
-    "kon_godz_1": "Montag - Donnerstag: geschlossen",
-    "kon_godz_2": "Freitag: 13:00 - 20:00, Samstag: 13:00 - 21:00",
-    "kon_godz_3": "Sonntag: 12:00 - 18:00",
     "kon_imprezy": "Eine Feier für 10-60 Gäste? Online konfigurieren",
     "ui_nav_imprezy": "Feiern",
-    "kon_godz_nota": "Die Öffnungszeiten stammen aus unserem Google-Profil.",
+    "kon_godz_nota": "Die aktuellen Öffnungszeiten finden Sie auf Google Maps.",
     "kon_google": "Auf Google ansehen",
     "kon_opinie": "Bewertungen ansehen",
     "kon_nota": "Übernachten Sie in der Villa Bożena? Der Wyszynk liegt direkt im Erdgeschoss.",
@@ -4300,6 +4290,7 @@ var I18N_DANE = {
     "ui_nav_menu": "Menu",
     "ui_nav_galeria": "Galerie",
     "ui_nav_kontakt": "Kontakt",
+    "hero_lokalizacja": "Restaurace · Szklarska Poręba",
     "hero_haslo": "Krkonoše na talíři i v půllitru",
     "hero_cta1": "Zobrazit menu",
     "hero_cta_rezerwuj": "Rezervovat stůl",
@@ -4329,12 +4320,9 @@ var I18N_DANE = {
     "kon_adres_label": "Adresa",
     "kon_rez_label": "Rezervace",
     "kon_godz_label": "Otevírací doba",
-    "kon_godz_1": "Pondělí - čtvrtek: zavřeno",
-    "kon_godz_2": "Pátek: 13:00 - 20:00, sobota: 13:00 - 21:00",
-    "kon_godz_3": "Neděle: 12:00 - 18:00",
     "kon_imprezy": "Oslava pro 10-60 hostů? Nakonfigurujte ji online",
     "ui_nav_imprezy": "Oslavy",
-    "kon_godz_nota": "Otevírací dobu přebíráme z našeho profilu Google.",
+    "kon_godz_nota": "Aktuální otevírací dobu najdete na Mapách Google.",
     "kon_google": "Podívejte se na nás na Google",
     "kon_opinie": "Zobrazit recenze",
     "kon_nota": "Ubytováni ve Villa Bożena? Wyszynk máte hned v přízemí.",
@@ -4902,7 +4890,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script>
 // Godziny otwarcia z wizytówki Google (/api/godziny): lista w kontakcie, stan
-// "teraz" i dane strukturalne. Statyczny tekst w HTML zostaje, gdy API nie odpowie.
+// "teraz" i dane strukturalne. Bez API pozostaje link do wizytówki, bez stałych godzin.
 (function () {
   var lista = document.getElementById('godziny-lista'), teraz = document.getElementById('godziny-teraz');
   if (!lista || !window.fetch) return;
@@ -4923,8 +4911,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function rysuj() {
     if (!dane) return;
     var l = jezyk(), t = T[l], kolej = [1, 2, 3, 4, 5, 6, 0], grupy = [];
+    function opisGodzin(przedzialy) {
+      return przedzialy.length ? przedzialy.map(function (p) { return p.od + ' - ' + p.do; }).join(', ') : t.zamk;
+    }
     kolej.forEach(function (d) {
-      var opis = dane.tydzien[d].length ? dane.tydzien[d].map(function (p) { return p.od + ' - ' + p.do; }).join(', ') : t.zamk;
+      var opis = opisGodzin(dane.tydzien[d]);
       var ost = grupy[grupy.length - 1];
       if (ost && ost.opis === opis) ost.dni.push(d); else grupy.push({ dni: [d], opis: opis });
     });
@@ -4934,6 +4925,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var dni = nazwaDnia(g.dni[0], l) + (g.dni.length > 1 ? ' - ' + wSrodku(nazwaDnia(g.dni[g.dni.length - 1], l), l) : '');
       lista.appendChild(document.createTextNode(dni + ': ' + g.opis));
     });
+    // Wyjątki z wizytówki dotyczą konkretnych dat, np. dni świątecznych.
+    (dane.wyjatki || []).forEach(function (d) {
+      var data = new Date(d.data + 'T12:00:00Z').toLocaleDateString(l, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+      lista.appendChild(document.createElement('br'));
+      var wpis = document.createElement('strong');
+      wpis.textContent = data + ': ' + opisGodzin(d.godziny);
+      lista.appendChild(wpis);
+    });
+    lista.hidden = false;
     var s = dane.teraz;
     if (s.otwarte) teraz.textContent = t.otw + s.do;
     else if (s.otwarcie) {
@@ -4949,7 +4949,12 @@ document.addEventListener('DOMContentLoaded', function () {
     rysuj();
     // Dane strukturalne zgodne z wizytówką Google
     var ld = document.querySelector('script[type="application/ld+json"]');
-    try { var j = JSON.parse(ld.textContent); if (j['@type'] === 'Restaurant') { j.openingHoursSpecification = d.schema; ld.textContent = JSON.stringify(j, null, 2); } } catch (e) {}
+    if (!ld) return;
+    var j = JSON.parse(ld.textContent);
+    if (j['@type'] !== 'Restaurant') return;
+    j.openingHoursSpecification = d.schema;
+    if (d.schemaWyjatki && d.schemaWyjatki.length) j.specialOpeningHoursSpecification = d.schemaWyjatki;
+    ld.textContent = JSON.stringify(j, null, 2);
   }).catch(function () {});
   // Tłumaczenie podmienia teksty - po zmianie języka rysujemy godziny ponownie.
   new MutationObserver(rysuj).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

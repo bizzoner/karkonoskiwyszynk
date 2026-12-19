@@ -1,6 +1,8 @@
 // GET /llms.txt - opis restauracji dla asystentów AI. Godziny z wizytówki Google.
 // Tekst edytuj tutaj (plik statyczny llms.txt nie istnieje - generuje go ta funkcja).
 import { godziny, opisAngielski } from '../lib/godziny.mjs';
+import { terazWPolsce } from '../lib/wyszynk.mjs';
+import catering from '../../catering/menu.json' with { type: 'json' };
 
 const TRESC = `# Karkonoski Wyszynk
 
@@ -12,8 +14,8 @@ const TRESC = `# Karkonoski Wyszynk
 
 - Address: ul. Jedności Narodowej 18, 58-580 Szklarska Poręba (ground floor, Villa Bożena)
 - Phone: +48 793 066 186
-- Opening hours (synced from the Google Business Profile): {{GODZINY}}
-- Live opening hours and today's status: https://karkonoskiwyszynk.pl/api/godziny
+- Regular opening hours (Europe/Warsaw, Google Business Profile): {{GODZINY}}
+- [Live opening hours](https://karkonoskiwyszynk.pl/api/godziny): check today's status and hours for the next seven dates, including holiday exceptions. Table availability is separate.
 - Typical spend: 40-60 PLN per person
 - Walk-ins welcome; table booking online is optional and confirmed by e-mail
 - Groups over 12 people: please call
@@ -33,7 +35,7 @@ const TRESC = `# Karkonoski Wyszynk
 - [Event configurator](https://karkonoskiwyszynk.pl/imprezy/): company Christmas parties, birthdays, communions, christenings, weddings, anniversaries; 10-60 guests, room can be booked exclusively; food from the menu, set menu per person or buffet; DJ, live music, projector, sound system, childcare and photo booth can be arranged. The restaurant replies with an offer.
 
 ## Christmas catering
-- [Order Christmas catering](https://karkonoskiwyszynk.pl/catering/): orders until 20 December, pickup on 24 December 12:00-15:00
+{{CATERING}}
 - [Catering menu as JSON](https://karkonoskiwyszynk.pl/catering/menu.json)
 
 ## Other
@@ -42,10 +44,18 @@ const TRESC = `# Karkonoski Wyszynk
 - [Terms and privacy](https://karkonoskiwyszynk.pl/regulamin/)
 `;
 
+export function opisCateringu(data) {
+  const link = '[Christmas catering](https://karkonoskiwyszynk.pl/catering/)';
+  return data <= catering.koniecZamowien
+    ? `- ${link}: orders through ${catering.koniecZamowien} (Europe/Warsaw). Pickup only (${catering.odbior}).`
+    : `- ${link}: orders closed. The deadline was ${catering.koniecZamowien}.`;
+}
+
 export default async function handler() {
   let opis = 'see the Google Business Profile';
   try { opis = opisAngielski(await godziny()); } catch (e) { console.error('llms: godziny', e.message); }
-  return new Response(TRESC.replace('{{GODZINY}}', opis), {
+  const tekst = TRESC.replace('{{GODZINY}}', opis).replace('{{CATERING}}', opisCateringu(terazWPolsce().data));
+  return new Response(tekst, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Netlify-CDN-Cache-Control': 'public, s-maxage=600', 'Access-Control-Allow-Origin': '*' }
   });
 }

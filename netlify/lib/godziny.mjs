@@ -2,7 +2,7 @@
 // Pobieramy najwyżej raz na 3 godziny i trzymamy w Blobs (`godziny`), żeby
 // strona, llms.txt i dane strukturalne pokazywały to samo co Google.
 // Zmienne: GOOGLE_PLACES_KEY (klucz ograniczony do Places API New), GOOGLE_PLACE_ID.
-import { magazyn, terazWPolsce, dodajDni, zapiszStanSystemu } from './wyszynk.mjs';
+import { magazyn, terazWPolsce, dodajDni, dzienTygodnia, zapiszStanSystemu } from './wyszynk.mjs';
 
 const WAZNOSC_MS = 3 * 3600 * 1000;
 const hhmm = (p) => String(p.hour).padStart(2, '0') + ':' + String(p.minute || 0).padStart(2, '0');
@@ -24,7 +24,8 @@ export function przetworz(odp, dzis = terazWPolsce().data) {
     (daty[d] = daty[d] || []).push({ od: hhmm(p.open), do: p.close && p.close.day === p.open.day ? hhmm(p.close) : '24:00' });
   }
   tydzien.forEach((d) => d.sort((a, b) => a.od.localeCompare(b.od)));
-  return { tydzien, daty, datyOd: dzis };
+  // Brak danych bieżących nie oznacza zamknięcia przez cały tydzień.
+  return { tydzien, daty, datyOd: odp.currentOpeningHours?.periods ? dzis : null };
 }
 
 async function pobierzZGoogle() {
@@ -39,11 +40,13 @@ async function pobierzZGoogle() {
 }
 
 // Zwraca zapisane godziny; odświeża z Google, gdy są starsze niż 3 h.
-// Gdy Google nie odpowiada, zostają ostatnie znane godziny.
+// Po zmianie daty sprawdzamy też nowy siódmy dzień. Przy awarii Google
+// nie pokazujemy godzin sprzed ponad doby jako bieżących.
 export async function godziny() {
   const m = await magazyn();
   const zapis = await m.get('godziny');
-  if (zapis && Date.now() - Date.parse(zapis.pobrano) < WAZNOSC_MS) return zapis;
+  const wiek = zapis ? Date.now() - Date.parse(zapis.pobrano) : Infinity;
+  if (wiek < WAZNOSC_MS && terazWPolsce(new Date(zapis.pobrano)).data === terazWPolsce().data) return zapis;
   try {
     const nowe = { ...(await pobierzZGoogle()), pobrano: new Date().toISOString() };
     await m.set('godziny', nowe);
@@ -52,7 +55,7 @@ export async function godziny() {
   } catch (e) {
     console.error('godziny: nie udało się pobrać z Google', e.message);
     await zapiszStanSystemu('godziny', `Nie udało się pobrać godzin z Google: ${e.message}`);
-    if (zapis) return zapis;
+    if (wiek < 24 * 3600 * 1000) return zapis;
     throw e;
   }
 }
@@ -61,7 +64,26 @@ export async function godziny() {
 export function godzinyDnia(g, data) {
   // currentOpeningHours obejmuje 7 dni od dnia pobrania - zawiera tylko dni otwarte.
   if (g.datyOd && data >= g.datyOd && data <= dodajDni(g.datyOd, 6)) return g.daty[data] || [];
-  return g.tydzien[new Date(data + 'T12:00:00Z').getUTCDay()];
+  return g.tydzien[dzienTygodnia(data)];
+}
+
+export function tydzienOd(g, dzis) {
+  const najblizsze = Array.from({ length: 7 }, (_, i) => dodajDni(dzis, i))
+    .map(data => ({ data, godziny: godzinyDnia(g, data) }));
+  const wyjatki = najblizsze.filter(d => {
+    const zwykle = g.tydzien[dzienTygodnia(d.data)];
+    return d.godziny.length !== zwykle.length ||
+      d.godziny.some((p, i) => p.od !== zwykle[i].od || p.do !== zwykle[i].do);
+  });
+  return { najblizsze, wyjatki };
+}
+
+export function schematWyjatkow(wyjatki) {
+  return wyjatki.flatMap(({ data, godziny }) =>
+    (godziny.length ? godziny : [{ od: '00:00', do: '00:00' }]).map(p => ({
+      '@type': 'OpeningHoursSpecification', validFrom: data, validThrough: data,
+      opens: p.od, closes: p.do === '24:00' ? '23:59' : p.do
+    })));
 }
 
 // Stan "teraz": otwarte do X albo najbliższe otwarcie.
@@ -85,15 +107,17 @@ export function specyfikacjaSchema(g) {
   return out;
 }
 
-// Tekst po angielsku do llms.txt, np. "Fri 13:00-20:00".
+// Tekst po angielsku do llms.txt.
 const DNI_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-export function opisAngielski(g) {
+export function opisAngielski(g, dzis = terazWPolsce().data) {
   const kolejnosc = [1, 2, 3, 4, 5, 6, 0];
-  const opis = (d) => (g.tydzien[d].length ? g.tydzien[d].map((p) => `${p.od}-${p.do}`).join(', ') : 'closed');
+  const opis = (lista) => (lista.length ? lista.map((p) => `${p.od}-${p.do}`).join(', ') : 'closed');
   const grupy = [];
   for (const d of kolejnosc) {
-    const o = opis(d), ost = grupy[grupy.length - 1];
+    const o = opis(g.tydzien[d]), ost = grupy[grupy.length - 1];
     if (ost && ost.opis === o) ost.dni.push(d); else grupy.push({ dni: [d], opis: o });
   }
-  return grupy.map((gr) => (gr.dni.length > 1 ? `${DNI_EN[gr.dni[0]]}-${DNI_EN[gr.dni[gr.dni.length - 1]]}` : DNI_EN[gr.dni[0]]) + ' ' + gr.opis).join(', ');
+  const stale = grupy.map((gr) => (gr.dni.length > 1 ? `${DNI_EN[gr.dni[0]]}-${DNI_EN[gr.dni[gr.dni.length - 1]]}` : DNI_EN[gr.dni[0]]) + ' ' + gr.opis).join(', ');
+  const { wyjatki } = tydzienOd(g, dzis);
+  return [stale, ...wyjatki.map(d => `- Exception on ${d.data}: ${opis(d.godziny)}`)].join('\n');
 }
