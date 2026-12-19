@@ -1266,6 +1266,7 @@
   function wersje(lista) { return Object.fromEntries(lista.map(x => [x.id, x.wersja])); }
 
   const bledyCateringu = {
+    zgoda: 'Sprawdź adres i datę. Zgodę na życzenia zapisujemy przy odbiorze 24 grudnia.',
     konflikt: 'Ktoś zmienił zamówienie lub trwa wysyłka. Odśwież listę i sprawdź dane przed ponownym zapisem.',
     'brak-powodu': 'Podaj powód anulowania.', 'zly-zadatek': 'Sprawdź kwotę i formę zadatku.',
     'zla-kwota': 'Podaj dodatnią kwotę po zważeniu.', 'bez-zmian': 'Nie zmieniono żadnej pozycji.',
@@ -1605,6 +1606,32 @@
     karta.append(sterowanie, historia(z));
     return karta;
   }
+  // Osobna decyzja dla każdego numeru, także przy wspólnym odbiorze.
+  function zgodySwiateczne(z) {
+    const lista = czesci(z);
+    const wydawka = dzisISO() === '2026-12-24';
+    const przyciski = [];
+    for (const x of lista) {
+      const zgoda = x.zyczenia2026?.tak === true;
+      if (!x.id.startsWith('2026') || (!zgoda && (!wydawka || x.etap === 'anulowane'))) continue;
+      const opis = zgoda ? 'Zgoda zapisana · wycofaj' : 'Zgoda na życzenia i opinię';
+      przyciski.push(przycisk(opis + (lista.length > 1 ? ' · ' + x.numer : ''), () => {
+        const adres = el('input', { type:'email', value: x.zyczenia2026?.email || x.email || '', maxlength:160, required:true, readonly:zgoda || !!x.email });
+        const potwierdzenie = el('input', { type:'checkbox', required:true });
+        const f = formularz('Życzenia · nr ' + x.numer, zgoda ? 'Wycofaj zgodę' : 'Zapisz zgodę', () => ({
+          akcja:'zyczenia', id:x.id, wersje:wersje(lista), zgoda:!zgoda, adres:adres.value.trim()
+        }));
+        f.zawartosc.append(
+          el('p', { text: zgoda ? 'Wycofanie zatrzyma niewysłaną wiadomość na ten adres.' :
+            'Zapytaj właściciela adresu „Czy zgadzają się Państwo, aby 25 grudnia Karkonoski Wyszynk wysłał na ten adres jeden e-mail z życzeniami, prośbą o opinię w Google o cateringu i pytaniem o przyszłe oferty? To dobrowolne i nie zapisuje Państwa na listę ofert. Zgodę można wycofać telefonicznie lub e-mailem przed wysyłką”.' }),
+          el('div', { class:'edycja__pola' }, [pole('Adres e-mail do życzeń', adres),
+            pole(zgoda ? 'Potwierdzam wycofanie zgody' : 'Właściciel adresu potwierdził adres i wyraźnie się zgodził', potwierdzenie)]),
+          el('p', { text: 'Bez zgody zamknij okno i wydaj zamówienie. Kontakt do restauracji podano w § 1 regulaminu.' }));
+        f.pokaz();
+      }));
+    }
+    return przyciski;
+  }
   function kartaZamowienia(z) {
     const lista = czesci(z);
     const aktywne = aktywny(z);
@@ -1621,7 +1648,7 @@
       potrawy(z),
       z.uwagi ? el('div', { class: 'rez__uwagi', text: 'Uwagi: ' + z.uwagi }) : null,
       z.notatka ? el('div', { class: 'rez__uwagi', text: 'Dla obsługi: ' + z.notatka }) : null,
-      ...lista.map(ostrzezenia)
+      ...lista.map(ostrzezenia), ...zgodySwiateczne(z)
     ]);
     if (z.etap !== 'anulowane') {
       karta.append(el('strong', { text: 'Wpłaty ' + zl(z.wplacono) + ' · ' + (z.szacunek ? 'ok. ' : '') + saldo(z.pozostalo) }));
@@ -1700,7 +1727,7 @@
   // Tryb wydawania: numer, klient, kwota do zapłaty, jedna główna akcja.
   function kartaWydania(z) {
     var anulowane = z.etap === 'anulowane';
-    var akcje = [];
+    var akcje = zgodySwiateczne(z);
     const wagi = czesci(z).filter(x => aktywny(x) && przyblizona(x));
     if (wagi.length) {
       const pola = wagi.map(x => el('input', { type: 'text', inputmode: 'decimal', placeholder: 'np. ' + Math.round(x.suma) }));

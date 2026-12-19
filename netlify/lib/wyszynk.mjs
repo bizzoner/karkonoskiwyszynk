@@ -360,7 +360,7 @@ export function poprawneHaslo(haslo) {
 // ---------------------------------------------------------------------------
 // Poczta
 // ---------------------------------------------------------------------------
-export async function wyslijMail({ do: adresat, temat, html, text, odpowiedzDo }) {
+export async function wyslijMail({ do: adresat, temat, html, text, odpowiedzDo, idempotencja }) {
   const u = ustawienia();
   if (!u.resendKlucz) {
     if (!u.devMagazyn) throw new Error('Brak RESEND_API_KEY.');
@@ -375,7 +375,8 @@ export async function wyslijMail({ do: adresat, temat, html, text, odpowiedzDo }
   try {
     odp = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${u.resendKlucz}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${u.resendKlucz}`, 'Content-Type': 'application/json',
+        ...(idempotencja ? { 'Idempotency-Key': idempotencja } : {}) },
       body: JSON.stringify({ from: u.nadawca, to: [adresat], subject: temat, html, text, ...(odpowiedzDo ? { reply_to: odpowiedzDo } : {}) }),
       signal: AbortSignal.timeout(8000)
     });

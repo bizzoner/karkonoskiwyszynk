@@ -169,7 +169,7 @@ function zmiana(lista, z, b, kiedy) {
   const numery = lista.map((x) => x.numer).join(', ');
   const grupa = lista.length > 1;
   const wszyscy = (co) => lista.forEach((x) => wpis(x, co, kiedy));
-  if (!['status', 'druk', 'mail'].includes(b.akcja) && !lista.every(aktywne)) return { blad: 'etap' };
+  if (!['status', 'druk', 'mail', 'zyczenia'].includes(b.akcja) && !lista.every(aktywne)) return { blad: 'etap' };
   if (['polacz', 'odbior', 'telefon'].includes(b.akcja)) {
     if (b.przedzial !== '' && !przedzialy().includes(b.przedzial)) return { blad: 'termin' };
     for (const x of lista) {
@@ -180,6 +180,22 @@ function zmiana(lista, z, b, kiedy) {
     }
   }
   switch (b.akcja) {
+    case 'zyczenia': {
+      const dzis = terazWPolsce().data;
+      if (!z.id.startsWith('2026') || typeof b.zgoda !== 'boolean') return { blad: 'zgoda' };
+      if (b.zgoda) {
+        const email = tekst(b.adres, 160).toLowerCase();
+        if (dzis !== '2026-12-24' || z.etap === 'anulowane' || !poprawnyEmail(email) ||
+            (z.email && z.email.trim().toLowerCase() !== email) || z.zyczenia2026?.tak) return { blad: 'zgoda' };
+        z.zyczenia2026 = { tak: true, email, kiedy, wersja: 'odbior-2026-v1' };
+        wpis(z, 'Przy odbiorze udzielono zgody na jeden mail z życzeniami, prośbą o opinię o cateringu i pytaniem o oferty (25.12.2026)', kiedy);
+      } else {
+        if (!z.zyczenia2026?.tak) return { blad: 'zgoda' };
+        z.zyczenia2026 = { ...z.zyczenia2026, tak: false, cofnieto: kiedy };
+        wpis(z, 'Wycofano zgodę na świąteczny e-mail', kiedy);
+      }
+      return {};
+    }
     case 'telefon':
       wpis(z, 'Przyjęte telefonicznie', kiedy);
       break;

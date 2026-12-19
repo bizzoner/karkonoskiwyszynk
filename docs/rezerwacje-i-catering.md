@@ -81,6 +81,24 @@ Domyślne (gdy brak zapisu): Sezon, Poza sezonem; Impreza zamknięta, Brak miejs
   Zapytania nie rezerwują terminu i nie trafiają do zamówień świątecznych.
   Funkcja porządkowa usuwa je 30 dni po ostatnim dniu planowanej realizacji.
 
+### Życzenia po odbiorze 24 grudnia 2026
+
+- Przy wydawaniu zapytaj właściciela adresu o zgodę na jeden e-mail z życzeniami,
+  prośbą o opinię i pytaniem o oferty. Odczytaj treść w **Zgoda na życzenia i opinię**.
+  Po zgodzie sprawdź adres, zaznacz potwierdzenie i zapisz. W razie odmowy zamknij
+  okno. Odbiór zawsze jest niezależny od zgody. Ustaw status **Wydane**.
+- Przycisk **Zgoda zapisana · wycofaj** pozwala odwołać zgodę przed wysyłką.
+  Panel zapisuje decyzję w wersji obsługi zamówienia. Wycofanie blokuje cały adres.
+- Funkcja `zyczenia-2026` działa tylko 25.12.2026 w godz. 10.00–10.59 czasu
+  polskiego, co 2 minuty w partiach do 6 wiadomości. Wymaga wydania zamówienia
+  i zgody z 24.12.2026. Rejestr w `zyczenia-2026/` i klucz idempotencji Resend
+  chronią przed powtórkami. Sprawdź log funkcji po ostatniej partii.
+- Oba linki prowadzą do `/catering/oferty/`. Zmiana decyzji wymaga potwierdzenia
+  na stronie. Zapis działa do 23.01.2027 włącznie, rezygnacja również później.
+  Lista `oferty/` jest osobna. Wysyłka przyszłych ofert nie jest automatyczna.
+  Przy zmianie PANEL_SEKRET pamiętaj o unieważnieniu starszych linków.
+  Nie używaj adresów ze zgód na życzenia jako listy ofert.
+
 ### Panel → Catering · instrukcja obsługi
 
 - **Wspólne dane** pokazuje aktywne osobne zamówienia o tym samym telefonie

@@ -39,6 +39,9 @@ export default async function handler() {
     const z = await m.get(k);
     if (z && (z.koniec || z.data) < granica) { await m.del(k); usuniete++; }
   }
+  if (granica > '2026-12-24') {
+    for (const k of await m.list('zyczenia-2026/')) { await m.del(k); usuniete++; }
+  }
   for (const k of await m.list('limit/')) {
     const l = await m.get(k);
     if (!l || Date.now() - l.start > 86400000) await m.del(k);

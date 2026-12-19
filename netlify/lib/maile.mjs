@@ -3,6 +3,7 @@
 // zieleń, złote linie włosowe, krój szeryfowy, zero cieni i zaokrągleń.
 
 import { ustawienia, dataSlownie, TELEFON, ADRES } from './wyszynk.mjs';
+import { linkOferty } from './swieta.mjs';
 import { USLUGI, opisWyceny } from './wycena.mjs';
 import { FORMATY, DODATKI, opisRodzaju } from './imprezy.mjs';
 
@@ -437,5 +438,34 @@ export function mailWycena(z) {
         przycisk('tel:' + z.telefon.replace(/[^+\d]/g, ''), 'Zadzwoń') + przycisk(panel, 'Otwórz panel', 'jasny')
     }),
     text: tekstowa([temat, ...wiersze.map(([k,v]) => k + ': ' + v), 'Panel: ' + panel])
+  };
+}
+
+export function mailSwieta(email) {
+  const temat = 'Wesołych Świąt od Zespołu Karkonoskiego Wyszynku';
+  const wstep = 'Drodzy Goście,';
+  const dzieki = 'dziękujemy, że na Wigilię zamówili Państwo potrawy z Wyszynku.';
+  const zyczenia = 'Życzymy Państwu i Państwa bliskim zdrowia i spokojnych Świąt.';
+  const podpis = 'Zespół Karkonoskiego Wyszynku';
+  const pytania = 'Co Państwu smakowało? Co możemy zrobić lepiej?';
+  const opinia = 'Będziemy wdzięczni za krótką opinię o cateringu świątecznym w Google.';
+  const pytanie = 'Czy chcą Państwo otrzymywać e-mailem informacje o cateringu i innych ofertach Wyszynku?';
+  const tak = linkOferty(email, 'tak'), nie = linkOferty(email, 'nie');
+  const wybor = 'Wybór potwierdzą Państwo na stronie. Zgodę można wycofać w każdej chwili.';
+  const link = (url, opis) => `<a href="${esc(url)}" aria-label="${opis}" style="display:inline-block;padding:8px 0;color:${K.forest};font-weight:bold;text-decoration:underline">TU</a>`;
+  return {
+    temat,
+    html: szablon({ stopkaDlaGoscia: false, zajawka: 'Dziękujemy za świąteczne zamówienie.',
+      eyebrow: 'Boże Narodzenie 2026', tytul: 'Wesołych Świąt!',
+      tresc: akapit(wstep + '<br>' + dzieki) + akapit(zyczenia) +
+        akapit('<strong>' + podpis + '</strong>', 'font-style:italic;') +
+        separator() + akapit(pytania + '<br>' + opinia) + przycisk(LINK_OPINII_GOOGLE, 'Opinia o cateringu w Google') +
+        separator() +
+        akapit(pytanie, 'font-size:16px;margin-bottom:8px;') +
+        akapit(`Jeśli tak, prosimy kliknąć ${link(tak, 'Tak, chcę otrzymywać oferty')}.<br>Jeśli nie, prosimy kliknąć ${link(nie, 'Nie chcę otrzymywać ofert')}.`) +
+        akapit(wybor, 'font-size:14px;margin-bottom:0;')
+    }),
+    text: tekstowa(['Wesołych Świąt!', '', wstep, dzieki, '', zyczenia, '', podpis, '', pytania, opinia,
+      LINK_OPINII_GOOGLE, '', pytanie, 'Tak: ' + tak, 'Nie: ' + nie, wybor])
   };
 }

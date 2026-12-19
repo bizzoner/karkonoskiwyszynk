@@ -28,6 +28,7 @@ process.env.PANEL_SEKRET ||= randomBytes(32).toString('hex');
 if (process.env.RESEND_API_KEY) console.log('UWAGA: RESEND_API_KEY ustawiony - maile pójdą naprawdę!');
 
 const FUNKCJE = [
+  ['/catering/oferty/', 'oferty'],
   ['/catering/', 'strona-cateringu'],
   ['/catering', 'strona-cateringu'],
   ['/catering/index.html', 'strona-cateringu'],
