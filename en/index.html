@@ -321,7 +321,7 @@ h1, h2, h3, h4 {
 }
 .nawigacja__linki {
   display: flex;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 .nawigacja__linki a {
   font-family: var(--f-body);
@@ -390,7 +390,7 @@ h1, h2, h3, h4 {
   display: block;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .nawigacja__prawa { gap: 0.5rem; }
   .nawigacja__hamburger { display: flex; }
   .jezyk-przelacznik { gap: 0.25rem; }
@@ -404,13 +404,21 @@ h1, h2, h3, h4 {
     flex-direction: column;
     gap: 0;
     max-height: 0;
+    visibility: hidden;
     overflow: hidden;
     transition: max-height 0.3s ease;
     border-bottom: 1px solid rgba(232, 196, 90, 0.25);
   }
-  .nawigacja__linki.jest-otwarte { max-height: 480px; }
+  .nawigacja__linki.jest-otwarte {
+    visibility: visible;
+    max-height: calc(100vh - var(--header-height, 76px));
+    max-height: calc(100dvh - var(--header-height, 76px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nawigacja__linki li { flex: none; }
   .nawigacja__linki a {
-    padding: 1rem 1.5rem;
+    padding: .75rem 1.5rem;
     border-bottom: 1px solid rgba(232, 196, 90, 0.12);
     width: 100%;
   }
@@ -1094,7 +1102,6 @@ html { scroll-padding-top: calc(var(--header-height, 90px) + 16px); }
 .btn, .btn-google { font-size: 0.9375rem; min-height: 44px; }
 .nawigacja { gap: 12px; }
 .nawigacja__prawa { gap: 1rem; }
-.nawigacja__linki { gap: 1.25rem; }
 .nawigacja__linki a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
 .nawigacja__logo span { font-size: 0.8125rem; }
 .logo-img--nav { width: 104px; height: auto; }
@@ -1132,11 +1139,15 @@ html { scroll-padding-top: calc(var(--header-height, 90px) + 16px); }
 @media (min-width: 1100px) {
   .menu__zakladki { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1050px; margin-inline: auto; }
 }
-@media (min-width: 861px) and (max-width: 1050px) {
+@media (min-width: 861px) and (max-width: 1150px) {
   .nawigacja__logo span { display: none; }
-  .nawigacja__prawa, .nawigacja__linki { gap: 0.75rem; }
+  .nawigacja__prawa { gap: 0.75rem; }
   .naglowek__cta { padding-inline: 10px; }
 }
+@media (min-width: 1081px) and (max-width: 1150px) {
+  .nawigacja__linki { gap: 0.75rem; }
+}
+
 @media (max-width: 860px) {
   .container { padding-inline: 16px; }
   .nawigacja__logo span, .naglowek__cta { display: none; }
